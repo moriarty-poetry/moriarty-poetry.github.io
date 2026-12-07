@@ -657,6 +657,44 @@ html[data-theme="dark"] .book-photos img{ filter:sepia(.38) saturate(.8) brightn
 html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 @media print{ body{ background:#fff } body::before{ display:none } .hero-poster{ outline:none } .hero-poster::before,.hero-poster::after{ display:none } }
 </style>
+<style>
+/* === Reader font size (စာလုံးအရွယ်အစား) — scales poem/prose body text only.
+   --fs is a step factor set from localStorage before first paint; headings
+   and UI text never use it. Line-heights are unitless, so they scale with
+   the type (poems keep ~2.0). Bases: poem 19px, prose 17px. === */
+.poem-body{ font-size:calc(19px * var(--fs,1)) }
+.poem-body[lang="en"]{ font-size:calc(17px * var(--fs,1)) }
+[data-panel="f4"] .poem-body, .prose-piece .poem-body{ font-size:calc(17px * var(--fs,1)) }
+.hero-poem{ font-size:calc(17px * var(--fs,1)) }
+@media print{
+  .poem-body{ font-size:12pt }
+  .poem-body[lang="en"], [data-panel="f4"] .poem-body, .prose-piece .poem-body{ font-size:12pt }
+}
+/* Header font-size tools — old-book dress: ink outline, parchment face,
+   serif letters, mustard hover, antique-gold focus ring */
+.fs-tools{ display:flex; align-items:center; gap:6px }
+.fs-btn{ background:var(--surface); border:2px solid var(--ink); border-radius:0; color:var(--ink);
+  font-family:var(--serif-mm); font-weight:700; font-size:13px; line-height:1; padding:9px 12px; min-height:44px; min-width:44px }
+.fs-btn.fs-reset{ font-size:11px; color:var(--muted) }
+.fs-btn:hover:not(:disabled){ background:var(--mustard); color:#1b1a17; border-color:var(--ink) }
+.fs-btn:disabled{ opacity:.35; cursor:default }
+.fs-btn:focus-visible{ outline:3px solid var(--mustard-deep); outline-offset:2px }
+@media(max-width:640px){
+  .topbar-in{ flex-wrap:wrap; row-gap:10px }
+  .fs-btn{ padding:9px 10px; min-width:42px }
+}
+</style>
+<script>
+/* Apply the saved reader font size before first paint, so the page never
+   flashes at the wrong size. Steps: 85% · 95% · 100% · 110% · 125% · 140%. */
+(function(){ try{
+  var STEPS=[0.85,0.95,1,1.1,1.25,1.4];
+  var s=parseInt(localStorage.getItem('moriarty-font-step'),10);
+  if(isNaN(s)||s<0||s>=STEPS.length) s=2;
+  document.documentElement.style.setProperty('--fs', STEPS[s]);
+  document.documentElement.setAttribute('data-fs-step', s);
+}catch(e){} })();
+</script>
 </head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>
@@ -669,6 +707,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
       <a href="#collection">စုစည်းမှု</a>
       <a href="#about">စာရေးသူ</a>
     </nav>
+    <div class="fs-tools" role="group" aria-label="စာလုံးအရွယ်အစား">
+      <button class="fs-btn" id="fsMinus" type="button" aria-label="စာလုံးအရွယ်အစား လျှော့ရန်">A−</button>
+      <button class="fs-btn fs-reset" id="fsReset" type="button" aria-label="စာလုံးအရွယ်အစား မူလအတိုင်း ပြန်ထားရန်">A</button>
+      <button class="fs-btn" id="fsPlus" type="button" aria-label="စာလုံးအရွယ်အစား တိုးရန်">A+</button>
+    </div>
     <button class="theme-btn" id="themeToggle" type="button" aria-label="အလင်း / အမှောင် ပြောင်းရန်">အမှောင်</button>
   </div>
 </header>
@@ -757,7 +800,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="1">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင်</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="2">အသိသတိနှင့်နေထိုင်ခြင်း</a></li>
 <a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="3">လူသားရဲ့ ဂုဏ်သတ္တိ</a></li>
-          <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="4">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိမ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</a></li>
+          <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="4">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိပ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="5">မတည်းဖြတ်ရသေးသော ဘဝများ</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="6">အထီးကျန်မှု</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="7">အလိုမကျခြင်းမီးလျှံများ</a></li>
@@ -1005,7 +1048,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <li><a class="toc-item-link" href="#collection" data-goto="f4">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင်</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Dec 24, 2024</span></li>
           <li><a class="toc-item-link" href="#collection" data-goto="f4">အသိသတိနှင့်နေထိုင်ခြင်း</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Nov 12, 2024</span></li>
           <li><a class="toc-item-link" href="#collection" data-goto="f4">လူသားရဲ့ ဂုဏ်သတ္တိ</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Sep 10, 2023</span></li>
-          <li><a class="toc-item-link" href="#collection" data-goto="f4">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိမ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Stardust ရဲ့ ဆောင်းရာသီပြပွဲမှ အက်ဆေး</span></li>
+          <li><a class="toc-item-link" href="#collection" data-goto="f4">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိပ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Stardust ရဲ့ ဆောင်းရာသီပြပွဲမှ အက်ဆေး</span></li>
           <li><a class="toc-item-link" href="#collection" data-goto="f4">မတည်းဖြတ်ရသေးသော ဘဝများ</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Jul 6, 2021</span></li>
           <li><a class="toc-item-link" href="#collection" data-goto="f4">အထီးကျန်မှု</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Jan 27, 2021</span></li>
           <li><a class="toc-item-link" href="#collection" data-goto="f4">အလိုမကျခြင်းမီးလျှံများ</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty · Aug 21, 2020</span></li>
@@ -1172,7 +1215,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အရှိန်အဟုန်နဲ့ မှုန်မှိုင်းစေတယ်</span>
           <span class="pl">နောက်ကျိနေတဲ့ ရေ ဟာ ကြည်လင်စွာအနယ်ထိုင်ဖို့</span>
           <span class="pl">အချိန်ကိုသာ အားကိုးရတယ်</span>
-          <span class="pl">အာရုံံငါးပါးဟာ အသန့်စင်ဆုံးအခြေအနေရောက်တဲ့အခါမှာ</span>
+          <span class="pl">အာရုံငါးပါးဟာ အသန့်စင်ဆုံးအခြေအနေရောက်တဲ့အခါမှာ</span>
           <span class="pl">မီးတောက်အဖြစ် ပြောင်းသွားတယ်</span>
           <span class="pl">တည်မြဲမှုမှန်သမျှရဲ့ ရည်ရွယ်ချက်က ပြိုကျပျက်စီးဖို့..</span>
           <span class="pl">ဘာကိုမှ ကြိုတင်ခန့်မှန်းထားလို့မရဘူးဆိုတာကိုကျ</span>
@@ -1181,10 +1224,10 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လေထုနဲ့ ဝန်းကျင်ရဲ့ ရိုက်ခတ်မှု...</span>
           <span class="pl">လောင်မြိုက်ခြင်းကို အေးခဲသိမ်းဆည်းထားဖို့ မဖြစ်နိုင်...</span>
           <span class="pl">ဖြစ်ပျက် ကို တားဆီး၍မဖြစ်နိုင်...</span>
-          <span class="pl">ပရိစ္စ ရဲ့နောက်မှာ သမုပ္ပာဒ် ထပ်ချပ်မကွာလိုက်လာမယ်</span>
+          <span class="pl">ပဋိစ္စ ရဲ့နောက်မှာ သမုပ္ပါဒ် ထပ်ချပ်မကွာလိုက်လာမယ်</span>
           <span class="pl">အထားအသိုအရေးကြီးတယ်</span>
           <span class="pl">အသိမ်းအနှုတ်အရေးကြီးတယ်</span>
-          <span class="pl">ပိုလျံနေရင်တောင် နားလည်မှုဆိုတာ</span>
+          <span class="pl">ပိုလျှံနေရင်တောင် နားလည်မှုဆိုတာ</span>
           <span class="pl">ဘုံးပေါလအော မပေးပစ်သင့်တဲ့အရာဖြစ်တယ်</span>
           <span class="pl">မေတ္တာနဲ့ အမုန်းက အလေးချိန် အတူတူပဲ ဖြစ်တယ်</span>
           <span class="pl">ဒီလို နစ် မြုပ်​နေမှုဟာ ဖြေးညှင်းလွန်းတဲ့အခါ</span>
@@ -1255,7 +1298,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မုသားဟာ ငါတို့ ရဲ့ စိတ်ဖြေသိမ့်မှုတွေအတွက်</span>
           <span class="pl">အပြစ်ပုံချစရာ တစ်ခုထဲသောအရာဖြစ်နေရင်ရော</span>
           <span class="pl">ဘယ်လိုလုပ်မလဲ</span>
-          <span class="pl">အဝေးကြီီးကနေကြည့်နေမယ်ဆိုရင်တော့</span>
+          <span class="pl">အဝေးကြီးကနေကြည့်နေမယ်ဆိုရင်တော့</span>
           <span class="pl">ဘာကိုမှ တိတိကျကျ မြင်တွေ့နိုင်မှာမဟုတ်သေးဘူး</span>
           <span class="pl">လွတ်လပ်တဲ့ ကောင်းကင်ကြီးရဲ့ အောက်မှာမှ</span>
           <span class="pl">စည်းမျဉ်း ပုံစံခွက်တွေက လူလုပ်ပစ္စည်းသက်သက်</span>
@@ -1265,12 +1308,12 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မချစ်ရတဲ့ အချစ်ဟာ အမုန်းဖြစ်လာတတ်သလို</span>
           <span class="pl">မပေါက်ကွဲရတဲ့ ဒေါသဟာ</span>
           <span class="pl">လှိုက်စားလောင်မြိုက်မှုကိုသာ ပေးတယ်</span>
-          <span class="pl">ဖြေးညှင်းစွာ ပြိုကျပျက်ဆီးနေမှုဟာ</span>
+          <span class="pl">ဖြေးညှင်းစွာ ပြိုကျပျက်စီးနေမှုဟာ</span>
           <span class="pl">အသေးစိတ်လွန်းတော့ တော်ရုံလူလည်း သတိမထားမိကြဘူး</span>
-          <span class="pl">လူ့ဘဝဟာ ပျက်ဆီးနေပြီးသား လို့ပြောရင်</span>
+          <span class="pl">လူ့ဘဝဟာ ပျက်စီးနေပြီးသား လို့ပြောရင်</span>
           <span class="pl">အဆိုးမြင်လွန်းတယ်လို့ ငါ့ကို ပျက်ရယ်ပြုကြမယ်</span>
           <span class="pl">တကယ်လည်း ဘဝဆိုတာ</span>
-          <span class="pl">မစခင်ထဲက ဆုံံးမယ့် ဇာတ်လမ်းတစ်အုပ်</span>
+          <span class="pl">မစခင်ထဲက ဆုံးမယ့် ဇာတ်လမ်းတစ်အုပ်</span>
           <span class="pl">တေးသွားတစ်ပုဒ်</span>
           <span class="pl">အရှိကို အရှိအတိုင်း သိမြင်နိုင်မှုဟာ</span>
           <span class="pl">ပက်ပက်စက်စက်ကို ရက်စက်လွန်းလှတယ်</span>
@@ -1308,7 +1351,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ကိုယ်တို့ဟာ လေဟာနယ်ထဲကို ဆုတောင်းတွေ လွှတ်တင်ရင်း</span>
           <span class="pl">ပဋိဗိမ္ဗတွေကြားမှာ ပိတ်မိနေပေါ့</span>
           <span class="pl">လောကဟာ ငါတို့ရဲ့ စုတေမှုနှင့် ပဋိသန္ဓေနေမှုကိုကြည့်ပြီး</span>
-          <span class="pl">ဒိဗ္ဗစက္ကုဉာဏ်ရသွားတယ်။</span>
+          <span class="pl">ဒိဗ္ဗစက္ခုဉာဏ်ရသွားတယ်။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">-February. 4.2026</div></div>
         <div class="poem-kicker" style="margin-top:30px">English Translation</div>
@@ -1359,14 +1402,14 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဘဝတွေ အထွေးလိုက်ပြုတ်ကျလာမယ်</span>
           <span class="pl">ဆုံးဖြတ်ချက်အမှားတွေရဲ့ နောက်မှာ</span>
           <span class="pl">ငရဲတစ်ခုလုံးရှိတယ်</span>
-          <span class="pl">ဦးဏှောက်က လှမ်းခိုင်းလို့ တိုးမိတဲ့ ခြေ</span>
+          <span class="pl">ဦးနှောက်က လှမ်းခိုင်းလို့ တိုးမိတဲ့ ခြေ</span>
           <span class="pl">တစ်ခုလုံးပြတ်ထွက်သွားနိုင်တယ်</span>
           <span class="pl">ဒဏ်ရာမရနိုင်တဲ့ နေ့ရက်</span>
           <span class="pl">သို့မဟုတ် နေရာဒေသဆိုတာ မရှိနိုင်ဘူး</span>
           <span class="pl">ငြိမ်သက်ခြင်းမှာ တရားမရနိုင်ရင်</span>
           <span class="pl">ဆူညံပြိုကျခြင်းအသိနဲ့ရော ငြိမ်းအေးနိုင်မှာတဲ့လား</span>
           <span class="pl">ကိုယ်ခြေရာ ကိုယ်မကောက်ရဲခဲ့တော့</span>
-          <span class="pl">ကိုယ့် အဇ္ဇျတ္တ ကိုယ် ချောင်းကြည့်ဖို့ ရှက်လှတယ်</span>
+          <span class="pl">ကိုယ့် အဇ္ဈတ္တ ကိုယ် ချောင်းကြည့်ဖို့ ရှက်လှတယ်</span>
           <span class="pl">ကိုယ့်သရုပ်ပျက်မှုအတွက်</span>
           <span class="pl">ကိုယ့်မှာ အဖြေရှိမယ်ထင်ခဲ့မိတာ</span>
           <span class="pl">ကိုယ်မှားသွားတယ်</span>
@@ -1423,7 +1466,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">တစ်ယောက်က မြင်နေရတယ်ဆိုကတည်းကိုက</span>
           <span class="pl">ငါတို့ဟာ တူညီကြတာပဲပေါ့။</span>
           <span class="pl">ကိုယ်တိုင်က ရိုးစင်းလွန်းကြတော့</span>
-          <span class="pl">မရိုးစွန်းမှုကို လိုအပ်လာတာပဲပေါ့။</span>
+          <span class="pl">မရိုးစင်းမှုကို လိုအပ်လာတာပဲပေါ့။</span>
           <span class="pl">ငါတို့ရဲ့ ကြည်လင်မှုတွေကို</span>
           <span class="pl">အမြဲတစေနောက်ကျိစေအောင်</span>
           <span class="pl">ငါတို့လှုပ်ခတ်နေခဲ့ကြတာပဲပေါ့။</span>
@@ -1462,9 +1505,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ရင့်ကျက်မှုမှာ ကိုယ့်မျက်လုံးတွေ ပို မြင်လာရတာ</span>
           <span class="pl">ပြန်ဆုံ၏မဆုံ၏ဆိုတဲ့ အပေါ်မှာ ကိုယ်ဟာ သတိရမှုကို လောင်းကြေးထပ်ခဲ့တာပါပဲ</span>
           <span class="pl">တစ်ယောက်နဲ့ တစ်ယောက် ကျောခိုင်းနိုင်ခဲ့တာကိုပဲ ဂုဏ်ယူကြဖို့ အပြင် ကိုယ်တို့ ဘာများတတ်နိုင်ခဲ့ကြသလဲ</span>
-          <span class="pl">ဆူးပင်တွေ ကိုယ့်ခန္ဒာမှာ ပေါက်ရောက်နေတော့ ကိုယ့်ကို မပွေ့ဖက်ဖို့ တားဆီးရုံအပြင် ကိုယ် ဘာများတတ်နိုင်ပါ့မလဲ</span>
+          <span class="pl">ဆူးပင်တွေ ကိုယ့်ခန္ဓာမှာ ပေါက်ရောက်နေတော့ ကိုယ့်ကို မပွေ့ဖက်ဖို့ တားဆီးရုံအပြင် ကိုယ် ဘာများတတ်နိုင်ပါ့မလဲ</span>
           <span class="pl">ကိုယ်က ဖြူပါတယ်လို့ ဆိုခဲ့ရင်တောင်</span>
-          <span class="pl">မင်းဟာ သန့်စင်လွန်းတဲ့ အနက်ရောင် အိမ်မက်ကလေး</span>
+          <span class="pl">မင်းဟာ သန့်စင်လွန်းတဲ့ အနက်ရောင် အိပ်မက်ကလေး</span>
           <span class="pl">ဘဝမှာ မင်း ဒုက္ခကင်းဝေးစွာ ရှင်သန်ခဲ့ချိန်မှာ</span>
           <span class="pl">ကိုယ်ဟာ မင်းထိမိတဲ့ ဆူး</span>
           <span class="pl">တိုက်မိခဲ့တဲ့ ခလုတ်</span>
@@ -1473,9 +1516,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဆေးလိပ် မီးပွား တစ်ပွင့်</span>
           <span class="pl">ကိုယ်ဟာ နောက်ကျတတ်လွန်းတဲ့ စင်တာကလော့</span>
           <span class="pl">ကိုယ်ဟာ မောဟိုက်နေသူပါကွာ</span>
-          <span class="pl">အိမ်မက်ဟာ ညမှာ မမက်ခဲ့ရင်တောင်</span>
+          <span class="pl">အိပ်မက်ဟာ ညမှာ မမက်ခဲ့ရင်တောင်</span>
           <span class="pl">နေ့ မှာ မက်မြင်တတ်သလို</span>
-          <span class="pl">အိမ်မက်လို မပျက်မကွက် လွမ်းဆွတ်မှုနဲ့ ကိုယ်ဟာ ခြောက်သွေ့နေသူပါ</span>
+          <span class="pl">အိပ်မက်လို မပျက်မကွက် လွမ်းဆွတ်မှုနဲ့ ကိုယ်ဟာ ခြောက်သွေ့နေသူပါ</span>
           <span class="pl">လူကောင်းသူကောင်းတွေဟာ ဒုက္ခများတတ်တယ်ဆိုတဲ့</span>
           <span class="pl">အယူအဆကြီးနဲ့ ရှင်သန်ရမှာ အားနာတယ်</span>
           <span class="pl">ကိုယ်ဟာ ဆိုးမိုက်သူ</span>
@@ -1507,7 +1550,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဆေးတံထဲ တရှဲရှဲလောင်ကျွမ်းသွားကြ</span>
           <span class="pl">တခုခုဆို နှင်းစက်တွေကိုပဲ ယိုးစွပ်ရမယ်</span>
           <span class="pl">အေးလွန်းတော့လည်း</span>
-          <span class="pl">ဝတ်လစ်စလစ် လျို့ဝှက်ချက်တွေကို</span>
+          <span class="pl">ဝတ်လစ်စလစ် လျှို့ဝှက်ချက်တွေကို</span>
           <span class="pl">တီးတိုးဖလှယ်မိတာပေါ့</span>
           <span class="pl">ဒါကပဲ</span>
           <span class="pl">အပြင်းဆုံး မီးတောက်တွေ</span>
@@ -1531,7 +1574,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဒိုရေမီဖာ မညီတဲ့ သံစဥ်တွေပဲ မွေးထုတ်နေရတော့</span>
+          <span class="pl">ဒိုရေမီဖာ မညီတဲ့ သံစဉ်တွေပဲ မွေးထုတ်နေရတော့</span>
           <span class="pl">ဂစ်တာဟာ စိတ်ဓါတ်ကျလာတယ်</span>
           <span class="pl">ညဟာ  မင်းတို့ မခေါ်လည်းလာမှာပဲကွာလို့ ထေ့ငေါ့ပြီး</span>
           <span class="pl">အိပ်ပျက်ခြင်းတွေကို ကြိုးတုပ်ခေါ်လာခဲ့ပြီ</span>
@@ -1546,7 +1589,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">တကယ်ဆို</span>
           <span class="pl">စောက်ရူးနားကန်းဆိုတဲ့ စကားလေးဟာ</span>
-          <span class="pl">ဘယ်လောက်များလွတ်လပ်သလဲ စဥ်းစားကြည့်ဖူးလား</span>
+          <span class="pl">ဘယ်လောက်များလွတ်လပ်သလဲ စဉ်းစားကြည့်ဖူးလား</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ်မွေးထားတဲ့ အမှောင်က ကိုယ့်ပြန်ခြောက်လှန့်လေခြင်းပေါ့ကွာ</span>
           <span class="pl">သူတစ်ပါးတူးထားတဲ့ တွင်းထဲ ဝင်သေရမှာထက်</span>
@@ -1558,7 +1601,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လေချွန်သံဟာ ပျော်ရွှင်မှုကို ရည်ညွှန်းပါသတဲ့</span>
           <span class="pl">အေးလေ</span>
           <span class="pl">ရှိစုမဲ့စု ပျော်ရွှင်မှုလေးခမျာ</span>
-          <span class="pl">ပင်လယ်အသေထဲ နစ်နေတဲ့ ပုလင်းထဲ အကျဥ်းကျနေခဲ့ပြီ။</span>
+          <span class="pl">ပင်လယ်အသေထဲ နစ်နေတဲ့ ပုလင်းထဲ အကျဉ်းကျနေခဲ့ပြီ။</span>
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span></div>
       </article>
@@ -1680,17 +1723,17 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အဝေးကို ငေးကြည့်မိခြင်းဟာ လေပြင်းမုန်တိုင်းများသဖွယ် ငါ့ကို ထိုးနှက်လို့နေလေရဲ့</span>
-          <span class="pl">မင်းမရှိခြင်းကနေ စပ်ဆက်လို့ ဖြစ်ပေါ်လာတဲ့ ဝေးကွာခြင်းဟာ မနပ်သေးတဲ့ ထမင်းကို စားရသလို ငါ့လည်ချောင်းထဲမှာ တစ် နေတယ်</span>
+          <span class="pl">မင်းမရှိခြင်းကနေ ဆက်စပ်လို့ ဖြစ်ပေါ်လာတဲ့ ဝေးကွာခြင်းဟာ မနပ်သေးတဲ့ ထမင်းကို စားရသလို ငါ့လည်ချောင်းထဲမှာ တစ် နေတယ်</span>
           <span class="pl">တခါတရံမှာ ဘုရင်မကြီး အတွက် အသက်ပေးဝံ့တဲ့ ပျားတစ်ကောင်ရဲ့ အမိန့်နာခံမှုလိုမျိုးနဲ့ ချစ်ခြင်းဟာ စနစ်ကျလွန်းနေတတ်တယ်</span>
           <span class="pl">ဝေးနေတဲ့ ညနေရဲ့ ဂျက်ဇ်ဂီတဟာ တဆစ်ဆစ် ကိုက်ခဲနေတယ်</span>
           <span class="pl">အထီးကျန်မှုဟာ မီးခိုးစော် နံနေတဲ့ ရေကျက်အေးရဲ့ အရသာလို ခါးသက်နေတယ်</span>
-          <span class="pl">အလွမ်းဟာလည်း သွေးနံ့နောက်ကို လိုက်လာတဲ့ ကြောင်တစ်ကောင်လို ချောင်တစ်ချောင်ကနေ ချက်ခြင်းရောက်လာပြီး ငါ့ခြေချောင်းတွေကို တိုးဝှေ့နေတယ်</span>
+          <span class="pl">အလွမ်းဟာလည်း သွေးနံ့နောက်ကို လိုက်လာတဲ့ ကြောင်တစ်ကောင်လို ချောင်တစ်ချောင်ကနေ ချက်ချင်းရောက်လာပြီး ငါ့ခြေချောင်းတွေကို တိုးဝှေ့နေတယ်</span>
           <span class="pl">ဒုက္ခကို မွေးမြူတတ်ခြင်းနဲ့ဆိုတဲ့ အချက်တစ်ခုထဲနဲ့ သံသရာကို ငါတို့ ငြင်းပိုင်ခွင့်ရှိနေပြီပဲလို့ ငါတွေးလိုက်မိတယ်</span>
-          <span class="pl">အတွေးတွေဆိုသည်မှာလည်း ဝါးဆစ်ပိတ်တွေကို မီးရှို့လို့ ပေါက်ကွဲထွက်နေကြသလိုမျိုး ငါ့ဦးဏှောက်မှာ တဖောင်းဖောင်း မြည်နေတယ်</span>
+          <span class="pl">အတွေးတွေဆိုသည်မှာလည်း ဝါးဆစ်ပိတ်တွေကို မီးရှို့လို့ ပေါက်ကွဲထွက်နေကြသလိုမျိုး ငါ့ဦးနှောက်မှာ တဖောင်းဖောင်း မြည်နေတယ်</span>
           <span class="pl">အတူရှိခြင်းဟာ အရက်ဖြူ တစ်ခွက်ကို မော့သောက်လိုက်သလို နွေးထွေးရီဝေစေတယ်</span>
           <span class="pl">ဝေးကွာခြင်းကတော့ အေးခဲနေတဲ့ ဆောင်းညဖြစ်ပြီး နှင်းကိုက်နာတွေလည်း ရတတ်တယ်</span>
-          <span class="pl">နေရာအနှံ့အပြားမှာ ဖြစ်ခြင်းပျက်ခြင်းတွေဟာ စဥ်ဆက်မပြတ်စီးဆင်းနေတဲ့ မြစ်ရေလို အရှိန်အဟုန်နဲ့ စီးဆင်းနေကြတယ်</span>
-          <span class="pl">တီးဝိုင်းဟာ သူ့တို့ရဲ့သီဆိုတီးမှုတ်မှုကို စွန့်လွှတ်ပြီး တေးသွားရဲ့ သိမ်းပိုက်မှုနောက်ကိုသာ လိုက်ကြသလို ငါလည်း သတိရခြင်းရေစီးမှာ လိုက်မျောလိုက်တယ်</span>
+          <span class="pl">နေရာအနှံ့အပြားမှာ ဖြစ်ခြင်းပျက်ခြင်းတွေဟာ စဉ်ဆက်မပြတ်စီးဆင်းနေတဲ့ မြစ်ရေလို အရှိန်အဟုန်နဲ့ စီးဆင်းနေကြတယ်</span>
+          <span class="pl">တီးဝိုင်းဟာ သူတို့ရဲ့သီဆိုတီးမှုတ်မှုကို စွန့်လွှတ်ပြီး တေးသွားရဲ့ သိမ်းပိုက်မှုနောက်ကိုသာ လိုက်ကြသလို ငါလည်း သတိရခြင်းရေစီးမှာ လိုက်မျောလိုက်တယ်</span>
           <span class="pl">ဖြစ်ပျက်မှုမှာ ငါ မျောပါခဲ့တဲ့ ညနေ။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
@@ -1781,17 +1824,17 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">သေမလောက်နက်တဲ့ ဒဏ်ရာတွေနဲ့</span>
           <span class="pl">ဖြေဖျောက်ခက်ခဲ့ မန်မိုရီများ</span>
           <span class="pl">မင်းဆံနွယ်ရဲ့ သင်းပျံ့မှုမှာ အခါခါသေဆုံးရ ငါ့ဈာပနကို</span>
-          <span class="pl">အိမ်မက်မှာ ထင်ထင်ရှားရှား မြင်ရတယ်</span>
+          <span class="pl">အိပ်မက်မှာ ထင်ထင်ရှားရှား မြင်ရတယ်</span>
           <span class="pl">ပြူတင်းပေါက်ကို တွန်းဖွင့်လိုက်တော့</span>
-          <span class="pl">လရိပ်ဟာ စစ်တလင်းကို ခင်ကျင်းထားတယ်</span>
+          <span class="pl">လရိပ်ဟာ စစ်တလင်းကို ခင်းကျင်းထားတယ်</span>
           <span class="pl">တမင်တကာ အပျော်ကို ဖန်နေတဲ့ကြားထဲက</span>
           <span class="pl">ရေခဲလို လုံးပါးပါး အရည်ပျော်ကျသွား</span>
-          <span class="pl">လက်တွဲလျှက် အတူလျှောက်ပြန်နေကျ လမ်းကို မြင်မှ</span>
+          <span class="pl">လက်တွဲလျက် အတူလျှောက်ပြန်နေကျ လမ်းကို မြင်မှ</span>
           <span class="pl">သောက်ဒဏ်ရာတွေနဲ့ ငရဲလို အပူဒဏ်ခံ</span>
           <span class="pl">အိမ်ကိုလည်း အရောက်မပြန်</span>
           <span class="pl">ဪ သောက်လက်စ ဝီစကီခွက်လည်း မှောက်ပြန်ပေါ့</span>
           <span class="pl">စောက် ကံကြမ္မာရယ်</span>
-          <span class="pl">မှိုင်တိုင်တိုင်ပဲ အသက်ရှုနေရတယ်</span>
+          <span class="pl">မှိုင်တိုင်တိုင်ပဲ အသက်ရှူနေရတယ်</span>
           <span class="pl">အခုဆို ရန်ကုန် တမြို့လုံး တစ္ဆေ</span>
           <span class="pl">ငါက တစ်ယောက်ထဲ အသက်ရှင် လောင်မြိုက်နေတဲ့ နွေ</span>
           <span class="pl">အမှတ်တရတွေကို တွေတွေကြီး ထိုင်ငေး</span>
@@ -1808,14 +1851,14 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မင်းလည်း ထားသွား အခါခါ</span>
           <span class="pl">ငါကလည်း ခဏ ခဏ နာတာပါပဲ</span>
           <span class="pl">မင်းက ရှင်ကွဲဖို့ စေခိုင်းသူ</span>
-          <span class="pl">ငါကလည်း အလွမ်းနဲ့တော့ ယှဥ်တွဲမနေနိုင်ဘူး</span>
+          <span class="pl">ငါကလည်း အလွမ်းနဲ့တော့ ယှဉ်တွဲမနေနိုင်ဘူး</span>
           <span class="pl">ရင်ဘတ်ထဲ ငိုနေရမှတော့</span>
-          <span class="pl">အသက်ရှုနေလည်း ငါဟာ သေနေတဲ့ လူအစိုင်အစုကြီးပဲ ဖြစ်မှာ</span>
+          <span class="pl">အသက်ရှူနေလည်း ငါဟာ သေနေတဲ့ လူအစိုင်အစုကြီးပဲ ဖြစ်မှာ</span>
           <span class="pl">အပြစ်ထည့်တွေးမယ်ဆို လူတိုင်း အပြစ်ဘယ်ကင်းမလဲ</span>
           <span class="pl">မင်းသာ အချစ်ထည့်ရှင်းရင်</span>
           <span class="pl">အခုလို ငါလည်း သတိရခြင်း စစ်မက်ခင်းစရာမလို</span>
           <span class="pl">သိပ်ချစ်၍ ကြိုးတွေ တင်းတာကို</span>
-          <span class="pl">အသက်ရှုကြပ်တယ်ဆိုပြီး</span>
+          <span class="pl">အသက်ရှူကြပ်တယ်ဆိုပြီး</span>
           <span class="pl">ဘာကြောင့် ပစ်ပယ်ပြေးရသလဲ ဖြေရှင်းစကား ဆိုပါ</span>
           <span class="pl">ငါက အသံတိတ်ငိုတာမို့ နာမယ်မထင်ခဲ့ဘူးတဲ့လား</span>
           <span class="pl">နင် ညာတယ် ငါသိပ်ရူးခဲ့တာပါ</span>
@@ -1825,7 +1868,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">နောက်တစ်ခေါက် ကံကြုံနိုင်မယ့်အထိ လျှောက်မယ်</span>
           <span class="pl">ပုံပြင်တွေ ဆိုရင်တောင်</span>
           <span class="pl">မင်းက ယုံချင်စရာ အကြောင်းပြချက်</span>
-          <span class="pl">ခေါင်းခါးခြေလက်အစအဆုံး တမ်းတလျှက်ပဲ</span>
+          <span class="pl">ခေါင်းခါးခြေလက်အစအဆုံး တမ်းတလျက်ပဲ</span>
           <span class="pl">ချစ်ခြင်းဟာ ချည်တာပဲ</span>
           <span class="pl">မင်းကို မချည်ရတော့ ကိုယ့်လည်မြိုကိုယ်ချည်ရတယ်</span>
           <span class="pl">အလွမ်းနံရံကို မှီထားတယ်</span>
@@ -1864,11 +1907,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ရောင့်ရဲခွင့်လွှတ်တယ်ဆိုတာ</span>
           <span class="pl">ကိုယ့်ပါးကိုယ်ရိုက်ပြီး ကိုယ့်အသည်းကိုယ်ခွဲရတာပါပဲ</span>
           <span class="pl">မင်းဆွဲထားတဲ့လက်က ငါမဟုတ်ရင်တောင်</span>
-          <span class="pl">မြဲပါစေလို့ တိုးတိုးလေး အမှတ်တမဲ့ရေရွတ်မိသွားတာမျိူးပေါ့</span>
+          <span class="pl">မြဲပါစေလို့ တိုးတိုးလေး အမှတ်တမဲ့ရေရွတ်မိသွားတာမျိုးပေါ့</span>
           <span class="pl">မေ့ပစ်ဖို့ဆိုတာဟာ လွယ်တယ်</span>
           <span class="pl">မေ့မပစ်လိုစိတ်ကတော့ ခက်ရဲ့</span>
           <span class="pl">ကျင့်သားရသွားတော့လည်း</span>
-          <span class="pl">ညစဥ်ညတိုင်း ငရဲကို ကူးချည်သန်းချည်ခရီးတွေကို</span>
+          <span class="pl">ညစဉ်ညတိုင်း ငရဲကို ကူးချည်သန်းချည်ခရီးတွေကို</span>
           <span class="pl">အေးအေးလူလူ ရောက်ပြန်ကူးလူးခဲ့တာချည်းပါပဲ</span>
           <span class="pl">ဒါကို မရေးခင်အထိ မင်းကိုငါမေ့နေခဲ့ပါတယ်။</span>
         </div>
@@ -1890,21 +1933,21 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဆင်တူ ကော်ဖီခွက်တွေကို ရိုက်ခွဲပစ်ခဲ့ပေမယ့်</span>
           <span class="pl">လက်ကိုင်ကိုင်းလေးပဲ ကျိုးသွားတဲ့ တခြမ်းပဲ့ခွက်အစုတ်ကို</span>
           <span class="pl">ရေမဆေးပဲ ကော်ဖီတွေ အချိန်ပြည့်မလပ်အောင်ထည့်ဖျော်ထားတယ်</span>
-          <span class="pl">အိပ်မရတဲ့ ညတွေဟာ သုဿန်တစပြင်ထက်ကိုပိုတိတ်ဆိတ်လာမှာပဲ</span>
+          <span class="pl">အိပ်မရတဲ့ ညတွေဟာ သုဿာန်တစပြင်ထက်ကိုပိုတိတ်ဆိတ်လာမှာပဲ</span>
           <span class="pl">ဆောင်းကြောင့် ခြောက်သွေ့မယ့်နှုတ်ခမ်းတွေဟာလည်း</span>
           <span class="pl">အရင်လို အနွေးဓါတ်မရနိုင်တော့တာ သိတဲ့စိတ်နဲ့</span>
           <span class="pl">တင်းတင်းစေ့ထားကြတယ်</span>
           <span class="pl">ဆံနွယ်တွေကို အိပ်မက်ထဲမှာ သပ်တင်ပေးဖြစ်တယ်</span>
           <span class="pl">ပြန်လာပါဆိုတဲ့ messages တွေကို စိတ်နဲ့ အကြိမ်ကြိမ်ပို့တယ်</span>
           <span class="pl">အတူ လျှောက်ဖူးတဲ့ လမ်းတွေ မြင်ရင် ရုတ်တရက်လမ်းပျောက် သွားတယ်</span>
-          <span class="pl">မစားရတဲ့ စပျစ်သီးကို စောက်ရမ်းချဥ်တဲ့အကြောင်းအော်ပြောချင်လာတယ်</span>
+          <span class="pl">မစားရတဲ့ စပျစ်သီးကို စောက်ရမ်းချဉ်တဲ့အကြောင်းအော်ပြောချင်လာတယ်</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မှတ်သားတတ်တဲ့ ဉာဏ်ကိုသုံးပြီး မေ့ဖို့ ကြိုးစားရတယ်ဆိုတာက</span>
-          <span class="pl">ဇီဝဖြစ်စဥ်ကို ပြောင်းပြန်ပြန်လှည့်ရတာလေ</span>
+          <span class="pl">ဇီဝဖြစ်စဉ်ကို ပြောင်းပြန်ပြန်လှည့်ရတာလေ</span>
           <span class="pl">ခက်သမှ သိပ်ခက်ပဲ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒီခန္ဓာနဲ့ ဒီစိတ်ဆိုပေမယ့်</span>
-          <span class="pl">နေ့ရက်တွေကို အရင်လို အချိတ်အဆက်မိမိ မလှော်ခတ်နိုင်တော့တာ အံသြစရာပေါ့</span>
+          <span class="pl">နေ့ရက်တွေကို အရင်လို အချိတ်အဆက်မိမိ မလှော်ခတ်နိုင်တော့တာ အံ့သြစရာပေါ့</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အရှိတရားကို ငြင်းဆန်နေရတာ ပင်ပန်းလွန်းလာတဲ့နောက်</span>
           <span class="pl">တစ်ယောက်ထဲဆိုတာ လက်သင့်ခံရတယ်</span>
@@ -1935,7 +1978,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ပြန်ချင်စိတ်ရှိမှ</span>
           <span class="pl">အိမ်ဆိုတာ ရှိလာမှာတဲ့</span>
           <span class="pl">ကမ်းမယ့်လက်တွေကို အချိန်မဖြုန်းကြနဲ့လို့</span>
-          <span class="pl">အော် အော်ပြောနေရတာကိုက သူစတိုင်လ်လေ</span>
+          <span class="pl">အော် အော်ပြောနေရတာကိုက သူ့စတိုင်လ်လေ</span>
           <span class="pl">စိတ်ရဲ့အပေါက်အပြဲတွေကို တမင် အဆင်တန်ဆာလိုထားတာတဲ့ဗျား</span>
           <span class="pl">သံသရာ မဆုံး မချင်း</span>
           <span class="pl">ဂျင်းဘောင်းဘီအပြဲပဲ ဝတ်မှာလို့ သူ ပြောတယ်။</span>
@@ -1950,7 +1993,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">တစ်ခုခုဆို သိပ်ချစ်တာပဲ ဆိုတဲ့ စကားနဲ့</span>
-          <span class="pl">လည်ပင်းကို အသက်ရှုကြပ်အောင် မရစ်ပတ်စေချင်ဘူး။</span>
+          <span class="pl">လည်ပင်းကို အသက်ရှူကြပ်အောင် မရစ်ပတ်စေချင်ဘူး။</span>
           <span class="pl">ချစ်ခြင်းဟာ ချည်တာပဲ</span>
           <span class="pl">ငါနားလည်ပါတယ်။</span>
           <span class="pl">ဘယ်လို သက်တောင့်သက်သာ</span>
@@ -1965,7 +2008,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အတင်းအကြပ်ဆုပ်ကိုင်သမျှ အရာအားလုံးဟာ</span>
           <span class="pl">ပုံပျက်ရင်ပျက် မပျက်ရင် လွတ်ထွက်သွားတာပဲ။</span>
           <span class="pl">အဲ့ဒီအခါကျ</span>
-          <span class="pl">အမှားလို့ခေါင်းစဥ်တပ်ရင်လည်း ရဲရဲကြီးခံရလိမ့်မယ်။</span>
+          <span class="pl">အမှားလို့ခေါင်းစဉ်တပ်ရင်လည်း ရဲရဲကြီးခံရလိမ့်မယ်။</span>
           <span class="pl">အိမ်မပြန်ဖြစ်တော့တဲ့ ငှက်တွေ တကယ်ရှိတယ်။</span>
           <span class="pl">စိတ်ထဲမှာပဲ ပိတ်ပစ်လိုက်တဲ့ တံခါးတွေလေ</span>
           <span class="pl">မငိုရဖို့က ရယ်သံတွေထက် ပိုအရေးကြီးပါရဲ့။</span>
@@ -2042,11 +2085,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မတရားမှုတိုင်းကို ခေါင်းငုံ့ငြိမ်သက်မိနေတဲ့အခါ</span>
           <span class="pl">ငါတို့ဟာ သေဆုံးနေတဲ့ လူအစုအဝေး ဖြစ်သွားမှာမို့ပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">စကြဝဠာရဲ့ ဖရိုဖရဲဖြစ်မှု ကြားမှာမှ</span>
+          <span class="pl">စကြာဝဠာရဲ့ ဖရိုဖရဲဖြစ်မှု ကြားမှာမှ</span>
           <span class="pl">အစီအစဉ်တကျဖြစ်မှုတစ်ခုခုကို</span>
           <span class="pl">ဘယ်သူမဆို လိုချင်နေကြတယ်။</span>
           <span class="pl">တကယ်တမ်း ဘယ်အရာမှ</span>
-          <span class="pl">အစီအစဥ်တကျမရှိတာကိုက</span>
+          <span class="pl">အစီအစဉ်တကျမရှိတာကိုက</span>
           <span class="pl">သဘာဝနိယာမ တစ်ခုဖြစ်နေတာလေ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မှောင်ရီဝိုးတဝါးညတွေမှာလည်း</span>
@@ -2065,7 +2108,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ငါ့ကိုယ်ငါ ဖွင့်ကြည့်မိသလောက်တော့လည်း မင်း ငါ့ကိုမမြင်နိုင်ပါဘူး</span>
           <span class="pl">သို့ပေမယ့်လည်း ငါ့ကိုယ်ငါမြင်နိုင်တာထက်ပိုပြီး မင်းက မြင်နိုင်ပြန်ရော</span>
           <span class="pl">တီကောင် ဘယ်ကိုကွေ့မလဲတီကောင်ကိုယ်တိုင်ကလွဲပြီး ဘယ်သူမှမသိနိုင်ဘူးပေါ့</span>
-          <span class="pl">ရောခ့်တေးသွားတွေဟာလည်း ကွေ့ဝိုက် ရစ်ဝဲနေတဲ့ သိမ်းငှက်တစ်ကောင်လို ငါ့ကို ချောင်းမြောင်းတိုက်ခိုက်ဖို့ စောင့်နေတာပေါ့</span>
+          <span class="pl">ရော့ခ်တေးသွားတွေဟာလည်း ကွေ့ဝိုက် ရစ်ဝဲနေတဲ့ သိမ်းငှက်တစ်ကောင်လို ငါ့ကို ချောင်းမြောင်းတိုက်ခိုက်ဖို့ စောင့်နေတာပေါ့</span>
           <span class="pl">အမှောင်ဆုံးညတွေကို စိန်ခေါ်ရဲဖို့ အမှောင်ဆုံး စိတ်ဓာတ်ဟာ လိုမှာပဲ</span>
           <span class="pl">တစ်ယောက်ယောက်ကို စကားပြောရမယ်ဆို အဲ့ဒီတစ်ယောက်ယောက်က နားထောင်နေမှဖြစ်မှာ</span>
           <span class="pl">လူတွေက ငါ့ကို တခုခုပြောဆိုလိုက်ဖို့ ကြိုးစားကြတိုင်း ငါနားမထောင်ခဲ့သလိုပေါ့</span>
@@ -2075,7 +2118,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">တိမ်တွေက လ ကို ဖုံးကွယ်ထားတာမဟုတ်ဘဲ တိမ်တွေကသာ ငါတို့ကို လ ဆီကနေ ဖုံးကွယ်လိုက်တာ</span>
           <span class="pl">ငါမျှော်လင့်တာ ဘာပဲဖြစ်ဖြစ် မင်းတတ်နိုင်မှာ မဟုတ်ဘူး အချစ်ကလေး</span>
           <span class="pl">ဘာဖြစ်လို့လဲ ဆိုရင် ငါက ဘာကိုမှ မမျှော်လင့်တော့လို့ပါပဲ</span>
-          <span class="pl">လှိုင်းတွေဟာ သူတို့ ပြေးလာစဥ်ကတည်းက ကမ်းခြေနဲ့ တစ်ထပ်ထဲကျနေပြီးသားပါပဲ။</span>
+          <span class="pl">လှိုင်းတွေဟာ သူတို့ ပြေးလာစဉ်ကတည်းက ကမ်းခြေနဲ့ တစ်ထပ်ထဲကျနေပြီးသားပါပဲ။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
         <div class="poem-kicker" style="margin-top:30px">English Translation</div>
@@ -2141,11 +2184,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မနက်ဖြန် ရဲ့ အဓိပ္ပာယ်တွေက</span>
           <span class="pl">ငါတို့ကိုလာလာပြီး စိုးမိုးနေတယ်</span>
           <span class="pl">ဘဝရဲ့ ဆိုးယုတ်မှုတွေကို</span>
-          <span class="pl">ဘာကြောင့် ခေါင်းစဥ်တပ်နေရဦးမှာလဲ</span>
+          <span class="pl">ဘာကြောင့် ခေါင်းစဉ်တပ်နေရဦးမှာလဲ</span>
           <span class="pl">ဒါကိုက ငါတို့ရှင်သန်နေရတဲ့ ကမ္ဘာကြီးပဲလေ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ငါမပျော်တဲ့နေ့တွေကို</span>
-          <span class="pl">ငါပျော်ခဲ့တဲ့နေ့တွေနဲ့ ခြေဖျက်ဖို့ကြိုးစားမယ်</span>
+          <span class="pl">ငါပျော်ခဲ့တဲ့နေ့တွေနဲ့ ချေဖျက်ဖို့ကြိုးစားမယ်</span>
           <span class="pl">ပြီးပါပြီလို့ စာတန်းမထိုးခင်</span>
           <span class="pl">ရုပ်ရှင်ရုံထဲကနေ ထွက်ခွာသူလို ငါလေလွင့်မယ်</span>
           <span class="gap" aria-hidden="true"></span>
@@ -2179,7 +2222,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">သောကတွေ လောက်လို တဖွားဖွားတက်လာတဲ့အခါ</span>
           <span class="pl">စကားလုံးတွေကို အန်ထုတ်ပစ်ဖို့ အကောင်းဆုံးအချိန်</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အချိန်လွန်အိမ်မက်တွေ ကို</span>
+          <span class="pl">အချိန်လွန်အိပ်မက်တွေ ကို</span>
           <span class="pl">သိမ်းဆည်းထားတတ်သူဟာ လွန်စွာ မိုက်မဲသူ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">သိုးနေတဲ့ ထမင်းအနပ်တွေကို စားဖို့</span>
@@ -2239,11 +2282,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မပြောဖြစ်တော့ပါ စကားလုံးတွေ ...</span>
           <span class="pl">လွတ်လပ်စွာ မျက်ရည်ကျခွင့်ရချိန်မှာ</span>
           <span class="pl">နှုတ်ခမ်း တွန့်ကွေးရုံလောက်ပဲ ပြုံးမိတော့တာ...</span>
-          <span class="pl">အားလုံးအဆင်ပြေသွားမှာပါလို့ ရေရွတ်နေစဥ်မှာပဲ</span>
+          <span class="pl">အားလုံးအဆင်ပြေသွားမှာပါလို့ ရေရွတ်နေစဉ်မှာပဲ</span>
           <span class="pl">အရာရာ ပြိုကျပျက်စီးသွားခဲ့တာ...</span>
           <span class="pl">ကြိုတင်ကြံဆ တွေးတောထားလို့ မရနိုင်တဲ့ အရာတွေပဲ</span>
-          <span class="pl">ငါတို့ရဲ့ နေ့စဥ်ဘဝမှာ ပြည့်နှက်နေတာ…</span>
-          <span class="pl">ဒါကြောင့်ပဲ ဥပေက္ခာနဲ့ လစ်လျူရှုမှုကို</span>
+          <span class="pl">ငါတို့ရဲ့ နေ့စဉ်ဘဝမှာ ပြည့်နှက်နေတာ…</span>
+          <span class="pl">ဒါကြောင့်ပဲ ဥပေက္ခာနဲ့ လျစ်လျူရှုမှုကို</span>
           <span class="pl">ခါးဝတ်ပုဆိုးလို ဝတ်ဆင်ဖို့ ဆုံးဖြတ်ထားပြီးပါပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ့်ကိုယ်ကိုယ်မှ မအေးချမ်းစေနိုင်ရင်</span>
@@ -2269,7 +2312,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဒေါသဟာ နေရောင်လို တောက်ပနေတယ်</span>
           <span class="pl">ရှင်သန်မှုဟာ ရုပ်ဆိုးအကျည်းတန် လေးလံနေတယ်</span>
           <span class="pl">သေခြင်းဟာ မသိကျွမ်းရသေးတဲ့</span>
-          <span class="pl">အရင်းအနှီးဆုံး သူငယ်ချင်းတစ်ယောက်လို ရှိနေတယ်</span>
+          <span class="pl">အရင်းနှီးဆုံး သူငယ်ချင်းတစ်ယောက်လို ရှိနေတယ်</span>
           <span class="pl">လမ်းကို ရှာနေရတယ်ဆိုတာ</span>
           <span class="pl">လမ်းပျောက်နေလို့</span>
           <span class="pl">အမှားတွေ ကြီးရင့်လာခြင်းက</span>
@@ -2286,17 +2329,17 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">ဘယ်တော့မှ မသေဆုံးမယ့် အရာတွေက အချစ်၊ အလွမ်း၊ Death Metal။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အချစ်က ပိုးဟပ်တွေလို မရှိနေစေချင်လျှင်တောင် အကြိမ်ကြိမ် ရှင်ပြန်ထမြောက်လာဦးမယ့် ဆိုဒ်နဲ့ အခု ငါ့ဘဝ တစ်ခုလုံး ​ရော့ခ်အန်န်ရိုးလ်ပဲ။ အလွမ်း က အဆိပ်သင့်ပျားရည်စက်။ Death metal တစ်ပုဒ်ကတော့ မင်းခေါင်းကို ဖြတ်မယ့် ဓားစက်ပေါ့။</span>
+          <span class="pl">အချစ်က ပိုးဟပ်တွေလို မရှိနေစေချင်လျှင်တောင် အကြိမ်ကြိမ် ရှင်ပြန်ထမြောက်လာဦးမယ့် ဆိုဒ်နဲ့ အခု ငါ့ဘဝ တစ်ခုလုံး ​ရော့ခ်အန်ရိုးလ်ပဲ။ အလွမ်း က အဆိပ်သင့်ပျားရည်စက်။ Death metal တစ်ပုဒ်ကတော့ မင်းခေါင်းကို ဖြတ်မယ့် ဓားစက်ပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မင်းသိလား။ အရာရာကို အချစ်ထည့်တွေးတာက ကိုုုုုုုုယ့်အားနည်းချက်ကို လှစ်ဟ ပြသလိုပဲ။ ဒါဟာ ငါ့ရဲ့ သေကွင်းသတ်ကွင်း၊ ငါ့ကို သတ်လှည့်ပါလို့ ပြောမယ့် death metal တစ်ပုုဒ်။</span>
+          <span class="pl">မင်းသိလား။ အရာရာကို အချစ်ထည့်တွေးတာက ကိုယ့်အားနည်းချက်ကို လှစ်ဟ ပြသလိုပဲ။ ဒါဟာ ငါ့ရဲ့ သေကွင်းသတ်ကွင်း၊ ငါ့ကို သတ်လှည့်ပါလို့ ပြောမယ့် death metal တစ်ပုဒ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">သွေးသံတရဲရဲ့ နေ့ရက်တွေမှာ Breakdown မပါခဲ့ရင်၊ ဖက်ကြမ်းတစ်လိပ် မဖွာဖြစ်ရင်၊ အိမ်တွင်းဖြစ် အရက်ကြမ်းတစ်ခွက် မသောက်ဖြစ်ရင် ဆားမပါတဲ့ဟင်းလို၊မရက်စက်တတ်တဲ့ ငရဲလို ရှင်သန်မှုဟာ ပေါ့ရွှတ်နေလိမ့်မယ်။</span>
+          <span class="pl">သွေးသံတရဲရဲ နေ့ရက်တွေမှာ Breakdown မပါခဲ့ရင်၊ ဖက်ကြမ်းတစ်လိပ် မဖွာဖြစ်ရင်၊ အိမ်တွင်းဖြစ် အရက်ကြမ်းတစ်ခွက် မသောက်ဖြစ်ရင် ဆားမပါတဲ့ဟင်းလို၊မရက်စက်တတ်တဲ့ ငရဲလို ရှင်သန်မှုဟာ ပေါ့ရွှတ်နေလိမ့်မယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">သွေးရဲ့အရောင်ကို သိသလား၊ သွေးရဲ့ မယ်လိုဒီကို သိသလား။ သွေးဟာ ခမ်းနားတောက်ပစွာ နီစွေးပြချိန်မှာ မျက်ရည်ဟာ စော်ကားရာ ရောက်သတဲ့။ အလွမ်းရဲ့ ထုထည်ဟာ အမြဲထူထပ်တဲ့ တောတောင်၊ လမ်းမှားစေတဲ့ မှုန်ဝါးမှုတွေ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဆိုတော့ အချစ်၊ အလွမ်း၊ death metal ဟာ ငရဲ။ ငရဲက လက်ရှိရဲ့ ပစ္စုပ္ပန်ကို ခိုးယူထားတယ်။ အလွမ်းက အမောကို မမောဖို့ တားနေတယ်။ Death Metal တစ်ပုဒ်ကတော့ အတွေးတွေကို ရက်စက်တတ်ဖို့ သင်ကြားနေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကြုံရင် သိမယ်။ မကြုံဖူးသေးသူတွေ အတွက်လည်း တနေ့နေ့မှာ သိလာမယ်။ ရက်စက်မှုမှန်သမျှဟာ စွဲလမ်းခြင်းက စတယ်။စွဲလမ်းခြင်းမှန်သမျှကို အသွေးအသားက အမြဲတောင့်တနေတယ်။ အသစ်လို့ ငါတို့ ထင်ခဲ့သမျှဟာ ဟောင်းနွမ်းနေတယ်။ Death Metal တစ်ပုဒ်ရဲ့ distortion တွေက ငါ့ကို အပိုင်းပိုင်း လှီးဖြတ်နေတယ်။ ဘာကောင်းတာရှိလဲ သိချင်ရင်တော့ ငါ့ဦးဏှောက်ကို ဖောက်စားလိုက်ပါ။ အချစ်၊ အလွမ်း၊ death metal ရောထွေးနေတယ်။</span>
+          <span class="pl">ကြုံရင် သိမယ်။ မကြုံဖူးသေးသူတွေ အတွက်လည်း တနေ့နေ့မှာ သိလာမယ်။ ရက်စက်မှုမှန်သမျှဟာ စွဲလမ်းခြင်းက စတယ်။စွဲလမ်းခြင်းမှန်သမျှကို အသွေးအသားက အမြဲတောင့်တနေတယ်။ အသစ်လို့ ငါတို့ ထင်ခဲ့သမျှဟာ ဟောင်းနွမ်းနေတယ်။ Death Metal တစ်ပုဒ်ရဲ့ distortion တွေက ငါ့ကို အပိုင်းပိုင်း လှီးဖြတ်နေတယ်။ ဘာကောင်းတာရှိလဲ သိချင်ရင်တော့ ငါ့ဦးနှောက်ကို ဖောက်စားလိုက်ပါ။ အချစ်၊ အလွမ်း၊ death metal ရောထွေးနေတယ်။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
         <div class="poem-kicker" style="margin-top:30px">English Version</div>
@@ -2358,7 +2401,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အတွေးမောတွေနဲ့ ခုတ်မောင်းနေတဲ့ ရထားဟာ</span>
-          <span class="pl">နွေဦးကို လက်လှမ်းမှီပါ့မလား စိုးရွံ့နေတယ်</span>
+          <span class="pl">နွေဦးကို လက်လှမ်းမီပါ့မလား စိုးရွံ့နေတယ်</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အိမ်လို့ ရေရွတ်သံတွေ ခဏလောက် အသံတိုးပေးပါ</span>
           <span class="pl">ထီးတည်းမနက်တွေတိုင်း</span>
@@ -2405,8 +2448,8 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">တခုသော နံနက်ခင်းရဲ့ လမ်းခုလတ်တစ်နေရာရာမှာ ငါဟာ မှိုင်ငေးနေမိတယ်။</span>
           <span class="pl">မိုးစက်တွေဟာ ခေါင်မိုးကနေ ယိုစိမ့်လာပြီး ဆေးလိပ်ပြာခွက်ထဲကို တပေါက်ပေါက် ကျဆင်းလာနေတယ်။</span>
           <span class="pl">ပုံစံမတူတဲ့ စတီးဇလုံတွေ၊ပန်းကန်ပြားတွေ၊ဇွန်းတွေဟာ ဘေစင်မှာ အဆင်ပြေသလို ပေကျံစွာ ထပ်ရပ်စီရီထားတယ်။</span>
-          <span class="pl">စတီးလ်ခြောက်ကြိုးတပ်ဂီတာဟာ သံစဥ်ကို မွေးထုတ်နိုင်ဖို့ ငါ့လက်တွေကို အားကိုးနေတယ်။</span>
-          <span class="pl">ဦးဏှောက်ရဲ့ ညံ့ဖျင်းစွာ စေခိုင်းတတ်မှုကြောင့် ငါ့လက်တွေဟာ သံစဥ်ချိုမြမြတွေ မွေးမထုတ်ပေးနိုင်ခဲ့ဘူး။</span>
+          <span class="pl">စတီးလ်ခြောက်ကြိုးတပ်ဂီတာဟာ သံစဉ်ကို မွေးထုတ်နိုင်ဖို့ ငါ့လက်တွေကို အားကိုးနေတယ်။</span>
+          <span class="pl">ဦးနှောက်ရဲ့ ညံ့ဖျင်းစွာ စေခိုင်းတတ်မှုကြောင့် ငါ့လက်တွေဟာ သံစဉ်ချိုမြမြတွေ မွေးမထုတ်ပေးနိုင်ခဲ့ဘူး။</span>
           <span class="pl">ဖျော်ထားတာနှစ်နာရီကျော်ကြာလာလို့ အေးစက်နေဆဲကော်ဖီတစ်ခွက်ဆီ လက်လှမ်းတယ်။</span>
           <span class="pl">အဲ့ဒီကော်ဖီခွက်ထဲ ခွင့်ပြုချက်မရပဲ ဝင်သေနေတဲ့ ဖြုတ် တစ်ကောင် ကို ဖယ်ထုတ်လိုက်တယ်။</span>
           <span class="pl">ကော်ဖီကို တစ်ငုံ ငုံတယ်။</span>
@@ -2446,7 +2489,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ငြိမ်းချမ်းမှုက မိုးစက်တွေလို ရွာမကျလာ</span>
           <span class="pl">ငြိမ်းအေးမှုက တည်ဆောက်ယူရမှာ</span>
           <span class="pl">ကိုယ်က တည်ဆောက်သူဆိုရင်</span>
-          <span class="pl">ပြိုကျပျက်ဆီးခြင်းနဲ့ ရင်းနှီးကျွမ်းဝင်ရဦးမှာ</span>
+          <span class="pl">ပြိုကျပျက်စီးခြင်းနဲ့ ရင်းနှီးကျွမ်းဝင်ရဦးမှာ</span>
           <span class="pl">အဖြေတွေက ရှာဖွေသူကို</span>
           <span class="pl">သစ်ငုတ်တို လို စောင့်နေတယ်</span>
           <span class="pl">လှိုင်းလုံးတွေရဲ့ အောက်မှာ</span>
@@ -2456,7 +2499,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">နေရာတွေကို နာရီတွေက</span>
           <span class="pl">စည်းချက်မှန်မှန် တိုက်စားနေတယ်</span>
           <span class="pl">ချောက်ကမ်းပါးစွန်းမှာ ရပ် ရဲမရဲ ဆိုတာကလည်း</span>
-          <span class="pl">ချောက်ရဲ့ အတိမ်အနက်နဲ့ သက်ဆိုင်သေးတယ်််လေ။</span>
+          <span class="pl">ချောက်ရဲ့ အတိမ်အနက်နဲ့ သက်ဆိုင်သေးတယ်လေ။</span>
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
@@ -2474,7 +2517,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မစိမ်းစိုလိုသူဟာ</span>
           <span class="pl">သူ့အကိုင်းအခက်တွေသူ ဖြုတ်ချလိုက်ပြီ</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">သံယောဇဥ်ကြိုးတွေဟာ ပြတ်ဖို့ ခက်နေတုန်းပဲ</span>
+          <span class="pl">သံယောဇဉ်ကြိုးတွေဟာ ပြတ်ဖို့ ခက်နေတုန်းပဲ</span>
           <span class="pl">အလွမ်းကို ဘယ်ဓားနဲ့ ခုတ်ထစ်သတ်ဖြတ်ရမလဲ</span>
           <span class="pl">ကိုယ့်ရင်ဘတ်ကိုယ်ပြန်ထိုးဖို့ ဆုံးဖြတ်လိုက်မှ</span>
           <span class="pl">တားလိုတဲ့ လက်တွေကို ရွံတယ်</span>
@@ -2528,7 +2571,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အားနာပါးနာတွေ ရပ်လိုက်ပြီ</span>
           <span class="pl">စိတ်ရိုင်းကို အတင်းဖိရင်း ကောင်းအောင်ကြိုးစားနေတာတွေ</span>
           <span class="pl">ရပ်လိုက်ပြီ</span>
-          <span class="pl">ချစ်ခြင်းမေတ္တာ အမည်ခံ အတ္တကွန်ယက်တွေအောက်</span>
+          <span class="pl">ချစ်ခြင်းမေတ္တာ အမည်ခံ အတ္တကွန်ရက်တွေအောက်</span>
           <span class="pl">ကိုယ့်ကိုယ်ကို အတင်းမသွတ်သွင်းတော့ဘူး</span>
           <span class="pl">ငါလျှောက်မယ့်လမ်းဟာ ငရဲဆိုလည်း</span>
           <span class="pl">စိတ်အေးအေးနဲ့ လှမ်းမယ်</span>
@@ -2552,7 +2595,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အိမ်မက်တွေကတော့</span>
+          <span class="pl">အိပ်မက်တွေကတော့</span>
           <span class="pl">ပျော်စရာတချို့ကို တစက်စက် ယိုစိမ့်ပေးနေပါတယ်။</span>
           <span class="pl">ရင်ခွင်တစ်ခုလုံးက</span>
           <span class="pl">ဆူးနှင်းဆီတောကို ပျိုးကြဲနေရလို့ မအားလပ်ခဲ့ဘူး။</span>
@@ -2565,7 +2608,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မင်းဖျော် ငါဖျော် ငြင်းနေရပုံကိုက ချိုနေတတ်ရဲ့။</span>
           <span class="pl">အမှားတွေဟာလည်း အခါးလိုပဲ အရသာတစ်ခု ဖြစ်နေ​သေးရဲ့။</span>
           <span class="pl">အခါးကို ငြင်းဆန်ထုတ်ပစ်လို့မရတဲ့ ကိုယ်တို့ဘဝကြီးမှာ</span>
-          <span class="pl">အမှားဟာ ယှဥ်တွဲနေထိုင်ရမယ့် ပြယုဂ် တစ်ခု။</span>
+          <span class="pl">အမှားဟာ ယှဉ်တွဲနေထိုင်ရမယ့် ပြယုဂ် တစ်ခု။</span>
           <span class="pl">အချစ်က ရီဝေရစ်မူးစေရင်</span>
           <span class="pl">လှိုင်းအငြိမ့်အတိုင်း လိုက်ပါစီးမျောကြမယ်။</span>
           <span class="pl">လှိုင်းမူးချိန်မှာ မလိုတဲ့ အခါးတွေကို အန်ထုတ်ကြမယ်။</span>
@@ -2573,11 +2616,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အမှောင်ချိန်တွေမှာ မမြင်မစမ်းနဲ့ လက်တွဲထားကြမယ်။</span>
           <span class="pl">အချစ်ကို ဂရင်ဒါနဲ့ ကြိတ်</span>
           <span class="pl">တစ်တိုင်စာ လိပ်သောက်ရင်း ...</span>
-          <span class="pl">နေ့စဥ် ရေလောင်းပေါင်းသင် မြက်ရှင်းရင်း</span>
+          <span class="pl">နေ့စဉ် ရေလောင်းပေါင်းသင် မြက်ရှင်းရင်း</span>
           <span class="pl">ဆူးနှင်းဆီတွေကို ဆက်လက် စိုက်ပျိုးကြစို့။</span>
           <span class="pl">ဘာကြောင့်လဲဆိုတော့</span>
           <span class="pl">အချစ်ဟာ ရောက်ရှိသွားရမယ့်နေရာ တစ်ခုမဟုတ်ဘဲ</span>
-          <span class="pl">ဆက်လက်စိုက်ပျိုးနေရမယ့် ဉယျာဥ်တစ်ခု ဖြစ်နေလို့ပါပဲ။</span>
+          <span class="pl">ဆက်လက်စိုက်ပျိုးနေရမယ့် ဥယျာဉ်တစ်ခု ဖြစ်နေလို့ပါပဲ။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
@@ -2588,7 +2631,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အဓိပ္ပါယ်တစ်ပိဿာနဲ့ သံတစ်ပိဿာ</span>
+          <span class="pl">အဓိပ္ပာယ်တစ်ပိဿာနဲ့ သံတစ်ပိဿာ</span>
           <span class="pl">ဘယ်ဟာက ပိုလေးသလဲ</span>
           <span class="pl">၁၀၀ ဆီ ချီတက်နေတဲ့ သုညနဲ့</span>
           <span class="pl">၁၀၀ ဆီက ပြန်လာတဲ့</span>
@@ -2607,14 +2650,14 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">သွေးစက်တွေက ပေးတဲ့ ဖျော်ဖြေရေးကမှ</span>
           <span class="pl">တကယ့်လူကြိုက်များတယ်</span>
           <span class="pl">သွေးနဲ့ ခင်းတဲ့ လမ်းကမှ</span>
-          <span class="pl">ခိုင်ခန့်တယ်််််လို့ ကြေညာကြတယ်</span>
+          <span class="pl">ခိုင်ခန့်တယ်လို့ ကြေညာကြတယ်</span>
           <span class="pl">မြူတွေလို ဝေဝါးမှုမျိုးကိုမှ</span>
           <span class="pl">တမင်တကာ ဖန်တီးယူကြတဲ့ခေတ်ကြီးမှာ</span>
           <span class="pl">မျက်ရည်နဲ့ မိုးထားတဲ့ ဘဝတွေအတွက်</span>
-          <span class="pl">အဓိပ္ပါယ်တစ်ခုခုယူလိုက်စမ်းပါ</span>
+          <span class="pl">အဓိပ္ပာယ်တစ်ခုခုယူလိုက်စမ်းပါ</span>
           <span class="pl">မိုးထဲရေထဲ ငိုလို့ရမယ့်နေ့ရက်ကို ရှာလိုက်စမ်းပါ</span>
           <span class="pl">ဟောဒီမှာ</span>
-          <span class="pl">အဓိပ္ပါယ်တစ်ပိဿာ</span>
+          <span class="pl">အဓိပ္ပာယ်တစ်ပိဿာ</span>
           <span class="pl">အလကား ယူသွားလိုက်ပါ။</span>
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
@@ -2634,13 +2677,13 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ငါတိတိကျကျသိခဲ့ရပြီးပြီ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မလျှောက်ရဲတဲ့ လမ်းတွေရဲ့ အဆုံး</span>
-          <span class="pl">မဖွင့်ရဲတဲဲ့ တံခါးတစ်ချပ်ရဲ့ နောက်မှာ</span>
+          <span class="pl">မဖွင့်ရဲတဲ့ တံခါးတစ်ချပ်ရဲ့ နောက်မှာ</span>
           <span class="pl">ဝမ်းနည်းမှုတွေဟာ စောင့်မနေပါဘူးလို့</span>
           <span class="pl">ဘယ်သူ အာမခံရဲသလဲ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကုသိုလ်ကို အကုသိုလ်ယိုပေါက်အတွက်</span>
           <span class="pl">ဖာထေးဖို့ သက်သက် ငါမပြုလို</span>
-          <span class="pl">ဒါကြောင့် ငါက ငါခြေလှမ်းကို ဆွဲဆန့်ပြီး</span>
+          <span class="pl">ဒါကြောင့် ငါက ငါ့ခြေလှမ်းကို ဆွဲဆန့်ပြီး</span>
           <span class="pl">ငါ့ဟာငါ နေထိုင်နေခဲ့တာပါ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဆန်းစစ်ကြည့်တော့</span>
@@ -2664,7 +2707,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အရှုံးရဲ့ အခါး</span>
           <span class="pl">အမုန်းရဲ့ အခါး တွေကို မြည်းစမ်းကြည့်နိုင်ခဲ့တာပေါ့</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အိမ်မက်လို ပျော်ရွှင်မှုတွေ</span>
+          <span class="pl">အိပ်မက်လို ပျော်ရွှင်မှုတွေ</span>
           <span class="pl">မုန်တိုင်းလို ဒုက္ခတွေ</span>
           <span class="pl">တိမ်တိုက်လို မှားယွင်းမှုတွေ</span>
           <span class="pl">မြူခိုးလို အမှန်တရားတွေနဲ့ ကြုံပြီးနောက်မှာ</span>
@@ -2719,7 +2762,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ပြာပုံအတိပြီးနေတဲ့ ဝန်းကျင်မှာ နေထိုင်ရတော့</span>
           <span class="pl">အပျော်ဟာ သရ ဖြစ်မလာဘဲ အ နေတယ်</span>
           <span class="pl">ဒုက္ခဟာ ခမ်းခမ်းနားနား လောင်မြိုက်နေတုန်းမှာပဲ</span>
-          <span class="pl">ငိုသံတွေကို ကြိုးတန်းမှာ နေပူလှမ်းထားမယ်</span>
+          <span class="pl">ငိုသံတွေကို ကြိုးတန်းမှာ နေပူလှန်းထားမယ်</span>
           <span class="pl">ခြေသံတွေကို သံကြိုးခတ် ခြံထဲ ရိုက်ပိတ်ထားမယ်</span>
           <span class="pl">ဘယ်သူသေသေ မာမဲ့ ငတေ ဟာ</span>
           <span class="pl">မင်းလား ငါလား သူတို့လား မသိခင်အထိ</span>
@@ -2727,7 +2770,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လွတ်လပ်မှု ဆာလို့</span>
           <span class="pl">ဘာကို ငတ်မှန်းမသိ ငတ်မွတ်နေမိလို့</span>
           <span class="pl">အမောကို စွပ်ပြုတ်လို ကြိုချက်သောက်သုံးနေရပြီဆိုရင်</span>
-          <span class="pl">ရေကြည်တစ်ပေါက်ကိုုုုုုတောင်</span>
+          <span class="pl">ရေကြည်တစ်ပေါက်ကိုတောင်</span>
           <span class="pl">အဆိပ်အတောက်လို အမြင်မှားတတ်တယ်</span>
           <span class="pl">တကယ်လည်း</span>
           <span class="pl">မပျော်ရတဲ့ ကမ္ဘာကြီးနဲ့ ပျော်လိုစိတ်ဟာ</span>
@@ -2762,7 +2805,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">သူမက ညဘက် အိပ်ရာဝင်တိုင်း ဆံခြည်တွေကို ကြယ်တွေပေါ်မှာ လှမ်းအခြောက်ခံထားတဲ့ မိန်းမ။ မနက်ရောက်ရင် ကောင်းကင်က သူမကို ဆံခြည်တစ်မျှင်ချင်း နှင်းစက်တွေနဲ့အတူ ပြန်ပို့ပေးတယ်။ သူမဟာ မနက်ခင်းတိုင်း ဆံခြည်တွေကို လယ်ကွင်းထဲက စပါးလို တစ်မျှင်ချင်း ပြန်ရိတ်သိမ်းနေရတယ်။</span>
+          <span class="pl">သူမက ညဘက် အိပ်ရာဝင်တိုင်း ဆံခြည်တွေကို ကြယ်တွေပေါ်မှာ လှန်းအခြောက်ခံထားတဲ့ မိန်းမ။ မနက်ရောက်ရင် ကောင်းကင်က သူမကို ဆံခြည်တစ်မျှင်ချင်း နှင်းစက်တွေနဲ့အတူ ပြန်ပို့ပေးတယ်။ သူမဟာ မနက်ခင်းတိုင်း ဆံခြည်တွေကို လယ်ကွင်းထဲက စပါးလို တစ်မျှင်ချင်း ပြန်ရိတ်သိမ်းနေရတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မှန်တစ်ချပ်က သူမရဲ့ မျက်နှာကို ပြမယ့်အစား မနေ့က သေသွားတဲ့ နေ့လယ်တွေ၊ မပွင့်ရသေးတဲ့ ညတွေ၊ အမည်မရှိတဲ့ ကလေးတစ်ယောက်ရဲ့ အော်ဟစ်သံတွေကိုပဲ ပြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -2774,7 +2817,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">တစ်ခါတရံ သူမရဲ့ ပခုံးပေါ်မှာ တောင်ပံပေါက်လာတဲ့ ငှက်တစ်ကောင်ဟာ ရုတ်တရက် ဆံပင်အဖြစ် ပြောင်းသွားတယ်။ တစ်ခါတရံ ဆံခြည်တစ်မျှင်က မြစ်တစ်စင်းလို ရှည်လျားလာပြီးမြို့တစ်မြို့လုံးကို တိတ်တိတ်လေး ဖြတ်စီးသွားတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ညရောက်တဲ့အခါ သူမဟာ တစ်နေ့လုံး ရိတ်သိမ်းထားတဲ့ ဆံခြည်တွေကို လရောင်ထဲ ဖြန့်လှမ်းအခြောက်ခံတယ်။ မနက်ကျရင် အဲဒီဆံခြည်တွေဟာ တခြားမိန်းမတွေရဲ့ ခေါင်းပေါ်မှာ သတ္တိအဖြစ် တစ်မျှင်ချင်း ပြန်ပေါက်လာကြတယ်။</span>
+          <span class="pl">ညရောက်တဲ့အခါ သူမဟာ တစ်နေ့လုံး ရိတ်သိမ်းထားတဲ့ ဆံခြည်တွေကို လရောင်ထဲ ဖြန့်လှန်းအခြောက်ခံတယ်။ မနက်ကျရင် အဲဒီဆံခြည်တွေဟာ တခြားမိန်းမတွေရဲ့ ခေါင်းပေါ်မှာ သတ္တိအဖြစ် တစ်မျှင်ချင်း ပြန်ပေါက်လာကြတယ်။</span>
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
@@ -2788,7 +2831,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လှိုင်းတွေကို ထိန်းချုပ်လို့မရနိုင်ဘူး</span>
           <span class="pl">လှိုင်းနဲ့ အတူလိုက်ပါစီးမျောရုံသာရမယ်</span>
           <span class="pl">ရေခဲမြစ်တွေဟာ အေးခဲမှုနဲ့ အရည်ပျော်မှု</span>
-          <span class="pl">ဖြစ်စဥ်အစအဆုံးကို အသံတိတ်ပဲ လုပ်ဆောင်တယ်</span>
+          <span class="pl">ဖြစ်စဉ်အစအဆုံးကို အသံတိတ်ပဲ လုပ်ဆောင်တယ်</span>
           <span class="pl">ဒီနေ့ဟာလည်း တိုးတိုးတိတ်တိတ်ရောက်ရှိလာပြီး</span>
           <span class="pl">မနက်ဖြန်တွေဟာလည်း</span>
           <span class="pl">တိုးတိုးတိတ်တိတ်သာ စောင့်ဆိုင်းနေတယ်</span>
@@ -2845,7 +2888,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အခန်းထောင့်ဆီက ကြေးမုံပြင်ထဲမှာ မြစ်တစ်စင်းဟာ အခန်းအပြင်ဘက်ကို ဇောက်ထိုးစီးဆင်းနေတယ်။ ငါ့အင်္ကျီအိတ်ကပ်ထဲကနေ ထွက်လာတဲ့ စက္ကန့်တွေက ကြမ်းပြင်ပေါ်မှာ ပုရွက်ဆိတ်တွေလို တသီတတန်းကြီး လျှောက်သွားနေကြတယ်။ နံရံကပ်နာရီကတော့ အပူဒဏ်ကြောင့် မဟုတ်ဘဲ ငြီးငွေ့လွန်းလို့ ထောပတ်ခဲလို အရည်ပျော်ကျပြီး ဖိနပ်တင်စင်ပေါ်ကို စီးဆင်းသွားခဲ့ပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တံခါးခေါက်သံ ကြားရပေမယ့် တံခါးကို ဖွင့်လိုက်တော့ ဘယ်သူမှမရှိ။ လမ်းမကြီးက သစ်ရွက်ခြောက်တစ်ရွက်လို လိပ်ခွေပြီး အိမ်ထဲကို ဝင်လာတယ်။ အမော့ဆို့နေတဲ့ လမ်းမကို ခရီးဦးကြိုဆိုုုုုုုုုုပြီး သူနဲ့အတူ စားပွဲပေါ်က သတင်းစာကို ဓားနဲ့လှီးပြီး စားကြတယ်။ သတင်းစာစာလုံးတွေက လျှာပေါ်မှာ သံချေးတက်တဲ့ အရသာမျိုး ရှိတယ်။ ဘေးနားမှာတော့ သင်းခွေချပ်တစ်ကောင်ဟာ ကျောက်သင်ပုန်းပေါ်က သင်္ချာညီမျှခြင်းတွေကို လာရောက်ဖျက်ဆီးနေတယ်။</span>
+          <span class="pl">တံခါးခေါက်သံ ကြားရပေမယ့် တံခါးကို ဖွင့်လိုက်တော့ ဘယ်သူမှမရှိ။ လမ်းမကြီးက သစ်ရွက်ခြောက်တစ်ရွက်လို လိပ်ခွေပြီး အိမ်ထဲကို ဝင်လာတယ်။ အမောဆို့နေတဲ့ လမ်းမကို ခရီးဦးကြိုဆိုပြီး သူနဲ့အတူ စားပွဲပေါ်က သတင်းစာကို ဓားနဲ့လှီးပြီး စားကြတယ်။ သတင်းစာစာလုံးတွေက လျှာပေါ်မှာ သံချေးတက်တဲ့ အရသာမျိုး ရှိတယ်။ ဘေးနားမှာတော့ သင်းခွေချပ်တစ်ကောင်ဟာ ကျောက်သင်ပုန်းပေါ်က သင်္ချာညီမျှခြင်းတွေကို လာရောက်ဖျက်ဆီးနေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ပြတင်းပေါက် အပြင်ဘက်ကို လှမ်းကြည့်တော့ ကောင်းကင်ကြီးက အစင်းကြောင်းတွေပဲ တဂျစ်ဂျစ် မြည်နေတဲ့ တီဗီအဟောင်းတစ်လုံးဖြစ်နေတယ်။ ငှက်တွေက လေထဲမှာ ပျံသန်းနေတာ မဟုတ်ဘဲ ငါးမျှားချိတ်တွေမှာ တွဲလွဲခိုနေကြတယ်။ ငါ့လက်ချောင်းတွေကို ကြည့်လိုက်တဲ့အခါ ၎င်းတို့ဟာ ဆေးလိပ်လိပ်တိုတွေ ဖြစ်နေပြီး ထိပ်ဖျားကနေ အပြာရောင်မီးခိုး တလူလူ ထွက်နေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -2864,7 +2907,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ငါ ဝတ်ထားတဲ့ အင်္ကျီကြယ်သီးတွေကို ဖြုတ်လိုက်တဲ့အခါ ကြယ်သီးတွေက ကြမ်းပြင်ပေါ် တတောက်တောက်နဲ့ လွင့်စင်ကျပြီး မုန်ညင်းစေ့လေးတွေလို အမြစ်တွယ်ကုန်ကြတယ်။ တစ်ခန်းလုံး အစိမ်းရောင် အညှောက်လေးတွေ ထွက်လာတယ်။ ကြောင်ဟာ လက်သည်းမဖွက်တော့ဘဲ အဲ့ဒီ အစိမ်းရောင်အညှောက်လေးတွေကို ကုတ်ခြစ်နေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ငါ အရမ်းငြီးငွေ့လာလို့ စာပွဲပေါ်က ကတ်ကြေးကိုယူပြီးပြတင်းပေါက်အပြင်က ညနေခင်းကို ညှပ်ပစ်လိုက်တယ်။ အဝိုင်းလိုက် ပြုတ်ကျလာတဲ့ ညနေခင်းကို ပန်းကန်ပြားတစ်ခုထဲထည့်ပြီး ဇွန်းနဲ့ ခပ်စားကြည့်တော့ ချိုအေးအေးနဲ့ ဖုန်မှုန့်အရသာ ခပ်ပြင်းပြင်းရတယ်။</span>
+          <span class="pl">ငါ အရမ်းငြီးငွေ့လာလို့ စားပွဲပေါ်က ကတ်ကြေးကိုယူပြီးပြတင်းပေါက်အပြင်က ညနေခင်းကို ညှပ်ပစ်လိုက်တယ်။ အဝိုင်းလိုက် ပြုတ်ကျလာတဲ့ ညနေခင်းကို ပန်းကန်ပြားတစ်ခုထဲထည့်ပြီး ဇွန်းနဲ့ ခပ်စားကြည့်တော့ ချိုအေးအေးနဲ့ ဖုန်မှုန့်အရသာ ခပ်ပြင်းပြင်းရတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အဲဒီအချိန်ကျမှ ကုတင်ပေါ်က အရိပ်က ထရပ်ပြီး ငါ့ကို စိုက်ကြည့်တယ်။ သူ့မျက်နှာမှာ မျက်လုံး နှာခေါင်း နှုတ်ခမ်းတွေ မရှိဘူး။ ဗလာသက်သက် မျက်နှာပြင်ကြီးပဲ။ ဒါပေမယ့် ငါ့ကို ပြုံးပြနေမှန်း ငါသိနေတယ်။ သူက ငါ့ဘက်ကို လျှောက်လာပြီး ငါ့ရင်ဘတ်ထဲကို လက်နှိုက်လို့ အသိစိတ်တွေကို တစ်ခုချင်းစီ ဆွဲထုတ်နေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -2879,7 +2922,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မနေ့ညက လကို ရေခဲသေတ္တာထဲ ထည့်သိမ်းခဲ့တယ်။ မနက်ခင်းရောက်တော့ လဟာ အေးစက်နေတဲ့ အမှတ်တရတစ်ခုလို ဖြစ်နေပြီး သူ့မျက်နှာပြင်ပေါ်မှာ နှင်းတောအုပ်ကြီးတွေ ပေါက်​ရာက်လာတယ်။ စစ်ပွဲတစ်ခုရဲ့ မြေပုံဖြစ်လိုက် ငါ မမွေးခင်ကတည်းက သေဆုံးသွားခဲ့တဲ့ ကလေးတစ်ယောက်ရဲ့ အိပ်မက်ဖြစ်လိုုက်နဲ့ ငါ့အိမ်နံရံတွေက နေ့တိုင်း အရောင်ပြောင်းကြတယ်။</span>
+          <span class="pl">မနေ့ညက လကို ရေခဲသေတ္တာထဲ ထည့်သိမ်းခဲ့တယ်။ မနက်ခင်းရောက်တော့ လဟာ အေးစက်နေတဲ့ အမှတ်တရတစ်ခုလို ဖြစ်နေပြီး သူ့မျက်နှာပြင်ပေါ်မှာ နှင်းတောအုပ်ကြီးတွေ ပေါက်ရောက်လာတယ်။ စစ်ပွဲတစ်ခုရဲ့ မြေပုံဖြစ်လိုက် ငါ မမွေးခင်ကတည်းက သေဆုံးသွားခဲ့တဲ့ ကလေးတစ်ယောက်ရဲ့ အိပ်မက်ဖြစ်လိုက်နဲ့ ငါ့အိမ်နံရံတွေက နေ့တိုင်း အရောင်ပြောင်းကြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">စားပွဲပေါ်မှာ လက်ဖက်ရည်ခွက်တစ်ခွက်ရှိတယ်။ ရေနွေးက မနေ့က မိုးရွာသံတွေလို ဆူပွက်နေတယ်။ ငါ ဇွန်းနဲ့ မွှေလိုက်တော့လမ်းပျောက်နေတဲ့ လူတွေရဲ့ ခြေရာတွေ ပေါ်လာတယ်။ ငါ့နာရီဟာ အချိန်ကို ပြမယ့်အစား သေဆုံးသွားတဲ့ ငှက်တွေရဲ့ ပျံသန်းမှုကိုပဲ ရေတွက်နေတယ်။ ၁ နာရီ၊ ၂ နာရီ၊ ၃ နာရီ...ပြီးတော့ "မင်းတို့အားလုံး ပြန်မလာတော့ဘူး" လို့ တိတ်တိတ်လေး မြည်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -2898,7 +2941,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">စစ်ပွဲဟာ မနက်တိုင်း သူ့ဆံပင်​တွေကို ဖြီးတယ်။ သူခေါင်းဖြီးလိုက်တိုင်း သံချပ်ကာတစ်စင်းစီ ပြုတ်ကျလာပြီး မြေဆွေးတွေဖြစ်သွားတယ်။ စစ်ပွဲဟာ အရေးအကြောင်းထနေတဲ့ သူ့မျက်နှာကို မိခင်မျက်ရည်နဲ့ လိမ်းခြယ်တယ်။ စစ်ပွဲရဲ့ အိပ်ခန်းထဲမှာ စစ်သားတွေရဲ့ ပေးစာဟောင်းတွေကို စက္ကူလေယာဉ်ပျံပုံ ခေါက်ပြီး ချိတ်ဆွဲထားတယ်််််််။ အဲ့ဒီစာတွေထဲက များပြားလွန်းတဲ့ လွမ်းဆွတ်မှုတွေဟာ အနီရောင်တိမ်တွေ အဖြစ် ပြောင်းသွားတယ်။ တိမ်တွေက နီလွန်းလို့ ကျွန်တော်တို့ထဲက တစ်ယောက်က ဒါတွေကို ဆေးပေါ့လိပ်ထဲ ထည့်လိပ်သောက်လိုက်ရင် သတ္တိနံ့များ ရလာမလား လို့ ရယ်ရယ်မောမော ပြောတယ်။ လေထုထဲမှာ ယမ်းခိုးတွေက ခရမ်းရောင် ပင့်ကူအိမ်တွေလို ယှက်ဖြာနေပြီး မြေပြိုသံတွေက ကြောင်နာတစ်ကောင်အတိုင်း အော်မြည်နေတယ်။ အမြှောက်ဆံတွေဟာ ဘုရားကျောင်းခေါင်းလောင်းသံတွေ အဖြစ် ဟန်ဆောင်နေထိုင်ကြတယ်။ အဲ့ဒီအမြှောက်ဆံတွေက ပေါက်ကွဲမသွားတော့ဘဲ သံပုရာသီးအမှည့်တွေဖြစ်သွားပြီး မြေကြီးပေါ် လိမ့်ဆင်းလာကြတယ်။ ညှော်နံ့တွေကြားထဲကနေ လိပ်ပြာရောင်စုံတွေဟာ ကျည်ဆန်ခွံတွေကို အသိုက်လုပ်ဖို့ တစ်ကောင်ပြီးတစ်ကောင် ပျံသန်းဝင်ရောက်သွားတယ်။ သစ်ပင်တွေက အိမ် လို့ ရေးထားတဲ့ သစ်ရွက်တွေကို ခြွေချပေးနေတယ်။ အဲ့ဒီသစ်ရွက်တွေဟာ မြေပေါ်မကြွေကျဘဲ အနောက်အရပ်ကို ပျံသန်းသွားတယ်။ မြေမြှုပ်မိုင်းတွေက မြေအောက်မှာ ကတ္တီပါဖိနပ်ကလေးတွေလို အိစက်ညင်သာစွာ စောင့်ဆိုင်းနေတတ်ပြီး၊ တစ်စုံတစ်ယောက်က နင်းမိလိုက်တဲ့အခါမှာတော့ လှပတဲ့ မီးရှူးမီးပန်းတွေအစား အတိတ်က အမှတ်တရဟောင်းတွေကို ကောင်းကင်ပေါ် မှုတ်ထုတ်ပစ်လိုက်ကြတယ်။ ဗုံးခိုကျင်းတွေထဲမှာ လူတွေက သစ်သားရုပ်သေးရုပ်တွေအဖြစ် အသွင်ပြောင်းပြီး ငြိမ်သက်နေကြတယ်။ သူတို့ရဲ့ ပါးစပ်တွေကို ဖွင့်လိုက်တဲ့အခါ စကားလုံးတွေအစား သံချေးတက်နေတဲ့ သော့ခလောက်တွေပဲ အောက်ကို ပြုတ်ကျကုန်တယ်။</span>
+          <span class="pl">စစ်ပွဲဟာ မနက်တိုင်း သူ့ဆံပင်​တွေကို ဖြီးတယ်။ သူခေါင်းဖြီးလိုက်တိုင်း သံချပ်ကာတစ်စင်းစီ ပြုတ်ကျလာပြီး မြေဆွေးတွေဖြစ်သွားတယ်။ စစ်ပွဲဟာ အရေးအကြောင်းထနေတဲ့ သူ့မျက်နှာကို မိခင်မျက်ရည်နဲ့ လိမ်းခြယ်တယ်။ စစ်ပွဲရဲ့ အိပ်ခန်းထဲမှာ စစ်သားတွေရဲ့ ပေးစာဟောင်းတွေကို စက္ကူလေယာဉ်ပျံပုံ ခေါက်ပြီး ချိတ်ဆွဲထားတယ်။ အဲ့ဒီစာတွေထဲက များပြားလွန်းတဲ့ လွမ်းဆွတ်မှုတွေဟာ အနီရောင်တိမ်တွေ အဖြစ် ပြောင်းသွားတယ်။ တိမ်တွေက နီလွန်းလို့ ကျွန်တော်တို့ထဲက တစ်ယောက်က ဒါတွေကို ဆေးပေါ့လိပ်ထဲ ထည့်လိပ်သောက်လိုက်ရင် သတ္တိနံ့များ ရလာမလား လို့ ရယ်ရယ်မောမော ပြောတယ်။ လေထုထဲမှာ ယမ်းခိုးတွေက ခရမ်းရောင် ပင့်ကူအိမ်တွေလို ယှက်ဖြာနေပြီး မြေပြိုသံတွေက ကြောင်နာတစ်ကောင်အတိုင်း အော်မြည်နေတယ်။ အမြှောက်ဆံတွေဟာ ဘုရားကျောင်းခေါင်းလောင်းသံတွေ အဖြစ် ဟန်ဆောင်နေထိုင်ကြတယ်။ အဲ့ဒီအမြှောက်ဆံတွေက ပေါက်ကွဲမသွားတော့ဘဲ သံပုရာသီးအမှည့်တွေဖြစ်သွားပြီး မြေကြီးပေါ် လိမ့်ဆင်းလာကြတယ်။ ညှော်နံ့တွေကြားထဲကနေ လိပ်ပြာရောင်စုံတွေဟာ ကျည်ဆန်ခွံတွေကို အသိုက်လုပ်ဖို့ တစ်ကောင်ပြီးတစ်ကောင် ပျံသန်းဝင်ရောက်သွားတယ်။ သစ်ပင်တွေက အိမ် လို့ ရေးထားတဲ့ သစ်ရွက်တွေကို ခြွေချပေးနေတယ်။ အဲ့ဒီသစ်ရွက်တွေဟာ မြေပေါ်မကြွေကျဘဲ အနောက်အရပ်ကို ပျံသန်းသွားတယ်။ မြေမြှုပ်မိုင်းတွေက မြေအောက်မှာ ကတ္တီပါဖိနပ်ကလေးတွေလို အိစက်ညင်သာစွာ စောင့်ဆိုင်းနေတတ်ပြီး၊ တစ်စုံတစ်ယောက်က နင်းမိလိုက်တဲ့အခါမှာတော့ လှပတဲ့ မီးရှူးမီးပန်းတွေအစား အတိတ်က အမှတ်တရဟောင်းတွေကို ကောင်းကင်ပေါ် မှုတ်ထုတ်ပစ်လိုက်ကြတယ်။ ဗုံးခိုကျင်းတွေထဲမှာ လူတွေက သစ်သားရုပ်သေးရုပ်တွေအဖြစ် အသွင်ပြောင်းပြီး ငြိမ်သက်နေကြတယ်။ သူတို့ရဲ့ ပါးစပ်တွေကို ဖွင့်လိုက်တဲ့အခါ စကားလုံးတွေအစား သံချေးတက်နေတဲ့ သော့ခလောက်တွေပဲ အောက်ကို ပြုတ်ကျကုန်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">စစ်ပွဲဆိုတာ မနေ့က ကိုယ့်ဘေးမှာ ရယ်နေတဲ့လူက ဒီနေ့ တိမ်တစ်စ ဖြစ်နေတဲ့ ရာသီဥတုအသစ် ဖြစ်တယ်။</span>
         </div>
@@ -2915,7 +2958,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ပင်လယ်ဆီ မစီးဆင်းနိုင်တော့တဲ့ မြစ်အသေ တစ်စင်းပေါ့</span>
           <span class="pl">အဲ့ဒီမြစ်အသေရဲ့ နံနက်ခင်းဟာ</span>
           <span class="pl">မျှော်လင့်ခြင်းငါးခုံးမတစ်ကောင်ကြောင့်</span>
-          <span class="pl">တစ်နွေလုံံံံံးပုပ်ခဲ့ရတာပေါ့</span>
+          <span class="pl">တစ်နွေလုံးပုပ်ခဲ့ရတာပေါ့</span>
           <span class="pl">အဲဒီ ပုပ်သိုးနေတဲ့ နံနက်ခင်းတွေရဲ့ ကမ်းပါးမှာ</span>
           <span class="pl">အိမ်ပြန်ချိန်တွေဟာ သောင်တင်နေမယ်</span>
           <span class="pl">ကိုယ်ကြားနေကျ ဂျက်ဇ်ဂီတသံဟာ တုန်ယင်နေမယ်</span>
@@ -2936,7 +2979,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">သေနေတဲ့ မြစ်ဟာ</span>
           <span class="pl">မနက်ဖြန်ရဲ့ အရသာကို</span>
           <span class="pl">ရေခဲမုန့်လို အေးစက်ချိုမြနေမယ်လို့</span>
-          <span class="pl">ယုံကြည်လိုက်ရတော့မယ်််လေ။</span>
+          <span class="pl">ယုံကြည်လိုက်ရတော့မယ်လေ။</span>
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
@@ -2975,7 +3018,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မျောပါလာကြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဘာမှမပါတဲ့ ပန်းချီကားတချပ်ထဲ</span>
-          <span class="pl">ကိုယ်ဝင်ထိုင်မိလို့ အဲ့ဒီ ပန်းချီကား ဟာ ပျက်ဆီးသွားတယ်။</span>
+          <span class="pl">ကိုယ်ဝင်ထိုင်မိလို့ အဲ့ဒီ ပန်းချီကား ဟာ ပျက်စီးသွားတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကမ်းခြေရဲ့ သဲနုနုတွေကြားမှာ Neruda ရဲ့ ကဗျာတစ်ရွက်</span>
           <span class="pl">ကိုယ် မဖတ်ဖို့ ဆုံးဖြတ်လိုက်တယ်။</span>
@@ -2992,7 +3035,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တစ်နေ့မှာ ကိုယ့်ဦးဏှောက်ထဲကို အိပ်မက်တွေက ဝင်ခွင့်လလက်မှတ်မဝယ်ဘဲ ဝင်လာကြပြီး ထွက်သွားဖို့တော့ မပြောကြဘူး။ ကိုယ်သောက်လိုက်တဲ့ ကော်ဖီတစ်ခွက်ဟာ မိုးခိုငှက်တွေ မွေးထားတဲ့ အနက်ရောင်အသိုက်တစ်လုံးဖြစ်တယ်။ ခွက်အောက်ခြေမှာ ကျန်နေတဲ့ အနည်တွေက မနေ့က မပြောဖြစ်ခဲ့တဲ့ စကားလုံးတွေကို သဲသောင်ပြင်လို ဖုံးအုပ်ထားကြတယ်။ ကိုယ်က ဇွန်းတစ်ချောင်းနဲ့ မွှေလိုက်တိုင်း နေ့လယ်ဟာ ရုတ်တရက် လက်ကောက်ဝတ်ပေါ်မှာ နာရီတစ်လုံးအဖြစ် ပေါက်လာတယ်။</span>
+          <span class="pl">တစ်နေ့မှာ ကိုယ့်ဦးနှောက်ထဲကို အိပ်မက်တွေက ဝင်ခွင့်လက်မှတ်မဝယ်ဘဲ ဝင်လာကြပြီး ထွက်သွားဖို့တော့ မပြောကြဘူး။ ကိုယ်သောက်လိုက်တဲ့ ကော်ဖီတစ်ခွက်ဟာ မိုးခိုငှက်တွေ မွေးထားတဲ့ အနက်ရောင်အသိုက်တစ်လုံးဖြစ်တယ်။ ခွက်အောက်ခြေမှာ ကျန်နေတဲ့ အနည်တွေက မနေ့က မပြောဖြစ်ခဲ့တဲ့ စကားလုံးတွေကို သဲသောင်ပြင်လို ဖုံးအုပ်ထားကြတယ်။ ကိုယ်က ဇွန်းတစ်ချောင်းနဲ့ မွှေလိုက်တိုင်း နေ့လယ်ဟာ ရုတ်တရက် လက်ကောက်ဝတ်ပေါ်မှာ နာရီတစ်လုံးအဖြစ် ပေါက်လာတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မြို့ဟာ လူတွေရဲ့ မျက်နှာပေါ်မှာ အမောကို တပ်ဆင်ပေးတယ်။ လူတွေက ကြော်ငြာဘုတ်တွေဆီက ငှားထားတဲ့ အပြုံးတွေနဲ့ပဲ လမ်းလျှောက်နေတယ်။ လမ်းမီးတိုင်တွေဟာ ညမှာ လင်းလက်ရမယ့်အစား မိုးရေတွေကို တန်းစီစောင့်နေတဲ့ ထီးအရိုးစုတွေလို ငြိမ်နေကြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3053,7 +3096,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒီမေးခွန်းရဲ့ အဖြေက "အဓိပ္ပာယ်မဲ့ခြင်း" (Absurdity) ထဲမှာ ရှိပါတယ်။ ကျွန်တော်တို့ဟာ ကမ္ဘာကြီး ပျက်စီးနေမှန်း သိသိကြီးနဲ့ သစ်ပင်စိုက်နေတဲ့ လူတွေပါ။ ဒါဟာ "မနက်ဖြန် အပင်ကြီးထွားလာမယ်" ဆိုတဲ့ မျှော်လင့်ချက်ထက်၊ "အခု ငါ စိုက်ပျိုးနေတယ်" ဆိုတဲ့ ဖြစ်တည်မှု (Existentialism) ကို ပိုပြီး တန်ဖိုးထားတာပါ။ နစ်ရှေးက မျှော်လင့်ချက်ကို ငြင်းပယ်ခဲ့တာဟာ လူသားတွေကို အားလျော့စေချင်လို့မဟုတ်ဘဲ၊ ကိုယ့်ရဲ့ ကံကြမ္မာကို ကိုယ်တိုင် ပြန်လည် ချစ်မြတ်နိုးနိုင်ဖို့ (Amor Fati) အတွက်ပါ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">Amor Fati ဆိုတာ လက်တင်ဘာသာစကားဖြစ်ပြီး အဓိပ္ပါယ်ကတော့ "မိမိ၏ ကံကြမ္မာကို ချစ်မြတ်နိုးခြင်း" (Love of Fate) လို့ အဓိပ္ပါယ်ပြန်လို့ရပါတယ်။ ဆိုးရွားတဲ့ အခြေအနေတွေကို မုန်းတီးနေမယ့်အစား၊ အဲဒီအခြေအနေတွေကို ကိုယ့်ဘဝရဲ့ အစိတ်အပိုင်းတစ်ခုအဖြစ် လက်ခံပြီး၊ နာကျင်မှုတွေကြားထဲကနေပဲ အလှတရားကို ရှာဖွေတာပါ။ မျှော်လင့်ချက်ဆိုတာ အနာဂတ်မှာ ရှိပေမဲ့၊ Amor Fati ကတော့ "လက်ရှိ ပစ္စုပ္ပန်" မှာ ရှိပါတယ်။</span>
+          <span class="pl">Amor Fati ဆိုတာ လက်တင်ဘာသာစကားဖြစ်ပြီး အဓိပ္ပာယ်ကတော့ "မိမိ၏ ကံကြမ္မာကို ချစ်မြတ်နိုးခြင်း" (Love of Fate) လို့ အဓိပ္ပာယ်ပြန်လို့ရပါတယ်။ ဆိုးရွားတဲ့ အခြေအနေတွေကို မုန်းတီးနေမယ့်အစား၊ အဲဒီအခြေအနေတွေကို ကိုယ့်ဘဝရဲ့ အစိတ်အပိုင်းတစ်ခုအဖြစ် လက်ခံပြီး၊ နာကျင်မှုတွေကြားထဲကနေပဲ အလှတရားကို ရှာဖွေတာပါ။ မျှော်လင့်ချက်ဆိုတာ အနာဂတ်မှာ ရှိပေမဲ့၊ Amor Fati ကတော့ "လက်ရှိ ပစ္စုပ္ပန်" မှာ ရှိပါတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အချုပ်ပြောရရင် ကျွန်တော်တို့ ရင်ဆိုင်နေရတဲ့ ၂၀၂၆ ခုနှစ်ရဲ့ ပန်ဒိုရာသေတ္တာထဲမှာ မျှော်လင့်ချက်ကတော့ ရှိနေဦးမှာပါပဲ။ ဒါပေမဲ့ အဲဒီမျှော်လင့်ချက်ဟာ သင့်ကို အနာဂတ်မှာ ပိတ်မိနေစေတဲ့ "ကျိန်စာ" မဖြစ်ပါစေနဲ့။ နစ်ရှေး သတိပေးခဲ့သလိုပဲ မျှော်လင့်ချက်ဟာ သင့်ရဲ့ ဝေဒနာကို ရှည်ကြာစေတဲ့ ဆေးတစ်ခွက် မဖြစ်ပါစေနဲ့။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3068,15 +3111,15 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <h4 class="poem-title">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Dec 24, 2024</b></span></div>
         <div class="poem-body">
-          <span class="pl">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင် ငွေကြေးစနစ်ထွန်းကားလာပြီးနောက်ပိုင်း ယဥ်ကျေးမှုဆိုတဲ့ ခေါင်းစဥ်အောက်က လည်ပင်းကြိုးကွင်းစွပ် နိယာမ တွေကိုလည်း သင် လက်ခံရမှာပဲ။ လက်နက်နဲ့ ကျွန်ပြုတဲ့ ခေတ်တွေ အလီလီကုန်ဆုံးပြီးချိန်မှာ ယဥ်ကျေးမှုနဲ့ ကျွန်ပြုခဲ့ကြတယ်။ လူသားတစ်ယောက်ကို ပိတ်လှောင်ထားဖို့ အကောင်းဆုံးနည်းလမ်းဟာ သူ့ကိုယ်သူ စည်း ထား(တား)စေခြင်းပါပဲ။ သင်က တစ်ဦးတစ်ယောက်ကို 'မလုပ်နဲ့' လို့ အမိန့်ပေးနေမယ့်အစား 'မလုပ်သင့်' ကြောင်း သူ့အတွေးထဲ ထည့်ပေးလိုက်ရုံပါ။ လူသားဟာ တစ်ယောက်ကို တစ်ယောက် အညင်သာဆုံး ကျွန်ပြုနည်းကို တွေ့ရှိသွားကြတယ်လို့ ကိုယ်ထင်မြင်တယ်။</span>
+          <span class="pl">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင် ငွေကြေးစနစ်ထွန်းကားလာပြီးနောက်ပိုင်း ယဉ်ကျေးမှုဆိုတဲ့ ခေါင်းစဉ်အောက်က လည်ပင်းကြိုးကွင်းစွပ် နိယာမ တွေကိုလည်း သင် လက်ခံရမှာပဲ။ လက်နက်နဲ့ ကျွန်ပြုတဲ့ ခေတ်တွေ အလီလီကုန်ဆုံးပြီးချိန်မှာ ယဉ်ကျေးမှုနဲ့ ကျွန်ပြုခဲ့ကြတယ်။ လူသားတစ်ယောက်ကို ပိတ်လှောင်ထားဖို့ အကောင်းဆုံးနည်းလမ်းဟာ သူ့ကိုယ်သူ စည်း ထား(တား)စေခြင်းပါပဲ။ သင်က တစ်ဦးတစ်ယောက်ကို 'မလုပ်နဲ့' လို့ အမိန့်ပေးနေမယ့်အစား 'မလုပ်သင့်' ကြောင်း သူ့အတွေးထဲ ထည့်ပေးလိုက်ရုံပါ။ လူသားဟာ တစ်ယောက်ကို တစ်ယောက် အညင်သာဆုံး ကျွန်ပြုနည်းကို တွေ့ရှိသွားကြတယ်လို့ ကိုယ်ထင်မြင်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကိုယ်တို့ဟာ ဦးဏှောက်ရဲ့အကျဥ်းသား။ တွေးခေါ်မှုရဲ့ သုံ့ပန်း။ ကိုယ်တို့ဟာ အဆိပ်ကို မော့သောက်နေခဲ့တာ သိပ်ကြာပြီ။ ကိုယ်တို့ သိပ်ချိုမြနေခဲ့တဲ့ အရသာဟာ အတု။ ကိုယ်တို့ရဲ့ ရှင်သန်မှုကို မမြင်နိုင်ဝေဝါးရင်း ဖြုန်းတီးပစ်နေခဲ့တာ သိပ်ကြာပြီ။ ကိုယ်တို့ကိုယ်တိုင် ကိုယ်တို့ အကျဥ်းချနေခဲ့ကြတာ သိပ်ကြာပြီ။ အဓိပ္ပာယ်မရှိလွန်းလို့ အဓိပ္ပာယ်ရှိမှု တစ်ခုခုဆီ ကိုယ်တို့ ကိုယ့်ကိုယ်ကိုယ် နှစ်မြုပ်ထားကြတာ သိပ်ကြာပြီ။ ကြာလွန်းလို့ ကိုယ်တို့ သာမက ကိုယ်တို့ ဘိုးဘေးဘီဘင်တွေကနေ စတင် ခဲ့တာ။</span>
+          <span class="pl">ကိုယ်တို့ဟာ ဦးနှောက်ရဲ့အကျဉ်းသား။ တွေးခေါ်မှုရဲ့ သုံ့ပန်း။ ကိုယ်တို့ဟာ အဆိပ်ကို မော့သောက်နေခဲ့တာ သိပ်ကြာပြီ။ ကိုယ်တို့ သိပ်ချိုမြနေခဲ့တဲ့ အရသာဟာ အတု။ ကိုယ်တို့ရဲ့ ရှင်သန်မှုကို မမြင်နိုင်ဝေဝါးရင်း ဖြုန်းတီးပစ်နေခဲ့တာ သိပ်ကြာပြီ။ ကိုယ်တို့ကိုယ်တိုင် ကိုယ်တို့ အကျဉ်းချနေခဲ့ကြတာ သိပ်ကြာပြီ။ အဓိပ္ပာယ်မရှိလွန်းလို့ အဓိပ္ပာယ်ရှိမှု တစ်ခုခုဆီ ကိုယ်တို့ ကိုယ့်ကိုယ်ကိုယ် နှစ်မြုပ်ထားကြတာ သိပ်ကြာပြီ။ ကြာလွန်းလို့ ကိုယ်တို့ သာမက ကိုယ်တို့ ဘိုးဘေးဘီဘင်တွေကနေ စတင် ခဲ့တာ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ့်ကိုယ်ကိုယ် သိမြင်သူတစ်ယောက်လို ခံစားနေရပြီး မတော်လှန်နိုင်သူတစ်ယောက်ဟာလည်း ကိုယ်တို့ပါပဲ။ တကယ်တမ်း တော်လှန်ဖို့ လိုနေတာဟာလည်း လူ့အဖွဲ့အစည်းတစ်ရပ်လုံးပဲ။ လူ့အဖွဲ့အစည်းကို မတော်လှန်နိုင်တာဟာလည်း ကိုယ်တို့ကိုယ်တိုင်ဟာ လူ့အဖွဲ့အစည်းဖြစ်နေလို့ပါပဲ။ အရာရာဟာ နှစ်ကာလများစွာ ခြားနားပြီး ဆက်စပ်မှုရှိနေတယ်။အစစ်အမှန်နဲ့ အတုအယောင်ကို မခွဲခြားနိုင်တော့လောက်အောင် ဝေးကွာနေတယ်။ ကိုယ်တို့ ရှေ့မှာ နှစ်တွေ ရာ၊ထောင်၊သောင်း၊သိန်းချီ ရှိခဲ့၊မှားခဲ့၊မိန်းမောခဲ့၊ပျော်ရွှင်ဝမ်းနည်းခဲ့၊သာယာနာကျင်ခံစားခဲ့ကြပြီး ကိုယ်တို့က အနာတရကို ဆက်လက်သယ်ဆောင်နေကြတယ်။ အဖြေပေါင်းများစွာကို ရှာဖွေတွေ့ရှိပြီး မေးခွန်းပေါင်းများစွာကိုလည်း ဆက်လက်တွေ့ရှိကြတယ်။ ကိုယ်တို့ ဖြတ်သန်းနေတဲ့ ခုနှစ်တွေဟာ ကြံရာမရတော့တဲ့ ခုနှစ်တွေ။ လူဟာ အဆိုးယုတ်ဆုံး ဖြတ်သန်းခဲ့ကြောင်းလည်း ကိုယ်တို့ လက်ဆင့်ကမ်းသိရှိခဲ့ရတယ်။ လူဟာ အနူးညံ့ဆုံး မေတ္တာထားနိုင်သူဆိုတာကိုလည်း ကိုယ်တို့ တေးသီဆို ကျူးရင့်ရင်း ကြားသိခဲ့ရတယ်။ ကိုယ်တို့ ဘဝမှာ ဗီလိန်ဟာလည်း လူသားဖြစ်ပြီး ဟီးရိုးဟာလည်းလူသားမျှသာ ဖြစ်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဆန်းကြယ်သော သရဲ၊တစ္ဆေနဲ့ ဝိဉာဥ်တွေမရှိသလို မှော်အတတ်တွေရှိမနေပါဘူး။ ကိုယ်တို့ စိတ်အပန်းဖြေကြတဲ့ ပုံပြင်၊ရုပ်ရှင်များထဲကလို စူပါပါဝါနဲ့ သူရဲကောင်းတွေမရှိပါဘူး။ ဒါကြောင့်ပဲ လူရဲ့ အနှစ်သာရဟာ ရှင်သန်မှုသာ ဖြစ်တယ်လို့ ကိုယ် အကြိမ်ပေါင်းများစွာ ဆိုခဲ့ပြီးပြီ။ လူသားဟာ အသက်မကုန်ဆုံးမချင်း ရှင်သန်မှုကို လိုသလို သုံးနိုင်တယ်ဆိုတဲ့ အချက်ကို ဖယ်ထုတ်ထားကြပြီး ယဥ်ကျေးမှုနဲ့ ရှေးဟောင်းမူဝါဒတွေကို လက်ဆင့်ကမ်းထမ်းပိုးကြရင်း ကိုယ်တို့ ခါးတွေ ချိနဲ့ လာခဲ့၊ ကိုယ်တို့ နှလုံးသားတွေ ဝေဝါးလာခဲ့၊ ကိုယ်တို့ ဦးနှောက်တွေ ကြောက်ရွံ့လာခဲ့တာပါ။</span>
+          <span class="pl">ဆန်းကြယ်သော သရဲ၊တစ္ဆေနဲ့ ဝိညာဉ်တွေမရှိသလို မှော်အတတ်တွေရှိမနေပါဘူး။ ကိုယ်တို့ စိတ်အပန်းဖြေကြတဲ့ ပုံပြင်၊ရုပ်ရှင်များထဲကလို စူပါပါဝါနဲ့ သူရဲကောင်းတွေမရှိပါဘူး။ ဒါကြောင့်ပဲ လူရဲ့ အနှစ်သာရဟာ ရှင်သန်မှုသာ ဖြစ်တယ်လို့ ကိုယ် အကြိမ်ပေါင်းများစွာ ဆိုခဲ့ပြီးပြီ။ လူသားဟာ အသက်မကုန်ဆုံးမချင်း ရှင်သန်မှုကို လိုသလို သုံးနိုင်တယ်ဆိုတဲ့ အချက်ကို ဖယ်ထုတ်ထားကြပြီး ယဉ်ကျေးမှုနဲ့ ရှေးဟောင်းမူဝါဒတွေကို လက်ဆင့်ကမ်းထမ်းပိုးကြရင်း ကိုယ်တို့ ခါးတွေ ချိနဲ့ လာခဲ့၊ ကိုယ်တို့ နှလုံးသားတွေ ဝေဝါးလာခဲ့၊ ကိုယ်တို့ ဦးနှောက်တွေ ကြောက်ရွံ့လာခဲ့တာပါ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">သက်တောင့်သက်သာ ဖြစ်စေမှုနဲ့ အတူ ယှဥ်ပြေးလာတာဟာ ငွေကြေးနဲ့ နေထိုင်မှုစနစ်၊ဥပဒေ၊ရိုးရာ။များစွာသော လူတို့ရဲ့ အတွေးအခေါ်တွေကို ဘုံသဘောတူချက်တွေနဲ့ အနားသတ်တွေကို လုံးခြေထားခဲ့ကြတာ။ တော်လှန်ခြင်းရဲ့ အစပထမဟာ ကိုယ့်ကိုယ်ကိုယ်သာ ဖြစ်သင့်ကြောင်းလည်း ကိုယ် များစွာသော အကြိမ်ရေနဲ့ တွေးမြင်မိပြီးပြီ။ ဒါကြောင့်ပဲ ကိုယ်တို့ဟာ မတော်လှန်နိုင်သူတွေ ဖြစ်တယ်။ တော်လှန်ရေးရဲ့ ပန်းတိုင်ဟာ ကိုယ့်ကိုယ်ကိုယ် မတော်လှန်နိုင်သရွေ့ မရောက်နိုင်ဘူးဆိုတာကို ကိုယ်သဘောပေါက်မိတယ်။</span>
+          <span class="pl">သက်တောင့်သက်သာ ဖြစ်စေမှုနဲ့ အတူ ယှဉ်ပြေးလာတာဟာ ငွေကြေးနဲ့ နေထိုင်မှုစနစ်၊ဥပဒေ၊ရိုးရာ။များစွာသော လူတို့ရဲ့ အတွေးအခေါ်တွေကို ဘုံသဘောတူချက်တွေနဲ့ အနားသတ်တွေကို လုံးခြေထားခဲ့ကြတာ။ တော်လှန်ခြင်းရဲ့ အစပထမဟာ ကိုယ့်ကိုယ်ကိုယ်သာ ဖြစ်သင့်ကြောင်းလည်း ကိုယ် များစွာသော အကြိမ်ရေနဲ့ တွေးမြင်မိပြီးပြီ။ ဒါကြောင့်ပဲ ကိုယ်တို့ဟာ မတော်လှန်နိုင်သူတွေ ဖြစ်တယ်။ တော်လှန်ရေးရဲ့ ပန်းတိုင်ဟာ ကိုယ့်ကိုယ်ကိုယ် မတော်လှန်နိုင်သရွေ့ မရောက်နိုင်ဘူးဆိုတာကို ကိုယ်သဘောပေါက်မိတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ်တို့ဟာ ရောဂါကပ်ကို ဖန်တီးသူ၊ စစ်ကိုဖန်တီးသူ၊ အမုန်းတရားကို ဖန်တီးသူ ဖြစ်ကြတယ်။ ကိုယ်တို့ဟာ နိုင်ငံကို တည်ထောင်သူ၊ ဖျက်ဆီးသူ၊ ချစ်တတ်သူတွေ ဖြစ်ကြတယ်။ ကိုယ့်ကိုယ်ကိုယ် တော်လှန်ကြမှသာ လူ့အဖွဲ့အစည်းကို တော်လှန်နိုင်မှာပဲဖြစ်တယ်။</span>
         </div>
@@ -3089,13 +3132,13 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">ချောက်ထဲခုန်ချဖို့ ဆုံးဖြတ်ခဲ့တာကိုယ်ပဲလို့ သိနေမယ်ဆိုရင် ကျိုးပဲ့ဒဏ်ရာကို နာတဲ့ အချိန်မှာလည်း တိတိကျကျ နာလို့ရပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဘာမှတော့မဟုတ်ပါဘူး။ ဒါပေမယ့် အရာရာပဲ။ ကိုယ်တို့ဟာ အမှန်တရားကို ဆိုနေစဥ်မှာတောင်မှ အကြောင်းပြချက် အစစ်အမှန်ကို ထိန်ချန်လေ့ရှိကြတဲ့ သတ္တဝါတွေပါ။ မိတ်ဆွေတွေရဲ့ မေတ္တာနဲ့ ရန်သူများရဲ့ အမုန်း ကို မျှမျှတတ သုံးတတ်မှ ဒီလို လူအများကြား အသက်ရှုချောင်မယ်လေ။</span>
+          <span class="pl">ဘာမှတော့မဟုတ်ပါဘူး။ ဒါပေမယ့် အရာရာပဲ။ ကိုယ်တို့ဟာ အမှန်တရားကို ဆိုနေစဉ်မှာတောင်မှ အကြောင်းပြချက် အစစ်အမှန်ကို ထိန်ချန်လေ့ရှိကြတဲ့ သတ္တဝါတွေပါ။ မိတ်ဆွေတွေရဲ့ မေတ္တာနဲ့ ရန်သူများရဲ့ အမုန်း ကို မျှမျှတတ သုံးတတ်မှ ဒီလို လူအများကြား အသက်ရှူချောင်မယ်လေ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ခံစားပြီး နေထိုင်တတ်မှုဟာ ကျရှုံးတော့မယ် နိမိတ်ပုံပါပဲ။ တကယ်လည်း ဒီလို သားရဲတွေအပြည့်နဲ့ လောကကြီးမှာ မင်းဟာ ခံစားနေထိုင်ရသူဖြစ်ရမှာ မဟုတ်ဘဲ မင်းက ခံစားမှုကို ပေးစွမ်းသူ ဖြစ်ရမှာ ဖြစ်တယ်။ လူ့အဖြစ်မှာက ခံစားတတ်သူသာ တွေဝေတတ်သူဖြစ်တယ်။ ခံစားတတ်သူဟာ တွေးမြင်တတ်သူဖြစ်ပြီး ကိုယ်နာကျင်သလို တပါးသူကို မနာစေလိုသူဖြစ်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒီလိုလူ့အသိုင်းအဝိုင်းတည်ရှိနေတဲ့ ကမ္ဘာမြေရဲ့ လူ့အဖွဲ့အစည်းထဲမှာ မင်းဟာ ခံစားတတ်သူဆိုရင်တော့ ကိုယ့်ကိုယ်ကိုယ်ပြင်ဆင်ထားပါတော့။ ဘာကြောင့်လဲဆိုရင် မခံစားတတ်သူတွေဟာ ခံစားတတ်သူတွေဆီ မြားတစ်စင်းပြီး တစ်စင်း ရည်ရွယ်ပစ်လွှတ်နေလို့ပဲ။ မခံစားတတ်သူတွေဟာ ခံစားတတ်သူတွေကို အမဲလိုက်နိုင်လို့ပဲ။ ခံစားတတ်မှုဟာ သိုးတွေလို ရှင်းသန့်စွာတည်ရှိနေပြီး မခံစားတတ်မှုဟာ မြေခွေးလို ကောက်ကျစ်ဖို့ ဝန်မလေးလို့ပဲဖြစ်ပါတယ်။ ခံစားတတ်မှုဟာ ကန္တာရအလယ်က အိုအေစစ်တစ်ခုလို တည်ရှိပြီး မခံစားတတ်မှုဟာ အဖြူအမဲကာလာနဲ့ ဖြစ်ပါတယ်။ မခံစားတတ်မှုဟာ ဆောင်းရာသီထဲက သံတံခါးတစ်ချပ်လို အေးစက်ပြီး ခံစားတတ်မှုဟာ ယာဂုပူပူလေးတစ်ခွက်လို နွေးထွေးအရသာ ရှိပါတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဒါပေမယ့်လေ ဖြစ်တည်မှုရဲ့ သေးငယ်လှတဲ့ အစိတ်အပိုင်းကလေး တစ်ခုဖြစ်တဲ့ ကိုယ်က ကျယ်ပြောလှတဲ့လောကကြီး ကို ဝေဖန်ဖို့ သင့်ပါရဲ့လားလေ။ ဒါကြောင့်ပဲ ကိုယ်က ကမ္ဘာကို ကျေးဇူးတင်ရှိစွာ ရှုမြင်ပြီး လူ့အဖြစ်ရဲ့ အရောင်ဆိုးလွယ်လှတဲ့ စိတ်သဏ္ဌာန်တွေနဲ့ အရုပ်ဆိုးအကျည်းတန်လွမ်းတဲ့ စိတ်ဓာတ်တွေကိုတော့ အရှိအတိုင်းဆဲရေးတိုင်းထွာချင်ပါတယ်။</span>
+          <span class="pl">ဒါပေမယ့်လေ ဖြစ်တည်မှုရဲ့ သေးငယ်လှတဲ့ အစိတ်အပိုင်းကလေး တစ်ခုဖြစ်တဲ့ ကိုယ်က ကျယ်ပြောလှတဲ့လောကကြီး ကို ဝေဖန်ဖို့ သင့်ပါရဲ့လားလေ။ ဒါကြောင့်ပဲ ကိုယ်က ကမ္ဘာကို ကျေးဇူးတင်ရှိစွာ ရှုမြင်ပြီး လူ့အဖြစ်ရဲ့ အရောင်ဆိုးလွယ်လှတဲ့ စိတ်သဏ္ဌာန်တွေနဲ့ အရုပ်ဆိုးအကျည်းတန်လွန်းတဲ့ စိတ်ဓာတ်တွေကိုတော့ အရှိအတိုင်းဆဲရေးတိုင်းထွာချင်ပါတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ်ခလုတ်တိုက်လဲတဲ့ နေ့မှာ ညဟာ တမင်တကာ လှလွန်းတာမဟုတ်ဘဲ လသာတဲ့ ညတစ်ခုမှာ ကိုယ်ကသာ ခလုတ်တိုက်လဲခဲ့မိကြောင်း ကိုယ်ဟာ ပြတ်သားရှင်းလင်းစွာ သိမြင်နေတာပဲဖြစ်ပါတယ်။ မသိမှုရဲ့ နှိပ်စက်မှုဟာ ငတုံး၊ငအဖြစ်တည်မှု ကို ပေးပြီး သိမှုကတော့ မင်းကို ညတွေ အိပ်မပျော်အောင် လုပ်နိုင်စွမ်းတာပါပဲ။ ကိုယ့်ကိုယ်ကိုယ် ဗဟိုပြုပြီးရှုမြင်ခြင်းဟာ အမှောင်တိုက်ထဲကို တဖြေးဖြေးတိုးဝင်နေတာပဲဖြစ်ပါတယ်။ ဒုက္ခသုခတို့ရဲ့ အရင်းခံဟာ လူသားဖြစ်တည်မှုဆိုတာ သိဖို့ ကိုယ် မိုင်တိုင်တွေများစွာ ကျော်ဖြတ်လာခဲ့ဖူးပါတယ်လေ။ မိုးရွာအောင် ပြုလုပ်လို့မရသေးခင်ပဲ မိုးစက်တွေကို တန်ဖိုးထားလို့ရမှာပေါ့။ အသုံးဝင်တဲ့ အတုအယောင်ဟာ အစစ်ပါပဲ။</span>
         </div>
@@ -3114,7 +3157,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">နွေညတွေ ကြုံဖူးပြီ။ မိုးရေစိုရွှဲ အမိုးအကာမရှိပဲ အိပ်စက်ဖူးပြီ။ ဆောင်းညတွေ ချမ်းအေး ကိုယ့်သွေးနဲ့ကိုယ် ပူအောင် နွှေးခဲ့ရဖူးပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အရာရာကို နောက်ပြန်လှည့်ကြည့်တဲ့အခါမှာ အခုဖြစ်ပျက်သမျှတွေဟာ တဒင်္ဂ စာပဲမဟုတ်လား။ ဘာမဆိုဖြစ်နိုင်ပေမယ့် ဘာအဖြေမှ ရေရေရာရာ မရှိတဲ့လောကကြီးမို့ ခက်ခဲပင်ပန်းစွာ ရှာဖွေပြီး ရခဲ့ဖူးသမျှအဖြေတွေဆိုတာလည်း လူသားတစ်ယောက်ချင်းဆီတိုင်းရဲ့ အတွေ့အကြုံ ပတ်ဝန်းကျင်တွေပေါ်မှာ မူတည်ပြီး မတူကွဲပြားတတ်တာပါပဲ။</span>
+          <span class="pl">အရာရာကို နောက်ပြန်လှည့်ကြည့်တဲ့အခါမှာ အခုဖြစ်ပျက်သမျှတွေဟာ တဒင်္ဂ စာပဲမဟုတ်လား။ ဘာမဆိုဖြစ်နိုင်ပေမယ့် ဘာအဖြေမှ ရေရေရာရာ မရှိတဲ့လောကကြီးမို့ ခက်ခဲပင်ပန်းစွာ ရှာဖွေပြီး ရခဲ့ဖူးသမျှအဖြေတွေဆိုတာလည်း လူသားတစ်ယောက်ချင်းစီတိုင်းရဲ့ အတွေ့အကြုံ ပတ်ဝန်းကျင်တွေပေါ်မှာ မူတည်ပြီး မတူကွဲပြားတတ်တာပါပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒါကြောင့် ဒီစကားတွေကို နားလည်သူမရှိဖို့ဆိုတာလည်း ဖြစ်နိုင်ပါတယ်။ ကျွန်တော်တို့ဟာ ဘယ်သူမှ နားမလည်တဲ့ စကားတွေပြောပြီး ကိုယ့်ကိုယ်ကိုယ် ဓားနဲ့ ထိုးရတာကိုမှ အရသာသိပ်ရှိခဲ့ကြပုံပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3124,7 +3167,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
       </article>
       <article class="poem-article" id="prose-saung-nan-na-khin-mya">
         <div class="poem-kicker">အက်ဆေး — စကားပြေများ Folder</div>
-        <h4 class="poem-title">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိမ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</h4>
+        <h4 class="poem-title">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိပ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>မှတ်ချက် — <b>Stardust ရဲ့ ဆောင်းရာသီပြပွဲမှ အက်ဆေး</b></span></div>
         <div class="poem-body">
           <span class="pl">-</span>
@@ -3133,7 +3176,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">သားရေ အိမ်ဘေးက တိုက်ကြီးကို ဝန်ထောက်မင်းမိသားစုပြောင်းလာကြတယ် ဆိုတာကနေစလို့ မြ က ဆောင်းမနက်တွေ အစောကြီးလမ်းထလျှောက်ချင်တာ လမ်းက ခွေးလေခွေးလွင့်တွေကို ကြောက်လို့ အဖော်လိုက်ခဲ့ပေးပါဆိုတဲ့ အထိ နာကျင်မှုတွေ စီးဆင်းတော့မယ်ဆိုတာ ကျွန်တော်မသိခဲ့ဘူး မြ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အင်္ကျီ အဖြူဆိုရင် ဝေါ့ကင်းရှုး အဖြူလေးကို ကြွရွနေအောင်စီးပြီး ဟူဒီ ပန်းရောင်ဖျော့ဖျော့လေးဆိုရင် ဖိနပ်ကလည်း ပန်းရောင်ဖျော့ဖျော့ နဲ့ မြ၊ နာမည်ရော လူရော အဖိုးထိုက်တန်လွန်းမကတန်သူကို ငေးခွင့်အလိုလို ရတဲ့ မနက်ခင်းတွေဟာ ကျွန်တော့် အတွက် ဆုလာဘ်ပါပဲ။ လည်ပင်းသွေးကြောလေးတွေစိမ်းစိုလို့ ဆံသပ် ဂုတ်ပေါ်ဖွာကျနေတဲ့ ဆံနွယ်နုနုလေးတွေနဲ့တင် ရူးဖို့ အသင့်ပါပဲ။</span>
+          <span class="pl">အင်္ကျီ အဖြူဆိုရင် ဝေါ့ကင်းရှုး အဖြူလေးကို ကြွရွနေအောင်စီးပြီး ဟူဒီ ပန်းရောင်ဖျော့ဖျော့လေးဆိုရင် ဖိနပ်ကလည်း ပန်းရောင်ဖျော့ဖျော့ နဲ့ မြ၊ နာမည်ရော လူရော အဖိုးထိုက်တန်လွန်းမကတန်သူကို ငေးခွင့်အလိုလို ရတဲ့ မနက်ခင်းတွေဟာ ကျွန်တော့် အတွက် ဆုလာဘ်ပါပဲ။ လည်ပင်းသွေးကြောလေးတွေစိမ်းစိုလို့ ဆံစပ် ဂုတ်ပေါ်ဖွာကျနေတဲ့ ဆံနွယ်နုနုလေးတွေနဲ့တင် ရူးဖို့ အသင့်ပါပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အေးလွန်းလို့ ပုဆိုးကြမ်းကို နှစ်ထပ်ဝတ်ပြီး စစ်တပ်ဆွယ်တာနဲ့ကောင်က လေးခွ တလက်ခါးကြားထိုးပြီး ခွေးမောင်းပေးတော့ ကိုသူရက သိပ်သတ္တိရှိတာပဲ နော်တဲ့။ အပြုံးဝင့်ဝင့်တွေနဲ့ ထောင်ကျော်တန်ရေမွှေးနံ့တွေကိုတော့ ကျွန်တော် ကြောက်ပါတယ် မြရယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3145,25 +3188,25 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုသူရ ကဗျာ ဖတ်ပြပါလား ဆိုတဲ့ အသံလွင်လွင်လေးကို ကြားပြီး မြကတော့ မတူရှာဘူးလို့ ကိုယ့်ကိုယ်ကို ဇွတ်ငြင်းမိခဲ့သေးတယ်။ အပြုံးတွေကို ငေးကြည့်ခွင့်ရရုံနဲ့ ကိုယ့်ကိုယ်ကို မာလီဖြစ်မှန်းမသိဖြစ်ခဲ့ရတဲ့ နှစ်ကာလတွေပါ မြရယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကျောင်းထွက်ပြီး ဖေ့ဖေ့ ဒရိုင်ဘာလုပ်ပါလားကိုသူရလို့ပြောပြီးမှ စူးရှခက်ထန်တဲ့ ကျွန်တော့်အကြည့်တွေကြောင့် ပြာပြာသလဲ တောင်းပန်သလို အားနာစကားဆိုတယ်၊ ဆီပူ မီးပူခံပြီး အမေ့သားကိုတော့ ဘွဲ့လေးရစေချင်တယ် ဆိုတဲ့စကားဟာ ကျွန်တော် သွားရာလမ်းပဲ မြ လို့ပြောတော့၊ ပြုံးတုံ့ပြုံးယောင်နဲ့ ဆရာကလည်း မာနကြီးသေး တကယ်ပဲ ဆိုတဲ့ ဟန်ပန်တွေအောက် ဘယ်သကောင့်သားစိတ်က မာနိုင်ရိုးလဲ မြ။</span>
+          <span class="pl">ကျောင်းထွက်ပြီး ဖေဖေ့ ဒရိုင်ဘာလုပ်ပါလားကိုသူရလို့ပြောပြီးမှ စူးရှခက်ထန်တဲ့ ကျွန်တော့်အကြည့်တွေကြောင့် ပြာပြာသလဲ တောင်းပန်သလို အားနာစကားဆိုတယ်၊ ဆီပူ မီးပူခံပြီး အမေ့သားကိုတော့ ဘွဲ့လေးရစေချင်တယ် ဆိုတဲ့စကားဟာ ကျွန်တော် သွားရာလမ်းပဲ မြ လို့ပြောတော့၊ ပြုံးတုံ့ပြုံးယောင်နဲ့ ဆရာကလည်း မာနကြီးသေး တကယ်ပဲ ဆိုတဲ့ ဟန်ပန်တွေအောက် ဘယ်သကောင့်သားစိတ်က မာနိုင်ရိုးလဲ မြ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">သဲ ပေနေတဲ့ ခရေပန်းကုန်းလေးကို ရေမဆေးပဲ ပန်တတ်တဲ့ မြဟာ ဆောင်းမနက်ခင်းလမ်းလျှောက်ချိန်တွေဆို သူကြွယ်အိမ်ရှေ့စံမင်းသမီးလေးမဟုတ်သလိုပဲ၊ မြူတွေကြားမှာ အမောဖြေ ထိုင်နားရင်း စာ ဖတ်ပြတဲ့အခါ ကလေးငယ် ညီမ နုနုလေးတစ်ယောက် ဘေးနားရောက်နေသလိုပဲ၊ ကိုသူရ အသံက သိပ်နားထောင်ကောင်းတာပဲ ဆိုတဲ့ စကားနွဲ့နွဲ့ဟာ ကျွန်တော့်ရဲ့ ချိုမြလှသော အိပ်မက်တွေပေါ့။</span>
+          <span class="pl">သဲ ပေနေတဲ့ ခရေပန်းကုံးလေးကို ရေမဆေးပဲ ပန်တတ်တဲ့ မြဟာ ဆောင်းမနက်ခင်းလမ်းလျှောက်ချိန်တွေဆို သူကြွယ်အိမ်ရှေ့စံမင်းသမီးလေးမဟုတ်သလိုပဲ၊ မြူတွေကြားမှာ အမောဖြေ ထိုင်နားရင်း စာ ဖတ်ပြတဲ့အခါ ကလေးငယ် ညီမ နုနုလေးတစ်ယောက် ဘေးနားရောက်နေသလိုပဲ၊ ကိုသူရ အသံက သိပ်နားထောင်ကောင်းတာပဲ ဆိုတဲ့ စကားနွဲ့နွဲ့ဟာ ကျွန်တော့်ရဲ့ ချိုမြလှသော အိပ်မက်တွေပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အိမ်မက်ဆိုတာကတော့ ချိုချိုခါးခါး တချိန်ကျ လန့်နိုးကြရစမြဲပါပဲလေ။</span>
+          <span class="pl">အိပ်မက်ဆိုတာကတော့ ချိုချိုခါးခါး တချိန်ကျ လန့်နိုးကြရစမြဲပါပဲလေ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">သံယောဇဥ်နဲ့ အချစ်ဟာ အမြဲ ဆင်တူရိုးမှား တတ်တယ် မြ။ မမှီတဲ့ ပန်းမှန်း သိပေမယ့် ကိုင်းဟာ ကိုယ့်ဖက် ညွှတ်ယိုင်လာတဲ့ အခါမျိုးကျ လူသားဟာ လောဘ တက်ခဲ့မိတာပေါ့။ နှုတ်ခမ်းတွေ တင်းတင်း စေ့ ထားတာတောင် ကျွန်တော် မြကို သိပ်သဘောကျတယ် ဆိုတဲ့ အသံဟာ အကျယ်ကြီး ထွက်သွားခဲ့တယ်။ တည်ငြိမ်စွာ ပြုံးရင်း ဒီနေ့ ခြေထောက်နာလို့ အိမ်ပဲပြန်ရအောင်ကိုသူရ ဆိုတာက အငြင်းဝါကျလား မြ။</span>
+          <span class="pl">သံယောဇဉ်နဲ့ အချစ်ဟာ အမြဲ ဆင်တူရိုးမှား တတ်တယ် မြ။ မမှီတဲ့ ပန်းမှန်း သိပေမယ့် ကိုင်းဟာ ကိုယ့်ဖက် ညွှတ်ယိုင်လာတဲ့ အခါမျိုးကျ လူသားဟာ လောဘ တက်ခဲ့မိတာပေါ့။ နှုတ်ခမ်းတွေ တင်းတင်း စေ့ ထားတာတောင် ကျွန်တော် မြကို သိပ်သဘောကျတယ် ဆိုတဲ့ အသံဟာ အကျယ်ကြီး ထွက်သွားခဲ့တယ်။ တည်ငြိမ်စွာ ပြုံးရင်း ဒီနေ့ ခြေထောက်နာလို့ အိမ်ပဲပြန်ရအောင်ကိုသူရ ဆိုတာက အငြင်းဝါကျလား မြ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အသပြာနဲ့ ပြိုင်ပြေးရတဲ့အခါ ဘယ်ကိုယ်စွမ်းကိုယ်စမှ ထုတ်သုံးမရခဲ့ဘူးပေါ့။ ကြမ်း ကျဲကျဲတွေနဲ့ ခနော်ခနဲ့ အိမ်လေးပေါ် သိမ့်ခနဲ တက်လာတဲ့ မြ ခြေဖဝါးနုနုတွေဟာ ရောင်နီလာသလိုပါပဲ။ မြဖဝါးနုနုလေး ကြမ်းညှပ်မလား သွေးခြေဥ မလား တွေးဖြစ်အောင် တွေးပူမိပါသေးရဲ့။ နှုတ်ခမ်းဖွဖွဆီကနေ တိုးထွက်လာတဲ့ အသံသာသာကလေးက မီးစိမ်း ဖြတ်ခနဲ ပြ လေ သလား မနက်ဖြန် လမ်းလျှောက်ထွက်ရင် ဖော်ဝေးကဗျာတွေ ဖတ်ပြနော် ကိုသူရ၊ ဒီမှာ အိမ်က ချက်တဲ့ ဒံပေါက်လာပို့တာ၊ အဲ့နေ့က တစ်ညလုံး အိပ်မပျော်ဘူး မြ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">*တိုးထွက်မယ့်မနက်နေရောင် ဖြာထွန်းရင် ဆိုတဲ့စစ်ကိုင်းလမ်း သီချင်းဟာ စိတ်ထဲ အခါခါ ပွင့်နေတယ်။ လက်ဖဝါးတော် နုနုဆိုတဲ့ စကားလုံးကို သဘောပေါက်ခဲ့တဲ့ ဆောင်းမနက်ခင်းတွေဟာ ခနတဖြုတ်ဆိုတဲ့စကားကို ဝှက်ပြီး ရောက်လာခဲ့တယ် မြ။ သိုးမွေး ဦးထုပ်ကလေးအောက်က ဆံနွယ်ရှည်ရှည်တွေဟာ ကျွန်တော် ရေးဖွဲ့ မယ့် ကဗျာတွေပါပဲ မြရယ်လို့ပြောတော့ သဘောကျဟန်နဲ့ တခစ်ခစ်ရယ်မော။</span>
+          <span class="pl">*တိုးထွက်မယ့်မနက်နေရောင် ဖြာထွန်းရင် ဆိုတဲ့စစ်ကိုင်းလမ်း သီချင်းဟာ စိတ်ထဲ အခါခါ ပွင့်နေတယ်။ လက်ဖဝါးတော် နုနုဆိုတဲ့ စကားလုံးကို သဘောပေါက်ခဲ့တဲ့ ဆောင်းမနက်ခင်းတွေဟာ ခဏတဖြုတ်ဆိုတဲ့စကားကို ဝှက်ပြီး ရောက်လာခဲ့တယ် မြ။ သိုးမွေး ဦးထုပ်ကလေးအောက်က ဆံနွယ်ရှည်ရှည်တွေဟာ ကျွန်တော် ရေးဖွဲ့ မယ့် ကဗျာတွေပါပဲ မြရယ်လို့ပြောတော့ သဘောကျဟန်နဲ့ တခစ်ခစ်ရယ်မော။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဪ အိမ်မက် အတိုင်းပါပဲလား။ အိမ်မက်လေလား။</span>
+          <span class="pl">ဪ အိပ်မက် အတိုင်းပါပဲလား။ အိပ်မက်လေလား။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဒီနှစ်နွေရာသီကျ ကြောင်းလမ်းကြမယ်တဲ့ ဘွဲ့ယူပြီးတဲ့အခါ ဟိုဖက်မြို့က ဝန်ထောက်ကလေးနဲ့ ရွှေရွှေချင်းထပ်တာလေ ရန်ကုန်က တိုက်နဲ့ကား တင်တောင်းတာတဲ့။ အနူလက်နဲ့ ရွှေခွက် မနှိုက်သင့်မှန်း နားလည်ပေးရတာကိုက ကျွန်တော့် တာဝန်မှန်း ရိပ်မိပါတယ် မြ။ ဖေဖေတို့စီစဥ်ကြတာလေ လို့ ပေါ့ပေါ့လေးပြောထွက်ခဲ့တဲ့ နှုတ်ခမ်းဖူးဖူးလေးကပဲ ကိုသူရကို ချစ်တယ်လို့ ပြောဖူးခဲ့တာ သတိရပါရဲ့ မြ။</span>
+          <span class="pl">ဒီနှစ်နွေရာသီကျ ကြောင်းလမ်းကြမယ်တဲ့ ဘွဲ့ယူပြီးတဲ့အခါ ဟိုဖက်မြို့က ဝန်ထောက်ကလေးနဲ့ ရွှေရွှေချင်းထပ်တာလေ ရန်ကုန်က တိုက်နဲ့ကား တင်တောင်းတာတဲ့။ အနူလက်နဲ့ ရွှေခွက် မနှိုက်သင့်မှန်း နားလည်ပေးရတာကိုက ကျွန်တော့် တာဝန်မှန်း ရိပ်မိပါတယ် မြ။ ဖေဖေတို့စီစဉ်ကြတာလေ လို့ ပေါ့ပေါ့လေးပြောထွက်ခဲ့တဲ့ နှုတ်ခမ်းဖူးဖူးလေးကပဲ ကိုသူရကို ချစ်တယ်လို့ ပြောဖူးခဲ့တာ သတိရပါရဲ့ မြ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဆောင်းမနက်တွေ တိုင်း မြူတွေ အရမ်းအုံ့ဆိုင်းနေခဲ့တော့။ နှလုံးသား တစ်ခုကျ ကွဲတာ ဘယ်သူမှ မမြင်လိုက်ဘူး မြ။ မြူမှုန်တွေဟာ နေရောင်လာရင် ကွယ်ပျောက်ရတာပါပဲ မြရယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မြဟာ နှင်းစက်ကလေး၊ မြဟာ ဆောင်းနံနက်ခင်းလေး၊ နေရောင်လာတဲ့အခါ နွေဦးပေါက်တဲ့အခါ ပြန်မယ့် ဆောင်းခိုငှက်ကလေး၊ ကျွန်တော်ကတော့ အိမ်မက် မက်သူပေါ့ မြ။ အင်း။ အိမ်မက်ဆိုတာကတော့ ချိုချိုခါးခါး တချိန်ကျ လန့်နိုးကြရစမြဲပါပဲလေ။</span>
+          <span class="pl">မြဟာ နှင်းစက်ကလေး၊ မြဟာ ဆောင်းနံနက်ခင်းလေး၊ နေရောင်လာတဲ့အခါ နွေဦးပေါက်တဲ့အခါ ပြန်မယ့် ဆောင်းခိုငှက်ကလေး၊ ကျွန်တော်ကတော့ အိပ်မက် မက်သူပေါ့ မြ။ အင်း။ အိပ်မက်ဆိုတာကတော့ ချိုချိုခါးခါး တချိန်ကျ လန့်နိုးကြရစမြဲပါပဲလေ။</span>
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span><div class="date">(Stardust ရဲ့ ဆောင်းရာသီပြပွဲမှ အက်ဆေး)</div></div>
       </article>
@@ -3182,7 +3225,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အပျော်နောက်ကိုလိုက်ရင်း အမှားတွေ ဖန်တီးရင်း အဲ့ဒီအရသာကို ငတ်မွတ်တောင့်တရင်း လူတွေ ဘဝ ပျက်သွားကြတာပဲလို့ထင်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အကြာကြီး လမ်းအတူ လူအတူတွေနဲ့ လက်တွဲလျှောက်လာပြီး ရုတ်တရက် လမ်းခွဲ လမ်းကွဲတွေ ကြုံချင်ကြုံနိုင်တာပဲ။ ငါတို့ အကြာကြီးအတူလျှောက်လာခဲ့တာပဲ၊ အခုမှ ဘာလို့လမ်းမတူရကောင်းလဲ အပြစ်တင်လို့မှမရတာ။ သံယောဇဥ်တွေဟာ တန်ဖိုးထားဖို့၊ ပြန်ဆွေးတမ်းတနေဖို့ပဲ၊ တစ်ယောက်ယောက်ကို ချည်ဖို့မဟုတ်ဘူး။ ငါကလည်း ထွက်ပြေးတတ်သူဖြစ်နိုင်ရဲ့လေ။</span>
+          <span class="pl">အကြာကြီး လမ်းအတူ လူအတူတွေနဲ့ လက်တွဲလျှောက်လာပြီး ရုတ်တရက် လမ်းခွဲ လမ်းကွဲတွေ ကြုံချင်ကြုံနိုင်တာပဲ။ ငါတို့ အကြာကြီးအတူလျှောက်လာခဲ့တာပဲ၊ အခုမှ ဘာလို့လမ်းမတူရကောင်းလဲ အပြစ်တင်လို့မှမရတာ။ သံယောဇဉ်တွေဟာ တန်ဖိုးထားဖို့၊ ပြန်ဆွေးတမ်းတနေဖို့ပဲ၊ တစ်ယောက်ယောက်ကို ချည်ဖို့မဟုတ်ဘူး။ ငါကလည်း ထွက်ပြေးတတ်သူဖြစ်နိုင်ရဲ့လေ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒါဟာလည်း တစ်ယောက်ယောက် ရင်ဘတ်ကို ဓားနဲ့ထိုးရင် ကိုယ်က နှစ်ဆ ခံစားရတတ်ကြောင်း ကိုယ့်ကိုယ်ကိုယ် ပြန်သတိပေးနေခြင်းပါပဲ။ ဘဝဟာ ရှင်သန်နေသရွေ့ မပြီးဆုံးသေးဘူးပေါ့။</span>
         </div>
@@ -3203,7 +3246,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အထီးကျန်မှုက ကပ်ရောဂါတစ်မျိုးလိုပဲ။ တစ်ယောက်ယောက်ကို စောင့်ဆိုင်းခြင်းရခြင်းတွေ၊ မဖြစ်နိုင်တဲ့ အရာကိုမျှော်လင့်ရင်း၊ မပေးလိုတဲ့ တစ်ယောက်ယောက်ဆီက ဂရုစိုက်မှုကိုမှ ငံ့လင့်ရင်း၊ လူတွေဆီ ချစ်ခြင်းမေတ္တာကို ပုံအောပေးတာတောင်၊ ပေါင်မုန့်အနားသားလောက်တောင်မှ အစအနပြန်မရတာမျိုးတွေ၊ ထပ်ဖန်တလဲလဲ ဖြစ်နေရင်း၊ ကိုယ့်ကိုယ်ကို ရိုက်ချိုး တံပိုးပြီး၊ ကိုယ်ချစ်တဲ့သူတွေ ဝန်ထုပ်ကို တစ်ယောက်ထဲထမ်းရင်း၊ လူဝင်ဆန့်ဖို့ ကိုယ်တိုင်မနှစ်မြို့တဲ့ စကားတွေပြောနေရင်းကနေ၊ ကိုယ်ခံအားတွေနည်းလာတဲ့အချိန်မှာ အဲ့ဒီရောဂါဟာ၊ ငါတို့ကို စွဲကပ်တယ်။ ဝါးမြိုတယ်။ ရဲရင့်သယောင် တစ်ယောက်ထဲနေတတ်သယောင် ငြီးငွေ့မှုကိုပေးတယ်။ ပြီးရင် အတွင်းမှာ တတိတိလှိုက်စားတယ်။ နောက်ဆုံး ငါတို့မှာ အခွံပဲကျန်နေခဲ့ပြီး အပျော်အတု ရယ်သံအတုတွေ ဖန်တီးရင်း ဘဝကို အသက်မဲ့လျှောက်နေရတော့တာ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">*ထရာဗစ်ပြောသလို ငါက ဘုရားရဲ့ အထီးကျန်မှုနယ်ရုပ်လေးပဲလိုကြွေးကြော်နေရတယ်။</span>
+          <span class="pl">*ထရာဗစ်ပြောသလို ငါက ဘုရားရဲ့ အထီးကျန်မှုနယ်ရုပ်လေးပဲလို့ကြွေးကြော်နေရတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">တစ်ယောက်ထဲပြောဖြစ်တဲ့ စကားတွေ၊ တစ်ယောက်ထဲ ဆိုငြီးဖြစ်တဲ့ သီချင်းတွေ၊ တစ်ယောက်ထဲ စားရတဲ့မနက်စာတွေ၊ မြင်သမျှလူအားလုံးကိုပြုံးပြရင်း၊ ကိုယ့်ကို ချစ်ပါတဲ့သူတွေကို ပွေ့ဖက်နှုတ်ဆက်ရင်း၊ ဘော်ဒါတွေနဲ့ ရယ်မောပျော်ရွှင်နေရင်းမှာပဲ အဲ့လူတွေအကုန်လုံးနီးပါးဟာ၊ ကိုယ့်ကိုတကယ်နားမလည်ဘူးဆိုတဲ့ အသိက၊ ရင်ဝကို ဓားနဲ့ အချိန်တိုင်းထိုးနေတာ။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3222,11 +3265,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">ငြိမ်းအေးမှုဟာ ဘာလဲဆိုတာတော့ သေချာမသိဘူး၊ မငြိမ်းချမ်းမှုရဲ့ အကြောင်းအရင်းတစ်ခုကတော့ အလိုမကျတတ်တဲ့ စိတ်ပဲ။ ငြိမ်းအေးမှုဆီ သွားတဲ့ လမ်းဟာ အလိုမကျမှုတွေကို သတ်ပစ်ရတာပဲ။ ပိုက်ဆံဘယ်လောက်ရှိရှိ၊ မင်းဘေးနားမှာ ချစ်တဲ့သူတွေ ဘယ်နှစ်ယောက်ရှိရှိ၊ ဒုက္ခနဲ့ ကြုံလာချိန်မှာ အဲ့ဒီဒုက္ခကို အလိုမကျနိုင်ပဲ၊ ကျော်ဖြတ်ဖို့ မကြိုးစားပဲ၊ စိတ်ထဲထည့်ခံစားနေရင်၊ ဒါမှမဟုတ်၊ မင်းစိတ်ရဲ့ အလိုမကျမှုတိုင်းကို ဘဝရဲ့ ဒုက္ခတွေလို့ထင်နေရင်၊ မီးဟာ စတင်လောင်လာတော့တာ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">pay day မှာ လစာရတာကို သူများကို ပေးစရာရှိလို့၊ အကုန်မှမသုံးရတာ ဆိုပြီး၊ မပျော်နိုင်ဖြစ်နေတဲ့ အလိုမကျမှုမျိုးတွေပေါ့။ အဲ့ဒါက နည်းနည်း ကြီးကျယ်ပါသေးတယ်။ ဖုန်းထဲက music app ကို shuffle ဖွင့်ထားရင်းနဲ့၊ လတ်တလော ကိုယ့် mood နဲ့ မကိုက်တဲ့၊ သီချင်းတွေချည်း သုံးလေးပုဒ်ဆက်တိုက်လာတဲ့အခါ၊ ချက်ခြင်း အလိုမကျဖြစ်လာတာမျိုးလေ။ သောက်စရာ အရက်ကုန်နေတဲ့အချိန်၊ Social media ပေါ်က ဝိုင်းဖွဲ့သောက်စားနေတဲ့ ပုံတွေ မြင်လိုက်ရတဲ့အခါ၊ Fuck my life တွေဘာတွေ တွေးမိတာမျိုးပေါ့။</span>
+          <span class="pl">pay day မှာ လစာရတာကို သူများကို ပေးစရာရှိလို့၊ အကုန်မှမသုံးရတာ ဆိုပြီး၊ မပျော်နိုင်ဖြစ်နေတဲ့ အလိုမကျမှုမျိုးတွေပေါ့။ အဲ့ဒါက နည်းနည်း ကြီးကျယ်ပါသေးတယ်။ ဖုန်းထဲက music app ကို shuffle ဖွင့်ထားရင်းနဲ့၊ လတ်တလော ကိုယ့် mood နဲ့ မကိုက်တဲ့၊ သီချင်းတွေချည်း သုံးလေးပုဒ်ဆက်တိုက်လာတဲ့အခါ၊ ချက်ချင်း အလိုမကျဖြစ်လာတာမျိုးလေ။ သောက်စရာ အရက်ကုန်နေတဲ့အချိန်၊ Social media ပေါ်က ဝိုင်းဖွဲ့သောက်စားနေတဲ့ ပုံတွေ မြင်လိုက်ရတဲ့အခါ၊ Fuck my life တွေဘာတွေ တွေးမိတာမျိုးပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဘယ်အရာတွေက ဘယ်လောက်များအရေးပါလို့လဲ။ ငွေကြေးတွေ မူးယစ်ဆေးတွေ လိင်ကိစ္စတွေ၊ အချစ်ခံလိုမှုတွေ ဂရုစိုက်မှုတွေ၊ တစ်ယောက်နဲ့တစ်ယောက် ကြွားဝါမှုတွေ၊ ဒါတွေကို ပိုကောင်းမွန်အောင်၊ ပိုပြီး ပွင့်လင်းမြင်သာအောင် အရောင်ခြယ်နေကြတာကို၊ ယဥ်ကျေးသော လူ့အဖွဲ့အစည်းဆိုတာမျိုးသတ်မှတ်လိုက်ကြတယ်။ မွန်းကြပ်နေတဲ့ ခေတ်ထဲ၊ စံနှုန်းဆိုတဲ့ ကြိုးလှလှလေးတွေကို ကိုယ့်လည်ပင်းကိုယ်ချည်ပြီး၊ တွေ့လား ငါတော်ပါတယ် ငါကောင်းမွန်ပါတယ်ဆိုတာမျိုးတွေ၊ အော်ပြောနေရတာ။ ပြီးတော့ အဲ့ဒီအောင်မြင်မှုတွေကို၊ ကိုယ်ကိုယ်တိုင်က လွဲပြီး ဘယ်သူကမှ သတိတရရှိမနေပေးပါဘူး။ လက်ခုပ်တီးအားပေးပြီးရင် မေ့လိုက်ကြတာပဲ။</span>
+          <span class="pl">ဘယ်အရာတွေက ဘယ်လောက်များအရေးပါလို့လဲ။ ငွေကြေးတွေ မူးယစ်ဆေးတွေ လိင်ကိစ္စတွေ၊ အချစ်ခံလိုမှုတွေ ဂရုစိုက်မှုတွေ၊ တစ်ယောက်နဲ့တစ်ယောက် ကြွားဝါမှုတွေ၊ ဒါတွေကို ပိုကောင်းမွန်အောင်၊ ပိုပြီး ပွင့်လင်းမြင်သာအောင် အရောင်ခြယ်နေကြတာကို၊ ယဉ်ကျေးသော လူ့အဖွဲ့အစည်းဆိုတာမျိုးသတ်မှတ်လိုက်ကြတယ်။ မွန်းကြပ်နေတဲ့ ခေတ်ထဲ၊ စံနှုန်းဆိုတဲ့ ကြိုးလှလှလေးတွေကို ကိုယ့်လည်ပင်းကိုယ်ချည်ပြီး၊ တွေ့လား ငါတော်ပါတယ် ငါကောင်းမွန်ပါတယ်ဆိုတာမျိုးတွေ၊ အော်ပြောနေရတာ။ ပြီးတော့ အဲ့ဒီအောင်မြင်မှုတွေကို၊ ကိုယ်ကိုယ်တိုင်က လွဲပြီး ဘယ်သူကမှ သတိတရရှိမနေပေးပါဘူး။ လက်ခုပ်တီးအားပေးပြီးရင် မေ့လိုက်ကြတာပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အရာရာ ဟာ သေးသေးလေးတွေကနေစတာ။ အစကတော့ ကိုယ့်ကိုယ်ကို သနားရင်း ကိုယ့်ကိုယ်ကို ပိုချစ်ရမယ်ပေါ့ ငါဒီလောက်တော့ ရသင့်တယ်ဆိုပြီးအတင်းကြိုးစားနေရတဲ့စိတ် ကနေစတာပဲ။ နောက်၊ ကိုယ့်ကိုယ်ကို ဗဟိုပြုရင်းရှင်သန်တာများလာတဲ့အခါ၊ အတ္တကြီးပြီး အလိုမကျမှုအပေါ်မှာ ကျင့်သားရလာတယ်။ ငါ့ကို အဲ့စောက်ချိုးမချိုးနဲ့ ဆိုတဲ့ မာန်တွေ တက်လာတာမျိုးလေ။ စိတ် ရဲ့ အလိုမကျမှုတွေ စတဲ့ အရာတွေကွာ အများကြီးဆိုမှ အများကြီးပဲ။ ဒါတွေကြောင့်ပဲ အမှားတွေဖြစ်လာရတယ်။ ကိုယ့်အနားက လူတွေ ပင်ပန်းသွားကြတယ်။ ထွက်ခွာသွားကြတယ်။ အဲ့အလိုမကျမှုတွေကို ငွေကြေးနဲ့ ဖြည်လို့မရဘူး။ ချစ်ခြင်းနဲ့တောင်ဖြည်လို့မရဘူး။ ကိုယ့်စိတ်ကိုယ် ဖြည်ရမှာ။ လူတွေဟာ ကိုယ့်ကိုယ်ကိုပဲ ကယ်ရတာ။ ဒါတွေဟာလည်း ကိုယ့်ကိုယ်ကိုပြောရင်းနဲ့ ရေးမိတာတွေပါ။ အဆက်အစပ်ရှိချင်မှလည်းရှိမှာ။ လောကကထဲက အရာရာတိုင်းဟာ အဓိပ္ပာယ်ရှိနေဖို့ မလိုဘူးလေ။</span>
+          <span class="pl">အရာရာ ဟာ သေးသေးလေးတွေကနေစတာ။ အစကတော့ ကိုယ့်ကိုယ်ကို သနားရင်း ကိုယ့်ကိုယ်ကို ပိုချစ်ရမယ်ပေါ့ ငါဒီလောက်တော့ ရသင့်တယ်ဆိုပြီးအတင်းကြိုးစားနေရတဲ့စိတ် ကနေစတာပဲ။ နောက်၊ ကိုယ့်ကိုယ်ကို ဗဟိုပြုရင်းရှင်သန်တာများလာတဲ့အခါ၊ အတ္တကြီးပြီး အလိုမကျမှုအပေါ်မှာ ကျင့်သားရလာတယ်။ ငါ့ကို အဲ့စောက်ချိုးမချိုးနဲ့ ဆိုတဲ့ မာန်တွေ တက်လာတာမျိုးလေ။ စိတ် ရဲ့ အလိုမကျမှုတွေ စတဲ့ အရာတွေကွာ အများကြီးဆိုမှ အများကြီးပဲ။ ဒါတွေကြောင့်ပဲ အမှားတွေဖြစ်လာရတယ်။ ကိုယ့်အနားက လူတွေ ပင်ပန်းသွားကြတယ်။ ထွက်ခွာသွားကြတယ်။ အဲ့အလိုမကျမှုတွေကို ငွေကြေးနဲ့ ဖြည်လို့မရဘူး။ ချစ်ခြင်းနဲ့တောင်ဖြည်လို့မရဘူး။ ကိုယ့်စိတ်ကိုယ် ဖြည်ရမှာ။ လူတွေဟာ ကိုယ့်ကိုယ်ကိုပဲ ကယ်ရတာ။ ဒါတွေဟာလည်း ကိုယ့်ကိုယ်ကိုပြောရင်းနဲ့ ရေးမိတာတွေပါ။ အဆက်အစပ်ရှိချင်မှလည်းရှိမှာ။ လောကထဲက အရာရာတိုင်းဟာ အဓိပ္ပာယ်ရှိနေဖို့ မလိုဘူးလေ။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">-August 21.2020</div></div>
       </article>
@@ -3245,7 +3288,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကော်ဖီဆိုင်တွေ အရက်ဘားတွေ၊ စီးကရက် အမျိုးအစားအသစ်တွေ၊ ကဗျာရွတ်သံတွေ၊ အဝေးခေါ် ဗီဒီယိုကောလ်တွေ၊ ပင်လယ်ရှုခင်းတွေ၊ တောင်ပေါ်လမ်းတွေ၊ ဂီတာသံတွေ၊ မင်း ငါ့စီးကရက်ကိုယူဖွာတဲ့အခါ ဖင်စီခံကို ကိုက်ပြီး သောက်တတ်လို့၊ ငြင်းခုန်ရတာတွေ မင်း ဆေးလိပ်ငွေ့တွေကို မရှိုက်ပဲမှုတ်ထုတ်နေလို့၊ ပိုက်ဆံမဖြုန်းနဲ့ပြောခဲ့ဖူးတာတွေ ငါ့ဝီစကီခွက်ထဲ ပြုတ်ကျလာတဲ့၊ မင်းလက်ထဲက ရေခဲတုံးတွေ ရထားလမ်းဘေးက လက်ဖက်ရည်ဆိုင်အသေးကလေး၊ မိုးလင်းပေါက်၊ တစ်ယောက်မျက်နှာတစ်ယောက်ကြည့်ရင်း ပြောစရာစကားတွေ မကုန်နိုင်တာမျိုးတွေ၊ မင်းမရှိမှ အရာအားလုံးကို မင်းနဲ့တွဲမြင်နေတော့တာပါပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အခုများတော့၊ အနမ်းတွေအကြောင်းများအိမ်မက်မက်မိရင် လန့်နိုးလာတဲ့အခါ ငါ့မှာ ဒေါသတွေထွက်လို့၊ ဘာကိုမှ အလိုမကျပဲ တွေ့သမျှလူ ငြူစူဆဲရေးရင်း လမ်းထိပ်ကဦးလေးကြီးကို ပြန်မြင်ယောင်လာတာပေါ့။</span>
+          <span class="pl">အခုများတော့၊ အနမ်းတွေအကြောင်းများအိပ်မက်မက်မိရင် လန့်နိုးလာတဲ့အခါ ငါ့မှာ ဒေါသတွေထွက်လို့၊ ဘာကိုမှ အလိုမကျပဲ တွေ့သမျှလူ ငြူစူဆဲရေးရင်း လမ်းထိပ်ကဦးလေးကြီးကို ပြန်မြင်ယောင်လာတာပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မင်းကလွဲရင် ဘယ်အရာအပေါ်မှာ လောဘထားရမလဲဆိုတာ ငါမေ့နေခဲ့တယ်။ မင်းမရှိမှ အရာအားလုံးကို လက်ထဲ ဆုပ်ကိုင်ထားရရင်တောင် ပျော်စရာမကောင်းဘူးဆိုတာ သိလာတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3272,7 +3315,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အချိန်မယူသရွေ့ ဘယ်သူတစ်ဦးတစ်ယောက်ကိုမှ ဘယ်အရာကိုမှ တကယ်တမ်း နားလည်နိုင်မှာမဟုတ်ဘူး။မင်းမလိုချိန်မှာ ကိုယ် တိတ်ဆိတ်ပေးခဲ့တယ်ဆိုရင် ကိုယ်ကိုယ်တိုင်လည်း တချိန်ချိန်မှာ အဆူညံမခံချင်လို့ပါပဲ။ တစ်ယောက်ယောက်ကို ဓားနဲ့ မထိုးဘူးဆိုတာကလည်း ကိုယ့်ကိုယ်ကို ချစ်၍ပဲပေါ့။ ပြန်အထိုးမခံလိုခြင်းပေါ့လေ။ ဘယ်သူ့ကိုမှ ဆွဲမထားဘူးဆိုတာကလည်း ကိုယ်ကိုယ်တိုင် ပျံလို၍ပေါ့။ လှောင်အိမ်တံခါးတွေကို ဖွင့်ပေးတတ်တဲ့လက်ဟာ အတုပ်အနှောင်မခံလိုတဲ့ လက်တစ်စုံပါပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကိုယ်စောင့်ထိန်းသမျှ တရားတွေက ကိုယ် မခံစားလိုတဲ့ အရာတွေပါ။ ပြီးတော့ ကိုယ် ခံစားလိုတဲ့အရာတွေရောပေါ့။ ကိုယ်က မင်းကို မေတ္တာပေးခဲ့ရင် မေတ္တာငတ်နေလို့ပါပဲ။ အပိုအလျံဆိုပြီး ထုတ်သုံးခဲ့တာ မဲ့ပြုံးတွေတောင်မရှိခဲ့ဘူး။</span>
+          <span class="pl">ကိုယ်စောင့်ထိန်းသမျှ တရားတွေက ကိုယ် မခံစားလိုတဲ့ အရာတွေပါ။ ပြီးတော့ ကိုယ် ခံစားလိုတဲ့အရာတွေရောပေါ့။ ကိုယ်က မင်းကို မေတ္တာပေးခဲ့ရင် မေတ္တာငတ်နေလို့ပါပဲ။ အပိုအလျှံဆိုပြီး ထုတ်သုံးခဲ့တာ မဲ့ပြုံးတွေတောင်မရှိခဲ့ဘူး။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
@@ -3285,7 +3328,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အဲ့ဒါဟာ ငါ ပမာပြု ပြောပြနိုင်တဲ့ ငါသိတဲ့ ငြိမ်းအေးမှုပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အဲ့အချိန်မှာ အနာဂါတ်မရှိဘူး၊ အတိတ်ကိုမတွေးဘူး၊ ငွေကြေးလိုအပ်ချက်တွေကို မတွေးမိဘူး၊ အပြစ်တွေ အဆိုးအကောင်းတွေ စွန်းမပေနေပဲ မင်းဟာ မင်းပဲဖြစ်နေတဲ့ အချိန်ခဏလေးပေါ့။</span>
+          <span class="pl">အဲ့အချိန်မှာ အနာဂတ်မရှိဘူး၊ အတိတ်ကိုမတွေးဘူး၊ ငွေကြေးလိုအပ်ချက်တွေကို မတွေးမိဘူး၊ အပြစ်တွေ အဆိုးအကောင်းတွေ စွန်းမပေနေပဲ မင်းဟာ မင်းပဲဖြစ်နေတဲ့ အချိန်ခဏလေးပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အဲ့တစ်ယောက်ယောက်ဟာ မင်းချစ်သူဖြစ်ချင်ဖြစ်မယ်၊ မင်းသူငယ်ချင်းတစ်ယောက်ဖြစ်ချင်ဖြစ်မယ်၊ မင်းကိုဘယ်တော့မှ ချစ်လာမှာမဟုတ်တဲ့ သူဖြစ်ချင်လည်းဖြစ်မယ်၊ အဲ့ဒီအချိန် မင်းဟာ တစ်ယောက်ထဲ ငေးကြည့်နေတာမျိုးလည်း ဖြစ်ချင်ဖြစ်မယ်။ ငြိမ်းအေးမှုဟာ အမြဲရချင်မှ ရနေလိမ့်မယ်၊ ခဏပဲရပြီး တစ်ဘဝလုံးထပ်မကြုံတာလည်း ဖြစ်ရင်ဖြစ်မယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3300,7 +3343,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <h4 class="poem-title">အပျော်ကို ကိုယ်တို့ မျှော်ခဲ့ကြရတယ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>စကားပြေများ</b></span></div>
         <div class="poem-body">
-          <span class="pl">အပျော်ကို ကိုယ်တို့ မျှော်ခဲ့ကြရတယ်။ အိမ်မက်တွေက မြစ်လိုစီးပြီး မြစ်တွေက အရာရာကို နစ်မြုပ်လိုက်ဖို့ ပြင်နေကြတယ်။</span>
+          <span class="pl">အပျော်ကို ကိုယ်တို့ မျှော်ခဲ့ကြရတယ်။ အိပ်မက်တွေက မြစ်လိုစီးပြီး မြစ်တွေက အရာရာကို နစ်မြုပ်လိုက်ဖို့ ပြင်နေကြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ်တို့စားသုံးရတဲ့ ခေတ်က ပိုးထိုး လောက်တက်နေတယ်။ မြေကို လျိုးခဲ့ပေမယ့် မိုးပေါ်မပျံနိုင်တဲ့ သူငယ်ချင်းရဲ့ ရယ်သံတွေဟာ မန်မိုရီမှာ ပြန်တက်လာတယ်။ ကိုယ်တို့က ခေတ်သစ် Pompeii မြို့သားတွေ ဖြစ်နေတယ်။ တချိန်ချိန်မှာတော့ Mount Vesuvius က အားလုံးအပေါ် ဒုက္ခတွေ ရွာချလာမှာ အသေအချာပဲ။ မာရီလင်န်မန်ဆင်န် က ချစ်တဲ့သူတွေကို မသတ်ရက်လို့ သူစိမ်းတွေကို သတ်နေရတဲ့အကြောင်း သီချင်းလုပ်ဆိုထားတယ်။ မသုံးတာကြာပြီဖြစ်တဲ့ သတ္တိဟာ ဟောင်းနွမ်းဆွေးမြေ့သံချေးတက်နေတယ်။ *အဘိုးကြီး Ellis က ပြောတယ်။ အားလုံးက အဟောင်းတွေ ချည်းပဲတဲ့။ အသစ်တွေ ကြုံရမယ်လို့ ထင်နေခြင်းဟာ ဘဝင်မြင့်တာပါပဲ။ ကိုယ့်ကိုယ်ကို အထင်ကြီးလွန်းရာကျတယ်။ တောင်တန်းတွေလောက် မမာကြောနိုင်ရင်လည်း မိုးရေစက်တွေလောက်တော့ မာကြောဖို့တော့ ပြင်ဆင်ထားရမယ်။ လူတွေက နောက်ဆုံးစည်းကို ဘယ်မှာတားထားသလဲ။ နောက်ဆုံးစည်းဆိုတာရော ရှိသေးရဲ့လား။ မီးခိုးအဖြစ်သာမက ပြာမှုန်ဘဝကိုပါ ကိုယ်တို့ရနိုင်ခဲ့ပါတယ်။ နှေးကွေးစွာ သို့မဟုတ် မြန်ဆန်စွာ ဘဝဟာ လောင်ကျွမ်းနေပြီးသားပါ။</span>
         </div>
@@ -3313,7 +3356,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">လူသားရဲ့ ဂုဏ်သတ္တိမှာကိုက ပြိုလဲခြင်းဆိုတာ ပါပြီးသားပဲ။ မျက်လှည့်ဆရာဟာ သူသတ်ပစ်ပြီးသား မျက်လှည့်ပြခံသူကို အသက်ပြန်သွင်းလိုက်သလိုမျိုး ကျွန်တော်တို့ဟာ ကိုယ့်ကိုယ်ကိုယ် အသက်ပြန်သွင်းခဲ့ရတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">နွေညတွေ ကြုံဖူးပြီ၊ မိုးရေစိုရွှဲ အမိုးအကာမရှိပဲ အိပ်စက်ဖူးပြီ။ ဆောင်းညတွေ ချမ်းအေး ကိုယ့်သွေးနဲ့ကိုယ် ပူအောင် နွှေးခဲ့ရဖူးပြီ။ အရာရာကို နောက်ပြန်လှည့်ကြည့်တဲ့အခါမှာ အခုဖြစ်ပျက်ပြီးသမျှတွေဟာ တဒင်္ဂ စာပဲ။ ဘာမဆိုဖြစ်နိုင်ပေမယ့် ဘာအဖြေမှလည်း ရေရေရာရာ မရှိတဲ့လောကကြီးမှာ အဖြေတွေကို ခက်ခဲပင်ပန်းစွာ ရှာဖွေနေရပြီး ရှာဖွေလို့ရခဲ့ဖူးသမျှအဖြေတွေဆိုတာလည်း လူသားတစ်ယောက်ချင်းဆီတိုင်းရဲ့ အတွေ့အကြုံ ပတ်ဝန်းကျင်တွေပေါ်မှာ မူတည်ပြီး မတူကွဲပြားတတ်ပြန်တယ်။</span>
+          <span class="pl">နွေညတွေ ကြုံဖူးပြီ၊ မိုးရေစိုရွှဲ အမိုးအကာမရှိပဲ အိပ်စက်ဖူးပြီ။ ဆောင်းညတွေ ချမ်းအေး ကိုယ့်သွေးနဲ့ကိုယ် ပူအောင် နွှေးခဲ့ရဖူးပြီ။ အရာရာကို နောက်ပြန်လှည့်ကြည့်တဲ့အခါမှာ အခုဖြစ်ပျက်ပြီးသမျှတွေဟာ တဒင်္ဂ စာပဲ။ ဘာမဆိုဖြစ်နိုင်ပေမယ့် ဘာအဖြေမှလည်း ရေရေရာရာ မရှိတဲ့လောကကြီးမှာ အဖြေတွေကို ခက်ခဲပင်ပန်းစွာ ရှာဖွေနေရပြီး ရှာဖွေလို့ရခဲ့ဖူးသမျှအဖြေတွေဆိုတာလည်း လူသားတစ်ယောက်ချင်းစီတိုင်းရဲ့ အတွေ့အကြုံ ပတ်ဝန်းကျင်တွေပေါ်မှာ မူတည်ပြီး မတူကွဲပြားတတ်ပြန်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒါကြောင့် ဒီစကားတွေကို နားလည်သူမရှိဖို့ဆိုတာလည်း ဖြစ်နိုင်ပါတယ်။ ကိုယ်တို့ဟာ ဘယ်သူမှ နားမလည်တဲ့ စကားတွေပြောပြီး ကိုယ့်ကိုယ်ကိုယ် ဓားနဲ့ ထိုးရတာကိုမှ အရသာသိပ်ရှိခဲ့ကြပုံပဲ။ မင်းဘာလို့ အဲ့သလောက်မှားရသလဲ လို့ မေးရင် ကိုယ်လည်း လူသားမို့လို့ဖြေမယ်။ အမှန်တွေက ရုပ်ဆိုးအကျည်းတန်ပြီး အမှားဟာ တဒင်္ဂစာ မွှေးပျံ့လှပနေတတ်တယ်။ လောကကြီးထဲက ပြဿနာတိုင်းရဲ့အဖြေဟာ လူသားဖြစ်နေလို့ဆိုတဲ့ အဆိုကို တင်သွင်းချင်တယ်။ လူသားဟာ မှားယွင်းမှုတွေကို ပိုပြီးခုံမင်တာပဲ မဟုတ်လား။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3325,9 +3368,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ရှေ့မှာက တာဝန်နဲ့ ခုန်ဆင်းရမယ့် ချောက်၊ နောက်မှာက ဆုပ်လည်းစူး စားလည်းရူးရမယ့် ဖုန်းဆိုးမြေ။ အစွမ်းကုန်ပွင့်လန်းဖို့ ကြိုးစားနေကြသူတွေ အပေါ် ဖြတ်နင်းသွားတဲ့ ဖိနပ်တွေ သိပ်များနေပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကိုယ့်လက်ထဲ လှော်တက်ရောက်လာတော့မှ အချောင်ခိုသူတွေကို မုန်းတတ်ခဲ့သလိုမျိုး သင်တို့ကြုံဖူးသလား။ လွန်ခဲ့သော ဆယ်စုနှစ်တွေကတည်းက လူ့အဖွဲ့အစည်းဟာ ယိုင်နဲ့ ပျက်ဆီးနေခဲ့တာတဲ့။ ဒီဒွိဟတွေကိုရော သင်တို့ကြုံဖူးသလား။</span>
+          <span class="pl">ကိုယ့်လက်ထဲ လှော်တက်ရောက်လာတော့မှ အချောင်ခိုသူတွေကို မုန်းတတ်ခဲ့သလိုမျိုး သင်တို့ကြုံဖူးသလား။ လွန်ခဲ့သော ဆယ်စုနှစ်တွေကတည်းက လူ့အဖွဲ့အစည်းဟာ ယိုင်နဲ့ ပျက်စီးနေခဲ့တာတဲ့။ ဒီဒွိဟတွေကိုရော သင်တို့ကြုံဖူးသလား။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဒေါသကို ချွန်းအုပ်ဖို့ ကြိုးစားနေဆဲမှာပဲ သေနတ်မောင်းကို ကိုယ်က တင်ပြီးနေပြီ။ ဒုက္ခရဲ့ ကြီးရင့်မှုဟာ သိပ်မြန်တယ်။ အိမ်မက်တွေဟာ စိတ်ကူးရဲ့ တံလျှပ်အဖြစ် ရှင်သန်နေကြတယ်။ စိတ်ရဲ့ ငြိမ်သက်ခြင်းကတော့ အထီးကျန်မှုအဖြစ် လှလှပပ ပွင့်လန်းနေကြပြန်တယ်။ အမှားကို အမှားလို သိဖို့ ဆူးများတဲ့ လမ်းကို ကိုယ်လျှောက်ခဲ့ရတာ၊ မွန်းကြပ်မှုမှာ အကြိမ်ကြိမ်နစ်ခဲ့ရပြီးမှ လွတ်လပ်မှုရဲ့ အရသာကို ကိုယ်သိခဲ့တာလေ။ သွေးစက်လက်နဲ့ ခြေလှမ်းတွေတိုင်းမှာ သမိုင်းတစ်ခု အမြဲရှိနေသလိုပေါ့လေ။</span>
+          <span class="pl">ဒေါသကို ချွန်းအုပ်ဖို့ ကြိုးစားနေဆဲမှာပဲ သေနတ်မောင်းကို ကိုယ်က တင်ပြီးနေပြီ။ ဒုက္ခရဲ့ ကြီးရင့်မှုဟာ သိပ်မြန်တယ်။ အိပ်မက်တွေဟာ စိတ်ကူးရဲ့ တံလျှပ်အဖြစ် ရှင်သန်နေကြတယ်။ စိတ်ရဲ့ ငြိမ်သက်ခြင်းကတော့ အထီးကျန်မှုအဖြစ် လှလှပပ ပွင့်လန်းနေကြပြန်တယ်။ အမှားကို အမှားလို သိဖို့ ဆူးများတဲ့ လမ်းကို ကိုယ်လျှောက်ခဲ့ရတာ၊ မွန်းကြပ်မှုမှာ အကြိမ်ကြိမ်နစ်ခဲ့ရပြီးမှ လွတ်လပ်မှုရဲ့ အရသာကို ကိုယ်သိခဲ့တာလေ။ သွေးစက်လက်နဲ့ ခြေလှမ်းတွေတိုင်းမှာ သမိုင်းတစ်ခု အမြဲရှိနေသလိုပေါ့လေ။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
@@ -3338,7 +3381,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကိုယ့်ရဲ့ ခရုခွံအိမ်ကလေးထဲမှာ ဝင်ပုန်းနေမိတဲ့ ဝင်ကစွပ်လို ရှင်သန်ချိန်တွေဟာ တနေ့သော နံနက်ခင်းမှာဆိုက်ဆိုက်မြိုက်မြိုက်ရောက်လာတယ်။ သောကအပြုံလိုက်ကြီးက တိမ်တွေလို အသံတိတ်ချောင်းမြောင်း တည်ရှိနေတာကရော သဘာဝပဲလို့ ကိုယ်နားလည်သွားတယ်။ လောဘနည်းတာလား၊ အပျင်းကြီးတာလား ဝေခွဲမရနိုင်တော့တဲ့ ထုံထိုင်းမှုတွေကို ဖန်ပုလင်းထဲထည့်ပြီး အချဥ်သိပ်ထားတယ်။ ထမင်းကြမ်းခဲတွေလို အေးစက်မာကြောပုံမျိုးဟာ ကိုယ်ရဲ့ နံနက်ခင်းပါပဲ။အရောင်စုံကာလတွေဆိုပေမယ့် အနယ်မကျသေးတဲ့ လက်ဖက်ရည်ကြမ်းတစ်ခွက်လို အဝါလိုလို အနီလိုလို ကိုယ်ဖြတ်သန်းနေရတယ်။ ပျံသန်းတိုက်ခိုက်ဖို့ မသုံးဘဲ ထွက်ပြေးဖို့ သုံးမိခဲ့တဲ့ အတောင်ပံတွေကို ကိုယ်ဖြတ်ထုတ်ပစ်လိုက်မိတယ်။ အရာရာကို ငယ်စဥ်ကလို မျက်စိမှိတ် မခံစားပဲ အမှားအမှန် ဆန်းစစ် နေမိပြီဆိုရင် ဘာအနှစ်သာရရှိဦးမှာလဲ။ ဒီလိုနဲ့ ဘာမှ မရတော့လို့ ဘာကိုမှ မလိုချင်ဘူးလို့ ကိုယ်စာစီထားတယ်။ အတွေးတွေထဲ တိမ်တွေ ဝင်ခွေနေတဲ့အတိုင်း မှုန်ဝါးမှုတွေကို ပြတ်ပြတ်သားသား ကိုယ်လက်ခံရရှိတယ်။ ကိုယ့်အရေးဟာ ဒုတိယနဲ့ တတိယမှာသာ သူရဲဘောကြောင်စွာ နေထိုင်နေတယ်။ တိကျသေချာမှုဟာ ကမ္ဘာ့လည်ပတ်နှုန်းနဲ့လိုက်လည်နေတယ်။ မရေရာမှုတွေက ဟင်းလင်းပြင်လို ကျယ်ပြောတယ်။ ကိုယ်လည်း ဘာမှမလုပ်လို။ အငြင်းဝါကျတွေကိုပဲ လွှင့်ထုတ်နေတဲ့ ရေဒီယိုတစ်လုံးအတိုင်း တဂျစ်ဂျစ်မြည်ပြချင်တယ်။ တပ်မက်မှုရဲ့ ဦးခေါင်းကို ဖြတ်ပစ်လိုက်တိုင်း ခေါင်းနှစ်လုံးပြန်ထွက်လာတတ်တယ်။ ကိုယ့်စိတ်ကိုယ် အလုံပိတ်ထားရတာကိုက တည်ငြိမ်သယောင် တံလျှပ်တွေ ထနေတယ်။ နောက်ဆုံးမှာတော့ ဘာကို ကြိုက်တယ်ဆိုတာထက်််််် ဘာကို မကြိုက်တာလည်းဆိုတာကိုပဲ ကိုယ်တို့​ရွေးချယ်နိုင်တော့ပါတယ်။</span>
+          <span class="pl">ကိုယ့်ရဲ့ ခရုခွံအိမ်ကလေးထဲမှာ ဝင်ပုန်းနေမိတဲ့ ဝင်ကစွပ်လို ရှင်သန်ချိန်တွေဟာ တနေ့သော နံနက်ခင်းမှာဆိုက်ဆိုက်မြိုက်မြိုက်ရောက်လာတယ်။ သောကအပြုံလိုက်ကြီးက တိမ်တွေလို အသံတိတ်ချောင်းမြောင်း တည်ရှိနေတာကရော သဘာဝပဲလို့ ကိုယ်နားလည်သွားတယ်။ လောဘနည်းတာလား၊ အပျင်းကြီးတာလား ဝေခွဲမရနိုင်တော့တဲ့ ထုံထိုင်းမှုတွေကို ဖန်ပုလင်းထဲထည့်ပြီး အချဉ်သိပ်ထားတယ်။ ထမင်းကြမ်းခဲတွေလို အေးစက်မာကြောပုံမျိုးဟာ ကိုယ်ရဲ့ နံနက်ခင်းပါပဲ။အရောင်စုံကာလတွေဆိုပေမယ့် အနယ်မကျသေးတဲ့ လက်ဖက်ရည်ကြမ်းတစ်ခွက်လို အဝါလိုလို အနီလိုလို ကိုယ်ဖြတ်သန်းနေရတယ်။ ပျံသန်းတိုက်ခိုက်ဖို့ မသုံးဘဲ ထွက်ပြေးဖို့ သုံးမိခဲ့တဲ့ အတောင်ပံတွေကို ကိုယ်ဖြတ်ထုတ်ပစ်လိုက်မိတယ်။ အရာရာကို ငယ်စဉ်ကလို မျက်စိမှိတ် မခံစားပဲ အမှားအမှန် ဆန်းစစ် နေမိပြီဆိုရင် ဘာအနှစ်သာရရှိဦးမှာလဲ။ ဒီလိုနဲ့ ဘာမှ မရတော့လို့ ဘာကိုမှ မလိုချင်ဘူးလို့ ကိုယ်စာစီထားတယ်။ အတွေးတွေထဲ တိမ်တွေ ဝင်ခွေနေတဲ့အတိုင်း မှုန်ဝါးမှုတွေကို ပြတ်ပြတ်သားသား ကိုယ်လက်ခံရရှိတယ်။ ကိုယ့်အရေးဟာ ဒုတိယနဲ့ တတိယမှာသာ သူရဲဘောကြောင်စွာ နေထိုင်နေတယ်။ တိကျသေချာမှုဟာ ကမ္ဘာ့လည်ပတ်နှုန်းနဲ့လိုက်လည်နေတယ်။ မရေရာမှုတွေက ဟင်းလင်းပြင်လို ကျယ်ပြောတယ်။ ကိုယ်လည်း ဘာမှမလုပ်လို။ အငြင်းဝါကျတွေကိုပဲ လွှင့်ထုတ်နေတဲ့ ရေဒီယိုတစ်လုံးအတိုင်း တဂျစ်ဂျစ်မြည်ပြချင်တယ်။ တပ်မက်မှုရဲ့ ဦးခေါင်းကို ဖြတ်ပစ်လိုက်တိုင်း ခေါင်းနှစ်လုံးပြန်ထွက်လာတတ်တယ်။ ကိုယ့်စိတ်ကိုယ် အလုံပိတ်ထားရတာကိုက တည်ငြိမ်သယောင် တံလျှပ်တွေ ထနေတယ်။ နောက်ဆုံးမှာတော့ ဘာကို ကြိုက်တယ်ဆိုတာထက် ဘာကို မကြိုက်တာလည်းဆိုတာကိုပဲ ကိုယ်တို့​ရွေးချယ်နိုင်တော့ပါတယ်။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
@@ -3353,7 +3396,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အလုပ်များနေတဲ့ ကြားက ဆေးခြောက်တစ်လိပ်ကို ကောက်လိပ်လိုက်ပါ။နေ့တစ်နေ့ကို လက်ခံရရှိတိုင်း ကိုယ့်စိတ်ရဲ့ တစ်ဒေသလောက်ဖြစ်ဖြစ် အနားယူဖို့ အမြဲလိုတယ်ဆိုတာကို ငါဟာ သတိထားမိခဲ့ပါတယ်။ငြိမ်းအေးမှုဆိုတာ ပန်းလို ပျိုးရတယ်ဆိုတာ ငါတို့တတွေ နားလည်ဖို့လိုလိမ့်မယ်။ဖက်ကြမ်းတစ်လိပ်နဲ့ အရက်တစ်ခွက်ရဲ့ လိုက်ဖက်ညီမှုကို ခံစားလိုက်ပါ။ရင့်ကျက်ချင်တယ်လို့ ဘယ်တုန်းကမှ ဆုမတောင်းသင့်မှန်းကိုလည်း နားလည်ပါ။ဘဝရဲ့ အဓိပ္ပာယ်ဆိုတာကို ရှင်းလင်းစွာ သိရှိသွားတဲ့အခါကျမှ အရာရာဟာ ပိုခက်ခဲသွားတတ်တယ်ဆိုတာ သိရဲ့လား။ယုံဖို့ခက်ပြီး ကြုံမှ သိတဲ့ အရာတွေဟာ ဘဝထဲမှာ ပြည့်နှက်နေတာပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">လမ်းဘေးအုတ်ခုံမှာ ဂစ်တာတီးတာကအစ စီးကရက်စွဲတဲ့အထိ၊အရက်၊ဆေး မကင်းတဲ့အထိ၊ကာမ၊တဏှာ မကင်းတဲ့ အထိ၊ဘော်ဒါချင်း မျက်ခွက်ကို ထထိုးကြတဲ့အထိ၊လက်ဖက်ရည်ဆိုင်က စားပွဲကို ဆွဲလှန်ပစ်မိတဲ့အထိ၊မိဘကို ထီမထင်ခဲ့ဖူးတဲ့အထိ လူငယ်ဘဝရဲ့ အရာရာကို ဖြတ်ကျော်လာခဲ့ဖူးပါတယ်။ဖတ်ပြီးသား စာမျက်နှာတွေလို၊သိပြီးသားအကြောင်းအရာတွေလို မနေ့တုန်းကဆိုတာဟာ အတိတ်တွေဖြစ်ဖြစ်သွားတယ်။အချိန်ကာလရဲ့ အောက်မှာ နုပျိုမှူဟာ ကြီးရင့်လာပြီး လွတ်လပ်အရိုင်းဆန်တဲ့ ခံစားချက်တွေဟာ တဖြေးဖြေးနဲ့ မှေးမှိန်ပျောက်ကွယ်လာမှာ။ဒါကိုပဲ ဇရာလို့ စကားလုံး သုံးနှုန်းကြတာမဟုတ်လား။အိပ် စက် လိုက် ရ မှာ ကို နှ မြော ခဲ့ သော လူ ငယ် ည တွေ ဟာ တ ဖြေး ဖြေး ကွယ် ပျောက် သွား လိမ့် မယ်။သိကျွမ်းဖူးခဲ့သမျှ ဘယ်အရာကိုမှ မေ့ဖျောက်ပစ်ဖို့ မဖြစ်နိုင်ဘူးလို့ ငါ အတိအလင်း ကြေညာရဲပါတယ်။အိပ်မက်တွေဟာ ညမှာသာ မက်မြင်ရုံမကဘဲ ငါတို့ နိုးနေစဥ်အခါမှာတောင် မက်မြင်နေဆဲပဲ။ဆုပ်လည်း စူး စားလည်း ရူးရမယ်ဆိုတဲ့ ပြဿနာပေါင်းများစွာရဲ့ အကောင်းဆုံး အဖြေဟာ လွှတ်ချ ဖြေလျော့ပေးဖို့ပဲ ဆိုတာကို သိမြင်လာတဲ့ အချိန်ကျ အရာရာဟာ နောက်ကျသွားကောင်း နောက်ကျ နိုင်ပါတယ်။</span>
+          <span class="pl">လမ်းဘေးအုတ်ခုံမှာ ဂစ်တာတီးတာကအစ စီးကရက်စွဲတဲ့အထိ၊အရက်၊ဆေး မကင်းတဲ့အထိ၊ကာမ၊တဏှာ မကင်းတဲ့ အထိ၊ဘော်ဒါချင်း မျက်ခွက်ကို ထထိုးကြတဲ့အထိ၊လက်ဖက်ရည်ဆိုင်က စားပွဲကို ဆွဲလှန်ပစ်မိတဲ့အထိ၊မိဘကို ထီမထင်ခဲ့ဖူးတဲ့အထိ လူငယ်ဘဝရဲ့ အရာရာကို ဖြတ်ကျော်လာခဲ့ဖူးပါတယ်။ဖတ်ပြီးသား စာမျက်နှာတွေလို၊သိပြီးသားအကြောင်းအရာတွေလို မနေ့တုန်းကဆိုတာဟာ အတိတ်တွေဖြစ်ဖြစ်သွားတယ်။အချိန်ကာလရဲ့ အောက်မှာ နုပျိုမှုဟာ ကြီးရင့်လာပြီး လွတ်လပ်အရိုင်းဆန်တဲ့ ခံစားချက်တွေဟာ တဖြေးဖြေးနဲ့ မှေးမှိန်ပျောက်ကွယ်လာမှာ။ဒါကိုပဲ ဇရာလို့ စကားလုံး သုံးနှုန်းကြတာမဟုတ်လား။အိပ် စက် လိုက် ရ မှာ ကို နှ မြော ခဲ့ သော လူ ငယ် ည တွေ ဟာ တ ဖြေး ဖြေး ကွယ် ပျောက် သွား လိမ့် မယ်။သိကျွမ်းဖူးခဲ့သမျှ ဘယ်အရာကိုမှ မေ့ဖျောက်ပစ်ဖို့ မဖြစ်နိုင်ဘူးလို့ ငါ အတိအလင်း ကြေညာရဲပါတယ်။အိပ်မက်တွေဟာ ညမှာသာ မက်မြင်ရုံမကဘဲ ငါတို့ နိုးနေစဉ်အခါမှာတောင် မက်မြင်နေဆဲပဲ။ဆုပ်လည်း စူး စားလည်း ရူးရမယ်ဆိုတဲ့ ပြဿနာပေါင်းများစွာရဲ့ အကောင်းဆုံး အဖြေဟာ လွှတ်ချ ဖြေလျော့ပေးဖို့ပဲ ဆိုတာကို သိမြင်လာတဲ့ အချိန်ကျ အရာရာဟာ နောက်ကျသွားကောင်း နောက်ကျ နိုင်ပါတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">လမ်းဟာ ဘယ်လောက် ဟောင်းဟောင်း မင်းမလျှောက်ဖူးရင် အသစ် လို့ သတ်မှတ်ပါ။လမ်းဟာ ဘယ်လောက် သစ်သစ် မင်းလျှောက်ခဲ့ဖူးရင် အဟောင်း ပေါ့။ဆိုတော့ သစ်၏ ဟောင်း၏ သဘောတရားဟာ သိမှု မသိမှု အပေါ်မှာ မူတည်တယ်။နှင်းပွင့်တွေကို လက်နဲ့ ပထမဦးဆုံး ဆုပ်ကိုင် မိခဲ့ရင် မင်းတသက်လုံး မေ့မရနိုင်တာမျိုးပေါ့။အနမ်းတစ်ပွင့်ကို မင်း ဘယ်လို ဘယ်အချိန်မှာ ရဖူးခဲ့သလဲ။ဘယ်နှစ်ယောက်သော လူများကို ချစ်ဖူးမုန်းဖူးသလဲ၊အတွေးအခေါ် ဖလှယ်ဖူးသလား၊ခွက်ချင်းတေ့ ကမ်းပေ့ လုပ်ဖူးသလား၊နှုတ်ခမ်းချင်း ထိ စပ် လောကဓံကို စိန်ခေါ်ဖူးသလား၊တစ်ယောက်မျက်နှာ တစ်ယောက် စေ့စေ့ကြည့်ရင်း တံတွေးနဲ့ထွေးဖူးသလား၊ပင်လယ်ရဲ့အရှေ့မှာ မင်းရင်ကို အရှိအတိုင်း ဖွင့်လှစ်ပြဖူးလား။အသစ်နဲ့ အဟောင်းတွေ၊အဟောင်းများစွာနဲ့ များစွာသော အသစ်တွေဟာ ဆက်လက်တည်ရှိနေတယ်ဆိုရင် ငါတို့ဟာ နေ့ရက်တိုင်း အသစ်တစ်ဖန် ပြန်လည်မွေးဖွားတယ်၊ဒါပေမယ့် အတိတ်များစွာ၊ခံစားချက်များစွာကိုပါ သယ်ဆောင်ရပြန်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3361,17 +3404,17 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">နားလည်ရခက်မယ်ထင်လို့ ဒဲ့ ပြောရင် ဆန်အရက်ခွက်ထဲက အရက်ဟာ ဆန်စေ့ကလေးတွေ ပြန်မဖြစ်နိုင်တော့သလိုမျိုးနုပျိုမှုဟာ တချိန်ချိန်မှာ လူတိုင်းကို စွန့်ခွာမှာပဲ။ဖင်စီခံ ကို မီးညှိမိတဲ့ စီးကရက်တစ်လိပ်လို၊ကျကွဲသွားတဲ့ စကော့ခ် ဝီစကီ တစ်ပုလင်းလို ငါဟာ အရင်လိုပြန်မဖြစ်နိုင်တော့ဘူးဆိုတာကို ငါဖြတ်သန်းခဲ့ဖူးတဲ့ နှစ်ကာလတွေက ပြောပြသွားခဲ့ပြီးပြီ။ငါဟာ ပျော်ရွှင်မှုနဲ့ ဝမ်းနည်းမှုကြားက ဟ နေတဲ့ အလွှာကလေး ဖြစ်သွားပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မျက်ရည်နဲ့ရယ်သံတွေ ဟာ ငါ့အပေါ် အရင်လို မသက်ရောက်ကြတော့ဘူး။နုပျိုမှုဟာ ငါ့ကို စွန့်သွားတဲ့အခါ ဂီတာဘားကို တင်းကြပ်စွာ မညှပ်ထားပေးနိုင်တော့တဲ့ စပရိန်ပျော့ပျော့ ကာပို(capo)တစ်ခုလို တင်းကြပ်မှုတွေ ငါ့မှာ ပျောက်ဆုံးသွားတယ်။ဆုပ်ကိုင်ထားတဲ့ လက်တွေကို ဖြေလျှော့ပေးမိလာတယ်။မသောက်ချင်တဲ့ အရက်ခွက်တွေဆို သွန်ပစ်ရဲလာတယ်။ချောက်ထဲ ကျလုဆဲဆဲ လမ်းတွေကို ရူးမိုက်စိတ်နဲ့ ဖြတ်ပြေးခဲ့ဖူးတဲ့ နုပျိုမှုဟာ ငါ့ကို စွန့်ခဲ့ပြီ။အမှားကို ခါးဝတ်ပုဆိုးလိုဝတ်ဆင်ပြီး လက်မ ထောင်ရဲခဲ့တဲ့ ယုံကြည်မှုတွေဟာ တဖြေးဖြေးနည်းပါးလာပြီ။နုပျိုမှုက ငါ့ကို စွန့်သွားတော့ မိုးစက်တွေ ကျလာတဲ့အခါမှာလည်း အရင်လို ခုန်ပေါက်မပြေးလွှားနိုင်တော့ဘူး။ဘဝရဲ့ သိမှုတွေဟာ ငါ့ကို တိုက်စားသွားပြီ။ဝသန်က ပက်ဖျန်းလိုက်တဲ့အခါ ရေစိုအဝတ်နဲ့ ကပိုကရိုလှနေတဲ့ မိန်းမမပျိုတစ်ယောက်လို လွမ်းနံ့သင်းတဲ့ နံနက်ခင်းတွေဟာ မနက်ဖြန်မှာ ရှိကြောင်း ငါသိရှိခဲ့ရပြီ။</span>
+          <span class="pl">မျက်ရည်နဲ့ရယ်သံတွေ ဟာ ငါ့အပေါ် အရင်လို မသက်ရောက်ကြတော့ဘူး။နုပျိုမှုဟာ ငါ့ကို စွန့်သွားတဲ့အခါ ဂီတာဘားကို တင်းကြပ်စွာ မညှပ်ထားပေးနိုင်တော့တဲ့ စပရိန်ပျော့ပျော့ ကာပို(capo)တစ်ခုလို တင်းကြပ်မှုတွေ ငါ့မှာ ပျောက်ဆုံးသွားတယ်။ဆုပ်ကိုင်ထားတဲ့ လက်တွေကို ဖြေလျှော့ပေးမိလာတယ်။မသောက်ချင်တဲ့ အရက်ခွက်တွေဆို သွန်ပစ်ရဲလာတယ်။ချောက်ထဲ ကျလုဆဲဆဲ လမ်းတွေကို ရူးမိုက်စိတ်နဲ့ ဖြတ်ပြေးခဲ့ဖူးတဲ့ နုပျိုမှုဟာ ငါ့ကို စွန့်ခဲ့ပြီ။အမှားကို ခါးဝတ်ပုဆိုးလိုဝတ်ဆင်ပြီး လက်မ ထောင်ရဲခဲ့တဲ့ ယုံကြည်မှုတွေဟာ တဖြေးဖြေးနည်းပါးလာပြီ။နုပျိုမှုက ငါ့ကို စွန့်သွားတော့ မိုးစက်တွေ ကျလာတဲ့အခါမှာလည်း အရင်လို ခုန်ပေါက်မပြေးလွှားနိုင်တော့ဘူး။ဘဝရဲ့ သိမှုတွေဟာ ငါ့ကို တိုက်စားသွားပြီ။ဝသန်က ပက်ဖျန်းလိုက်တဲ့အခါ ရေစိုအဝတ်နဲ့ ကပိုကရိုလှနေတဲ့ မိန်းမပျိုတစ်ယောက်လို လွမ်းနံ့သင်းတဲ့ နံနက်ခင်းတွေဟာ မနက်ဖြန်မှာ ရှိကြောင်း ငါသိရှိခဲ့ရပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဖြစ်နိုင်မယ်ဆိုရင် အာဃာတတရားနဲ့ အမုန်းကို ငါ့ရင်ဘတ်ထဲက နှုတ်ယူပေးပါ။အတ္တနည်းနည်း ခွင့်လွှတ်ခြင်းများများ သာပေးပါ။အလိုဆန္ဒတွေကိုလည်း ရင့်ကျက်ခြင်းနဲ့အတူ လျော့ချလိုက်ကြစို့။မီးဟာ ကိုယ့်ကိုယ်ကိုယ် အရင်ပူရသလို ငါလည်း သံသရာမှာ လောင်ကျွမ်းခဲ့ရဖူးပါပြီ။ဘယ်တော့မှ ကြည်လင်ရှင်းသန့်သော မနက်ခင်းတစ်ခုကို ပြန်မရတော့မယ့်သူလို တချို့နှစ်ကာလများမှာ ငါလည်း တုန်ရီနေခဲ့ပေါ့။ရှင်သန်ခြင်းရဲ့ အစစ်အမှန်ခံစားချက်ကိုသာ ခံစားရမယ်ဆိုရင် ဘာမဆို ရူးမိုက်စွာရင်ဆိုင်ပစ်လိုက်ချင်ပါတယ်။လမ်းတိုင်းသာ လိုချင်တဲ့ ပန်းတိုင်ကို ရောက်နိုင်မယ်ဆို အိမ်မက်တွေကို ချွေး၊သွေးတွေနဲ့ လဲလှယ်ရမှာ မဟုတ်ဘူးပေါ့။မလင်းလက်တော့သော နံနက်ခင်းတွေ ဘယ်လောက်ထပ်များများ ကြုံရဦးမလဲ သိချင်တယ်။ပြတင်းပေါက် က ခန်းစည်းစ ကို ဆွဲဖယ်လိုက်တဲ့အခါ လင်းလက်လာပုံမျိုး ဘဝရဲ့ ဘယ်နေ့သော မနက်ဖြန်မှာ ဘယ်လိုပုံမျိုးနဲ့ ပြန်လည် ကြုံဆုံ လင်းလက်ရဦးမလဲ သိချင်တယ်။လက်ဖက်ရည်တစ်ခွက်ကိုတောင် စိတ်အေးလက်အေး သောက်ခွင့် မရတဲ့ နှစ်ကာလတွေများလာရင် ကျန်းမာရေးထိခိုက်လိမ့်မယ်၊ညတွေ အိပ်ရခက်လိမ့်မယ်၊ခံတွင်းပျက်လိမ့်မယ်။</span>
+          <span class="pl">ဖြစ်နိုင်မယ်ဆိုရင် အာဃာတတရားနဲ့ အမုန်းကို ငါ့ရင်ဘတ်ထဲက နှုတ်ယူပေးပါ။အတ္တနည်းနည်း ခွင့်လွှတ်ခြင်းများများ သာပေးပါ။အလိုဆန္ဒတွေကိုလည်း ရင့်ကျက်ခြင်းနဲ့အတူ လျော့ချလိုက်ကြစို့။မီးဟာ ကိုယ့်ကိုယ်ကိုယ် အရင်ပူရသလို ငါလည်း သံသရာမှာ လောင်ကျွမ်းခဲ့ရဖူးပါပြီ။ဘယ်တော့မှ ကြည်လင်ရှင်းသန့်သော မနက်ခင်းတစ်ခုကို ပြန်မရတော့မယ့်သူလို တချို့နှစ်ကာလများမှာ ငါလည်း တုန်ရီနေခဲ့ပေါ့။ရှင်သန်ခြင်းရဲ့ အစစ်အမှန်ခံစားချက်ကိုသာ ခံစားရမယ်ဆိုရင် ဘာမဆို ရူးမိုက်စွာရင်ဆိုင်ပစ်လိုက်ချင်ပါတယ်။လမ်းတိုင်းသာ လိုချင်တဲ့ ပန်းတိုင်ကို ရောက်နိုင်မယ်ဆို အိပ်မက်တွေကို ချွေး၊သွေးတွေနဲ့ လဲလှယ်ရမှာ မဟုတ်ဘူးပေါ့။မလင်းလက်တော့သော နံနက်ခင်းတွေ ဘယ်လောက်ထပ်များများ ကြုံရဦးမလဲ သိချင်တယ်။ပြတင်းပေါက် က ခန်းဆီးစ ကို ဆွဲဖယ်လိုက်တဲ့အခါ လင်းလက်လာပုံမျိုး ဘဝရဲ့ ဘယ်နေ့သော မနက်ဖြန်မှာ ဘယ်လိုပုံမျိုးနဲ့ ပြန်လည် ကြုံဆုံ လင်းလက်ရဦးမလဲ သိချင်တယ်။လက်ဖက်ရည်တစ်ခွက်ကိုတောင် စိတ်အေးလက်အေး သောက်ခွင့် မရတဲ့ နှစ်ကာလတွေများလာရင် ကျန်းမာရေးထိခိုက်လိမ့်မယ်၊ညတွေ အိပ်ရခက်လိမ့်မယ်၊ခံတွင်းပျက်လိမ့်မယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">စိတ်ကို ကြိုးစား စင်ကြယ်ရမယ်ဆိုရင်ဖြင့် ချစ်သူ၊ခင်သူ၊ရင်းနှီးသူ၊သူစိမ်း ဘယ်သူတစ်ဦးတစ်ယောက်ကိုမှ ထပ်၍ မမုန်းချင်တော့ပါ။ဒီနေ့အတွက်တော့ ကြည်လင်စွာ ဥပေက္ခာ ထားကြပါ။ကိုယ့်အသက်တာ ကိုယ် ရှင်းသန့်စွာ ရှင်သန်ကြရရုံအပြင် ဘာများ တတ်နိုင်သေးသလဲ။ဘယ်ဟာကနောက်ဆုံးနံနက်ခင်း ဘယ်ဟာက နောက်ဆုံးညနေဆိုတာကို ဘယ်သူသိနိုင်ခဲ့ဖူးသလဲ။အကြွေစေ့တပြားကို ခေါင်း၊ပန်း လှန်သလို ဘဝက နှစ်ကဒ်ထဲရှိတဲ့ ရုပ်ရှင်မဟုတ်ပါ။အဖြေကလည်း နှစ်မျိုးထဲပဲ ရှိနေတာမျိုးမဟုတ်ပါ။ဘဝမှာ ဆုပ်ကိုင်ထားနိုင်တဲ့ သေချာသော တစ်ခုထဲသော ဒဿနကိုက မတည်မြဲခြင်းလေ။ငါ့အဖြစ်ကတော့ လူထူထူ မာယာတောထဲပြေးဝင်ခဲ့တဲ့ခေတ်သစ်မက်ကန်းဒလက်စ်ပါ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကြာလာတော့လည်း အိမ်မက်ကို အိမ်မက်အတိုင်းပဲ ရှိစေတော့လို့ ရည်ရွယ်လိုက်ပြီ။ထိန်းကျောင်းစရာ သိုးထိန်းလည်းမလိုတော့သလို မျက်ရည်တွေကို ခြံခတ်သိမ်းယူဖို့လည်း မလိုတော့ဘူး။အေးစက်မှိုတက်နေတဲ့ ကော်ဖီခွက်ကို ကျောက်ဆောင်မှာ ရိုက်ခွဲ၊သစ်ပင်မှာ ချည်ထားတဲ့ ပုခက်ကို ဖြုတ်ယူပြီး လေလွင့်ခြင်းဆီ အိပ်တန်းတက်ရလိမ့်မယ်။အလင်းဟာ အမှောင်ဆီကို မပြန်မှီ အချိန်ခဏကလေးမျှသာ ငါတို့လင်းလက်ခွင့်ရခဲ့တာ။နာကျင်စရာတွေကို အားပါးတရပြောခွင့်ရတဲ့ အချိန်မှာ စကားလုံးတွေကို ထုတ်မပြောဖြစ်တော့တာ။လွတ်လပ်စွာ မျက်ရည်ကျခွင့်ရချိန်မှာ နှုတ်ခမ်း တွန့်ကွေးရုံလောက်ပဲ ပြုံးမိတော့တာ အားလုံးအဆင်ပြေသွားမှာပါလို့ ရေရွတ်နေစဥ်မှာပဲ အရာရာ ပြိုကျပျက်ဆီးသွားခဲ့တာ။ကြိုတင်ကြံဆ တွေးတောထားလို့ မရနိုင်တဲ့ အရာတွေပဲ ငါတို့ရဲ့ နေ့စဥ်ဘဝမှာ ပြည့်နှက်နေတာ။ဥပေက္ခာနဲ့ လစ်လျူရှုမှုကိုပဲ ခါးဝတ်ပုဆိုးလို ဝတ်ဆင်တော့ဖို့ ဆုံးဖြတ်ထားပြီးပါပြီ။ကိုယ့်ကိုယ်ကိုယ်မှ မအေးချမ်းစေလိုရင် ဘယ်အရာ ဘယ်သူတစ်ဦးတစ်ယောက်ကမှ ကိုယ့်ကို အေးချမ်းစေနိုင်မှာ မဟုတ်ဘူးပေါ့။ဘယ်သူမဆို အမှောင် တခါ အလင်း တခါ ကြုံဆုံရမယ်။ဆုံတွေ့ခြင်းနဲ့ လမ်းခွဲခြင်းဟာ ကျောခြင်းကပ်ရပ်ရှိနေသလိုမျိုး မမှောင်ခင် လင်းပြီး မလင်းသေးခင် မှောင်ခြင်းမျိုး။မဲနက်နေတဲ့ ကျီးကန်းတွေဟာ ပေကျံနေလေ့မရှိဘူးလေ။</span>
+          <span class="pl">ကြာလာတော့လည်း အိပ်မက်ကို အိပ်မက်အတိုင်းပဲ ရှိစေတော့လို့ ရည်ရွယ်လိုက်ပြီ။ထိန်းကျောင်းစရာ သိုးထိန်းလည်းမလိုတော့သလို မျက်ရည်တွေကို ခြံခတ်သိမ်းယူဖို့လည်း မလိုတော့ဘူး။အေးစက်မှိုတက်နေတဲ့ ကော်ဖီခွက်ကို ကျောက်ဆောင်မှာ ရိုက်ခွဲ၊သစ်ပင်မှာ ချည်ထားတဲ့ ပုခက်ကို ဖြုတ်ယူပြီး လေလွင့်ခြင်းဆီ အိပ်တန်းတက်ရလိမ့်မယ်။အလင်းဟာ အမှောင်ဆီကို မပြန်မီ အချိန်ခဏကလေးမျှသာ ငါတို့လင်းလက်ခွင့်ရခဲ့တာ။နာကျင်စရာတွေကို အားပါးတရပြောခွင့်ရတဲ့ အချိန်မှာ စကားလုံးတွေကို ထုတ်မပြောဖြစ်တော့တာ။လွတ်လပ်စွာ မျက်ရည်ကျခွင့်ရချိန်မှာ နှုတ်ခမ်း တွန့်ကွေးရုံလောက်ပဲ ပြုံးမိတော့တာ အားလုံးအဆင်ပြေသွားမှာပါလို့ ရေရွတ်နေစဉ်မှာပဲ အရာရာ ပြိုကျပျက်စီးသွားခဲ့တာ။ကြိုတင်ကြံဆ တွေးတောထားလို့ မရနိုင်တဲ့ အရာတွေပဲ ငါတို့ရဲ့ နေ့စဉ်ဘဝမှာ ပြည့်နှက်နေတာ။ဥပေက္ခာနဲ့ လျစ်လျူရှုမှုကိုပဲ ခါးဝတ်ပုဆိုးလို ဝတ်ဆင်တော့ဖို့ ဆုံးဖြတ်ထားပြီးပါပြီ။ကိုယ့်ကိုယ်ကိုယ်မှ မအေးချမ်းစေလိုရင် ဘယ်အရာ ဘယ်သူတစ်ဦးတစ်ယောက်ကမှ ကိုယ့်ကို အေးချမ်းစေနိုင်မှာ မဟုတ်ဘူးပေါ့။ဘယ်သူမဆို အမှောင် တခါ အလင်း တခါ ကြုံဆုံရမယ်။ဆုံတွေ့ခြင်းနဲ့ လမ်းခွဲခြင်းဟာ ကျောခြင်းကပ်ရပ်ရှိနေသလိုမျိုး မမှောင်ခင် လင်းပြီး မလင်းသေးခင် မှောင်ခြင်းမျိုး။မဲနက်နေတဲ့ ကျီးကန်းတွေဟာ ပေကျံနေလေ့မရှိဘူးလေ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ငြိမ်းအေးလိုရင် အရာရာကို လွှတ်ချ၊လွှတ်ချလိုက်တာနဲ့ ကျကွဲသွားမယ့်အရာတွေ အတွက်လည်း ပြင်ဆင်ထား။စိတ်အဟုန်ကို အတောမသတ်နိုင်သေးသရွေ့လမ်းမှန်ကို မတွေ့နိုင်၊အမှောင်ကို မရင်းနှီးသရွေ့ အလင်းကို မိတ်ဆွေမဖွဲ့နိုင်၊ငါတို့ဟာ ငါတို့ရဲ့ ဦးဏှောက်ကို မတော်လှန်နိုင်သရွေ့ မငြိမ်းအေးနိုင်။နုပျို လင်းလက်မှုတွေကို ရနိုင်သလို မှောင်မဲ ခြောက်သွေ့ခြင်းတွေဟာလည်း ရှိကြောင်းသိရလိမ့်မယ်။</span>
+          <span class="pl">ငြိမ်းအေးလိုရင် အရာရာကို လွှတ်ချ၊လွှတ်ချလိုက်တာနဲ့ ကျကွဲသွားမယ့်အရာတွေ အတွက်လည်း ပြင်ဆင်ထား။စိတ်အဟုန်ကို အတောမသတ်နိုင်သေးသရွေ့လမ်းမှန်ကို မတွေ့နိုင်၊အမှောင်ကို မရင်းနှီးသရွေ့ အလင်းကို မိတ်ဆွေမဖွဲ့နိုင်၊ငါတို့ဟာ ငါတို့ရဲ့ ဦးနှောက်ကို မတော်လှန်နိုင်သရွေ့ မငြိမ်းအေးနိုင်။နုပျို လင်းလက်မှုတွေကို ရနိုင်သလို မှောင်မဲ ခြောက်သွေ့ခြင်းတွေဟာလည်း ရှိကြောင်းသိရလိမ့်မယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ငါတို့က တစ်ယောက်ယောက်ကို အဆင်ပြေသွားမှာ ပါကွာလို့ ပြောဖို့ဆိုရင် ကိုယ့်မျက်ရည်ကိုယ်အရင်သုတ်ရတယ်။ကျိုးကြေတွန့်ခေါက်နေတဲ့ အင်္ကျီကို သပ်သပ်ရပ်ရပ်ဝတ်ဆင်ရတယ်။မျက်နှာပေါ်က အပြုံးဟာ အစစ်အမှန်ပါလို့ လူတိုင်းယုံဖို့ ကျင့်ကြံရတယ်။ဖြစ်နိုင်တဲ့ စကား၊ပြီးမြောက်နိုင်တဲ့အလုပ်ကို သာ ကတိပေးရတယ်။တစ်ယောက်ယောက်ကို အားပေးစကားပြောရင် တကယ် အားတက်စေနိုင်မှပဲ ပြောကြရတာပေါ့။တာဝန်ယူမှု၊တာဝန်ခံမှုဆိုတာ နေ့စဥ်ဘဝမှာ လုပ်ကိုင်ဆောင်ရွက်နေတဲ့ လုပ်ငန်းသေးသေးကလေးတွေက အစ အဆင်ပြေချောမွေ့စေနိုင်ရဲ့လားဆိုတဲ့အချက်ပေါ့။ဒါဟာ ငါဖြတ်သန်းလာခဲ့ရတဲ့ ကာလတစ်လျှောက် ငါသင်ယူနိုင်ခဲ့တဲ့ အကောင်းဆုံးဘဝနေထိုင်နည်း၊တနည်းအားဖြင့် နုပျိုမှု တွေ ငါ့ကို ဆက်လက်ပြီး စွန့်ပစ်သွားတဲ့အခါ ငါ ဆက်လျှောက်ရမယ့် ဘဝ နည်းလမ်း၊ဒါမှမဟုတ် ငါရဲ့ စိတ္တဇ၊ငါ့ရဲ့ အတွေးအခေါ်ပါ။</span>
+          <span class="pl">ငါတို့က တစ်ယောက်ယောက်ကို အဆင်ပြေသွားမှာ ပါကွာလို့ ပြောဖို့ဆိုရင် ကိုယ့်မျက်ရည်ကိုယ်အရင်သုတ်ရတယ်။ကျိုးကြေတွန့်ခေါက်နေတဲ့ အင်္ကျီကို သပ်သပ်ရပ်ရပ်ဝတ်ဆင်ရတယ်။မျက်နှာပေါ်က အပြုံးဟာ အစစ်အမှန်ပါလို့ လူတိုင်းယုံဖို့ ကျင့်ကြံရတယ်။ဖြစ်နိုင်တဲ့ စကား၊ပြီးမြောက်နိုင်တဲ့အလုပ်ကို သာ ကတိပေးရတယ်။တစ်ယောက်ယောက်ကို အားပေးစကားပြောရင် တကယ် အားတက်စေနိုင်မှပဲ ပြောကြရတာပေါ့။တာဝန်ယူမှု၊တာဝန်ခံမှုဆိုတာ နေ့စဉ်ဘဝမှာ လုပ်ကိုင်ဆောင်ရွက်နေတဲ့ လုပ်ငန်းသေးသေးကလေးတွေက အစ အဆင်ပြေချောမွေ့စေနိုင်ရဲ့လားဆိုတဲ့အချက်ပေါ့။ဒါဟာ ငါဖြတ်သန်းလာခဲ့ရတဲ့ ကာလတစ်လျှောက် ငါသင်ယူနိုင်ခဲ့တဲ့ အကောင်းဆုံးဘဝနေထိုင်နည်း၊တနည်းအားဖြင့် နုပျိုမှု တွေ ငါ့ကို ဆက်လက်ပြီး စွန့်ပစ်သွားတဲ့အခါ ငါ ဆက်လျှောက်ရမယ့် ဘဝ နည်းလမ်း၊ဒါမှမဟုတ် ငါရဲ့ စိတ္တဇ၊ငါ့ရဲ့ အတွေးအခေါ်ပါ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">-နုပျိုမှုတွေ ငါ့ကို စွန့်သွားတဲ့အခါ</span>
         </div>
@@ -3400,7 +3443,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အသန့်စင်ဆုံး အခြေအနေကို ရောက်ရှိသွားပြီး</span>
           <span class="pl">မွန်းကြပ်ခြင်းဟာ ရှင်ပြန်ထ‌မြောက်လာခဲ့တာ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အဲ့ဒီနေ့က အသက်ရှုမဝမှုဟာ</span>
+          <span class="pl">အဲ့ဒီနေ့က အသက်ရှူမဝမှုဟာ</span>
           <span class="pl">အချိန်မတော်ရွာတဲ့ မိုးလို</span>
           <span class="pl">ငါတို့ ဘဝတွေကို ပြင်ဆင်ချိန်မရပဲ စိုရွဲစေခဲ့တာ။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3418,7 +3461,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အဲ့ဒီနေ့က စလို့ မရောက်ဖူးတဲ့ ပန်းတိုင်ဆီ</span>
           <span class="pl">မနားတမ်းခရီးနှင်ဖို့ ငါတို့ ဆုံးဖြတ်ခဲ့ကြတာပေါ့</span>
           <span class="pl">ခေတ်က သွေးကို တောင်းဆိုတဲ့အခါ</span>
-          <span class="pl">ငါတို့ကလည်း ရဲရဲဲရင့်ရင့် အနီ။</span>
+          <span class="pl">ငါတို့ကလည်း ရဲရဲရင့်ရင့် အနီ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒဏ်ရာဟာ ငြိမ်းချမ်းခွင့်မရမခြင်း</span>
           <span class="pl">အနာမကျက်သေးဖို့ ဆုံးဖြတ်ထားသလို</span>
@@ -3429,7 +3472,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဘုံလုံတစ်လှည့် ငါးပျံတစ်လှည့် နှစ်တွေမှာလည်း</span>
           <span class="pl">ငါတို့ ရယ်မောခဲ့ကြတာပါပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဝံပုုလွေနဲ့ ငြိမ်းချမ်းရေးယူတဲ့ သိုးတွေအတွက်</span>
+          <span class="pl">ဝံပုလွေနဲ့ ငြိမ်းချမ်းရေးယူတဲ့ သိုးတွေအတွက်</span>
           <span class="pl">ပြန်ရနိုင်တာကတော့ သားသတ်ရုံလို ကမ္ဘာကြီးပါပဲ</span>
           <span class="pl">တကယ်လည်း</span>
           <span class="pl">အမှန်တရားဟာ ခေတ်အဆက်ဆက် အရင်ရှုံးတယ်</span>
@@ -3439,7 +3482,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အသက် ဘယ်နှစ် သက်နဲ့ ပေးဝယ်ရဦးမှာလဲလေ</span>
           <span class="pl">အဲ့ဒီနေ့က အမောဟာ ယနေ့ထိ မောနေတယ်</span>
           <span class="pl">အဲ့ဒီနေ့ မတိုင်ခင်က အပျော်ဟာ</span>
-          <span class="pl">ဘယ်လိုမျိူးလဲ ငါ မမှတ်မိတော့။</span>
+          <span class="pl">ဘယ်လိုမျိုးလဲ ငါ မမှတ်မိတော့။</span>
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">March 12.2026</div></div>
       </article>
@@ -3459,14 +3502,14 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ရန်သူ့စခန်းကို မသိမ်းခင်၊ ကိုယ့်စိတ်ထဲက အမှောင်ထုကို အရင်သိမ်းပိုက်ပါ။ ကိုယ့်ရဲ့ အားနည်းချက်တွေကို အမုန်းနဲ့ ဖုံးကွယ်မယ့်အစား အပြုံးနဲ့၊ နားလည်မှုနဲ့ ဖြည့်ဆည်းပါ။ အဲဒါမှသာ ငါတို့ဟာ "သံသယကင်းတဲ့ လူမှုဆက်ဆံရေး" တွေနဲ့ နေပျော်တဲ့ အသိုက်အဝန်းသစ်ကို တည်ဆောက်နိုင်မှာ ဖြစ်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မိုးခါးရေ သောက်နေကြတဲ့ လောကကြီးထဲမှာ ငါတို့ဟာ ရိုးသားမှုကို ရှေ့တန်းတင်ရင်း ဝင်မဆန့်ဖြစ်နေကြတာလား။မဟုတ်ပါဘူး​ေ။ ငါတို့ဟာ လောကရဲ့ စံနှုန်းတွေကို ခါးဝတ်ပုဆိုးလို မြဲမြံစွာ ဝတ်ဆင်ထားကြတာ။ငွေကြေးမရှိလို့ တိုက်ပွဲရှုံးမယ်ဆိုရင် အဲဒါဟာ ငါတို့ရဲ့ အားနည်းချက်မဟုတ်ဘူး၊ လောကကြီးရဲ့ ကိုယ်ချင်းစာမှု ကင်းမဲ့ခြင်းပဲ။ ဒါပေမဲ့ ငါတို့ကတော့ အဲဒီအတွက်နဲ့ အားမလျော့သွားဘူး။</span>
+          <span class="pl">မိုးခါးရေ သောက်နေကြတဲ့ လောကကြီးထဲမှာ ငါတို့ဟာ ရိုးသားမှုကို ရှေ့တန်းတင်ရင်း ဝင်မဆန့်ဖြစ်နေကြတာလား။မဟုတ်ပါဘူး။ ငါတို့ဟာ လောကရဲ့ စံနှုန်းတွေကို ခါးဝတ်ပုဆိုးလို မြဲမြံစွာ ဝတ်ဆင်ထားကြတာ။ငွေကြေးမရှိလို့ တိုက်ပွဲရှုံးမယ်ဆိုရင် အဲဒါဟာ ငါတို့ရဲ့ အားနည်းချက်မဟုတ်ဘူး၊ လောကကြီးရဲ့ ကိုယ်ချင်းစာမှု ကင်းမဲ့ခြင်းပဲ။ ဒါပေမဲ့ ငါတို့ကတော့ အဲဒီအတွက်နဲ့ အားမလျော့သွားဘူး။</span>
           <span class="pl">"မင်း ငိုငိုမငိုငို၊ မိုးဟာ ရွာမယ်၊ ကမ္ဘာဟာ လည်မြဲလည်နေမယ်" လို့ ငါအရင်က ပြောခဲ့ဖူးတယ်။ အခုလည်း ထပ်ပြောမယ်။ အခက်အခဲတွေကတော့ ရှိနေဦးမှာပဲ။ ငါတို့မှာ ငွေကြေးမရှိရင် ရှိတဲ့ စိတ်ဓာတ်နဲ့ တိုက်မယ်။ ငါတို့မှာ ရဲဘော်တစ်ယောက် လျော့သွားရင် ကျန်တဲ့သူတွေက နှစ်ယောက်စာ အားနဲ့ ဆက်လျှောက်မယ်။</span>
           <span class="pl">ငါတို့ဟာ လမ်းဘေးဓာတ်တိုင်တွေဆီမှာ နားခိုနေတဲ့ အယူအဆဟောင်းတွေကို စွန့်ပစ်ပြီး၊ လွတ်လပ်ပေါ့ပါးတဲ့ အနာဂတ်ဆီကို တူညီတဲ့ ခြေလှမ်းနဲ့ လှမ်းကြဖို့ လိုတယ်။</span>
-          <span class="pl">မင်းဆီက ငါရနိုင်တာ "ကိုယ်ချင်းစာမှု" ပဲ။ ငါမင်းကို ပေးနိုင်တာလည်း "ကိုယ်ချင်းစာမှု" ပဲ။ ဒီကိုယ်ချင်းစာမှုတွေသာ စုစည်းမိရင် ဘယ်လိုလက်နက်ကြီးတွေကမှ ငါတို့ကို ဖြိုခွဲလို့ မရဘူး။ ငါတို့ဟာ လမ်းခွဲပေါင်းများစွာမှာ တွေ့ခဲ့ကြပေမဲ့၊ အခုတော့ လမ်းဆုံတစ်ခုမှာ ဆုံကြရတော့မယ်။ အဲဒီလမ်းဆုံဟာ "ကြယ်တွေဆီ သွားရာလမ်း" ပဲ ဖြစ််််််််လိမ့်မယ်။</span>
+          <span class="pl">မင်းဆီက ငါရနိုင်တာ "ကိုယ်ချင်းစာမှု" ပဲ။ ငါမင်းကို ပေးနိုင်တာလည်း "ကိုယ်ချင်းစာမှု" ပဲ။ ဒီကိုယ်ချင်းစာမှုတွေသာ စုစည်းမိရင် ဘယ်လိုလက်နက်ကြီးတွေကမှ ငါတို့ကို ဖြိုခွဲလို့ မရဘူး။ ငါတို့ဟာ လမ်းခွဲပေါင်းများစွာမှာ တွေ့ခဲ့ကြပေမဲ့၊ အခုတော့ လမ်းဆုံတစ်ခုမှာ ဆုံကြရတော့မယ်။ အဲဒီလမ်းဆုံဟာ "ကြယ်တွေဆီ သွားရာလမ်း" ပဲ ဖြစ်လိမ့်မယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ငါတို့ရဲဘော်ရဲ့ ရုပ်အလောင်းပေါ် မြေကြီးတွေ ဖုံးသွားတဲ့အခါ သူကတော့ သူ့တာဝန် ကျေသွားပြီ။ ငါတို့မှာပဲ တာဝန်တွေ ကျန်ခဲ့တယ်။ငါတို့ ခရီးက မဆုံးသေးဘူး။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အိမ်ပြန်ချိန်စိတ်ကို သံချေးတက်၊ ခြစားတဲ့အထိ ချောင်ထဲထိုးထည့်ထားရတာကို ငါတို့က "ရင့်ကျက်မှု" လို့ ခေါ်ခဲ့ကြတယ်။ ဒါပေမဲ့ အခုတော့ အဲဒီအိမ်ပြန်ချင်စိတ်ကို ခွန်အားအဖြစ် ပြောင်းလဲရမယ်။ နာကျင်မှုအပေါ်မှာ ညည်းတွားဟစ်အော်နေရမှာမဟုတ်ဘူး။ နာကျင်မှုကို လောင်စာလုပ်ပြီး ရှေ့ဆက်ရမှာပေါ့။</span>
+          <span class="pl">အိမ်ပြန်ချင်စိတ်ကို သံချေးတက်၊ ခြစားတဲ့အထိ ချောင်ထဲထိုးထည့်ထားရတာကို ငါတို့က "ရင့်ကျက်မှု" လို့ ခေါ်ခဲ့ကြတယ်။ ဒါပေမဲ့ အခုတော့ အဲဒီအိမ်ပြန်ချင်စိတ်ကို ခွန်အားအဖြစ် ပြောင်းလဲရမယ်။ နာကျင်မှုအပေါ်မှာ ညည်းတွားဟစ်အော်နေရမှာမဟုတ်ဘူး။ နာကျင်မှုကို လောင်စာလုပ်ပြီး ရှေ့ဆက်ရမှာပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဘယ်လိုပဲဖြစ်ဖြစ် ပြုတ်ကျမှာ မကြောက်တဲ့ ငှက်ဟာ သူ့အတောင်ကို ဖြန့်ပြီး ကောင်းကင်ကို ထိတွေ့ခွင့်ရမှာပါ။ ငါတို့လည်း ဒီငါးနှစ်တာကာလအတွင်းမှာ ငါတို့ရဲ့ အတောင်ပံတွေဟာ နာကျင်နွမ်းလျနေပေမဲ့၊အဲဒီနာကျင်နေတဲ့ အတောင်ပံတွေနဲ့ပဲ ကောင်းကင်ကို သိမ်းပိုက်ရမယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3537,7 +3580,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လူတွေ သေတယ်</span>
           <span class="pl">မီးလောင်ဗုံးတွေ ကြဲတယ်</span>
           <span class="pl">မျှော်လင့်ချက်မသေဘူး</span>
-          <span class="pl">တချို့က သားစဥ်မြေးဆက်မျှော်လင့်ချက်</span>
+          <span class="pl">တချို့က သားစဉ်မြေးဆက်မျှော်လင့်ချက်</span>
           <span class="pl">တချို့က ကိုယ့်အတွက်</span>
           <span class="pl">တချို့က မိသားစုအတွက်</span>
           <span class="pl">သူငယ်ချင်းတွေအတွက်၊</span>
@@ -3591,7 +3634,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လောင်ကျွမ်းမိခဲ့ခြင်းတွေဟာ</span>
           <span class="pl">ကျွန်တော့်နေ့စွဲတွေမှာ အက်ကြောင်းထပ်နေတယ်</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ပုဇဥ်းရင်ကွဲသံတွေ ဆူညံနေတဲ့ နွေနေ့လယ်ခင်းတစ်ခုမှာ</span>
+          <span class="pl">ပုဇဉ်းရင်ကွဲသံတွေ ဆူညံနေတဲ့ နွေနေ့လယ်ခင်းတစ်ခုမှာ</span>
           <span class="pl">ကျွန်တော်ရောက်နေတယ်</span>
           <span class="pl">အသွေးအသားအရိအရွဲတွေ ပုံထပ်နေတဲ့</span>
           <span class="pl">ဒုက္ခဒေသကို ကျွန်တော် မြင်နေရတယ်</span>
@@ -3599,7 +3642,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ကျွန်တော် က ပြ နေတယ်</span>
           <span class="pl">လည်ချောင်းသွေးတွေ ပွက်ပွက်ဆူလာတဲ့ အထိ</span>
           <span class="pl">အမုန်းသီချင်းတစ်ပုဒ်ကို ကျွန်တော်သီဆိုနေတယ်</span>
-          <span class="pl">သွေးနံ့တွေကို ယဥ်ပါးလာတဲ့ အထိ</span>
+          <span class="pl">သွေးနံ့တွေကို ယဉ်ပါးလာတဲ့ အထိ</span>
           <span class="pl">ကျွန်တော် ရှုရှိုက်နေခဲ့တာ</span>
           <span class="pl">ငိုသံတွေကို နားဝင်ချိုလာတဲ့ အထိ</span>
           <span class="pl">ကျွန်တော် ထပ်တလဲလဲ နားထောင်နေတာ</span>
@@ -3624,7 +3667,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အာဏာရဲ့ ယစ်မူးခြင်းကို ပယ်ခွာဖို့</span>
           <span class="pl">ငါတို့ လက်နက်ကိုင်ခဲ့ကြတယ်</span>
           <span class="pl">ခရီးကြမ်းကိုလည်း ဖြတ်</span>
-          <span class="pl">တောင်စဥ်ခွန်နှစ်သွယ်လည်း ကျော်</span>
+          <span class="pl">တောင်စဉ်ခုနစ်သွယ်လည်း ကျော်</span>
           <span class="pl">ပျော်ရတော့မယ့် နေ့ဆီ ချီတက်နေဆဲမှာ</span>
           <span class="pl">ရုတ်တရက် မင်းမရှိတော့ဘူး ...</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3675,7 +3718,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အခုတော့ မင်းဟာ သူရဲကောင်းပါတဲ့</span>
           <span class="pl">အသက်မဲ့သွားတဲ့ သူရဲကောင်းကြီးပါတဲ့</span>
           <span class="pl">မင်းဟာ မင်းလုပ်ရပ်အတွက် ဂုဏ်ယူနေဖို့ကလွဲပြီး</span>
-          <span class="pl">ဘာမှ စဥ်းစားနေစရာ မလိုတော့ပါဘူး</span>
+          <span class="pl">ဘာမှ စဉ်းစားနေစရာ မလိုတော့ပါဘူး</span>
           <span class="pl">မင်းအတွက် ကြယ်ဖြူ တစ်ပွင့် ငါတို့ ပန်ဆင်ပေးပါမယ်</span>
           <span class="pl">မင်းဆီရောက်တိုင်း ဆန်အရက် တစ်ပက် ငှဲ့ပေးပါမယ်</span>
           <span class="pl">မင်းကို လက်တင်အလေးပြုမြဲပြုပါမယ်</span>
@@ -3699,7 +3742,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဆည်းဆာဟာ သူ့ရဲ့ လှပမှုကို မလျှော့ချပစ်ခဲ့ပါဘူး</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ပန်းခင်းလမ်းကိုလျှောက်သူရဲ့ မျှော်လင့်ချက်နဲ့</span>
-          <span class="pl">ဆူးပင်လယ်ကို လက်ပစ်ကူးသူရဲ့ ရည်ညွှန်းအိမ်မက်ဟာ</span>
+          <span class="pl">ဆူးပင်လယ်ကို လက်ပစ်ကူးသူရဲ့ ရည်ညွှန်းအိပ်မက်ဟာ</span>
           <span class="pl">ဘယ်တူနိုင်ပါ့မလဲ</span>
           <span class="pl">လူသူကင်းမဲ့နေတဲ့ အဆောက်အဦးတွေကိုရော</span>
           <span class="pl">အိမ်လို့ ကိုယ်ဘယ်လိုခေါ်နိုင်ပါ့မလဲ</span>
@@ -3718,7 +3761,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ငွေ့ရည်ဖွဲ့ ရွာသွန်းလာတဲ့အခါမှာလည်း</span>
           <span class="pl">မျက်ရည်လည်ရွဲနဲ့ ဆက်လျှောက်ခဲ့ကြရတာပဲလေ</span>
           <span class="pl">အချိန်တွေကို လိုသလောက်ဖြုန်းတီးပစ်ပြီးတဲ့ အခါမှ</span>
-          <span class="pl">ဘဝဆိုတာ ငြီးတွားနေဖို့တောင် အချိန်မရှိခဲ့ဘူး ဆိုတဲ့အကြောင်းကို သိမြင်လာပါလိမ့်မယ်</span>
+          <span class="pl">ဘဝဆိုတာ ညည်းတွားနေဖို့တောင် အချိန်မရှိခဲ့ဘူး ဆိုတဲ့အကြောင်းကို သိမြင်လာပါလိမ့်မယ်</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">လူသားတစ်ယောက်ဖြစ်လာတာနဲ့အမျှ</span>
           <span class="pl">ကိုယ်လိုတဲ့ လမ်းကို ရှာမတွေ့မချင်း</span>
@@ -3750,7 +3793,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဒီလူဟာ တွေဝေနေဆဲပဲ</span>
           <span class="pl">ရေရဲ့ ထုထည်ကို အလျားအနံနဲ့ တိုင်းတာလို့မရသလို</span>
           <span class="pl">တိမ်ရဲ့ သက်တမ်းကို တွက်ချက်လို့မရဘူး</span>
-          <span class="pl">အိမ်မက်ကို ရုပ်လုံးဖော် အသက်သွင်းလို့မရသလိုပေါ့</span>
+          <span class="pl">အိပ်မက်ကို ရုပ်လုံးဖော် အသက်သွင်းလို့မရသလိုပေါ့</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မသိမှုဟာ ငြိမ်းအေးခြင်း ဝါ တိတ်ဆိတ်ခြင်း</span>
           <span class="pl">သိမှုဟာ အန္တရာယ် ဒါမှမဟုတ် ကပ်ပါးကောင်</span>
@@ -3771,7 +3814,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လူတွေဟာ လောဘကိုပဲ ဘာလို့ ရှေ့တန်းတင်တတ်ကြတာလဲ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မာနတရားထားပြီး ကိုယ့်ကိုယ်ကို ကန္တာရအဖြစ်ဖန်ဆင်းနေကြတယ်။</span>
-          <span class="pl">အယူအဆပေါင်းများစွာနဲ့ လေးလံလွန်းနေကြပြီး မပျံနိုင်တော့တဲ့ ဘဝပေါင်းများစွာဟာလည်း လမ်းဘေးဓာတ်တိုက်တွေဆီမှာ နားခိုနေကြတယ်။</span>
+          <span class="pl">အယူအဆပေါင်းများစွာနဲ့ လေးလံလွန်းနေကြပြီး မပျံနိုင်တော့တဲ့ ဘဝပေါင်းများစွာဟာလည်း လမ်းဘေးဓာတ်တိုင်တွေဆီမှာ နားခိုနေကြတယ်။</span>
           <span class="pl">မနက်ဖြန်တိုင်းမှာ လွတ်လပ်ပေါ့ပါးမှုကို ရှာဖွေကြဖို့ မေ့လျော့နေကြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဘယ်လိုပဲဖြစ်ဖြစ် ပြုတ်ကျမှာ မကြောက်တဲ့ ငှက်ဟာ</span>
@@ -3783,7 +3826,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဒီနေ့ပြီးတာနဲ့ မသေသေးသရွေ့ မနက်ဖြန်များဆိုတာဟာ</span>
           <span class="pl">လူ့အသက်ရဲ့ အနှစ်သာရပဲ</span>
           <span class="pl">နာကျင်မှုကို ငိုယိုတိုင်တန်းတတ်တဲ့ အရွယ်ကနေ</span>
-          <span class="pl">မျက်ရည်ကို စုလုံးပြီး ခေါင်းဦး အိပ်တတ်တဲ့ အရွယ်ထိ ငါတို့လူလားမြောက်ခဲ့ကြပုံအဆင့်ဆင့်။</span>
+          <span class="pl">မျက်ရည်ကို စုလုံးပြီး ခေါင်းအုံး အိပ်တတ်တဲ့ အရွယ်ထိ ငါတို့လူလားမြောက်ခဲ့ကြပုံအဆင့်ဆင့်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">များပြားလွန်းတဲ့ လောကပါလတရားတွေကို နိုင်သလောက် စောင့်ထိန်းရင်း</span>
           <span class="pl">ကိုယ့်ကိုယ်ကိုယ် ကြိုးကွင်းစွပ်မိကြပုံ အဆင့်ဆင့်။</span>
@@ -3799,8 +3842,8 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">နိုင်ငံရဲ့ ပြဿနာကို နှလုံးသားနဲ့ ပြည့်သိပ်စွာခံစားခဲ့ကြပြီး အရာရာစွန့်လွှတ်ကြရပုံ အဆင့်ဆင့်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အခုတော့လည်း</span>
-          <span class="pl">အိမ်ပြန်ချိန်စိတ်ကို သံချေးတက်၊ခြ စားတဲ့ အထိ</span>
-          <span class="pl">ချောင်ထဲ ထိုးထည့်ထားရတာကိုပဲ ရင့်ကျက်မှုလို့ ခေါင်းစဥ်တပ် လိုက်ရတော့မယ်။</span>
+          <span class="pl">အိမ်ပြန်ချင်စိတ်ကို သံချေးတက်၊ခြ စားတဲ့ အထိ</span>
+          <span class="pl">ချောင်ထဲ ထိုးထည့်ထားရတာကိုပဲ ရင့်ကျက်မှုလို့ ခေါင်းစဉ်တပ် လိုက်ရတော့မယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဘယ်လမ်းခွဲပဲရောက်ရောက်</span>
           <span class="pl">ပန်းတွေပွင့်ပြီး ကြွေကျရသလို</span>
@@ -3861,10 +3904,10 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">အသက်မရှိတော့တဲ့ ညီအကိုများစွာဟာ နိုင်ငံသစ်တစ်ခု တည်ထောင်နိုင်ဖို့ ပေးဆပ်ခဲ့ကြတယ်</span>
           <span class="pl">အိမ်ရဲ့ အဝေးမှာ</span>
           <span class="pl">တော်လှန်ရေး ဆိုတဲ့ အသံဟာ ငါတို့နားထဲ ပဲ့တင်ထပ်နေတယ်</span>
-          <span class="pl">သွေးညီနံ့တွေ ပဲ့တင်ထပ်နေတယ်</span>
+          <span class="pl">သွေးညှီနံ့တွေ ပဲ့တင်ထပ်နေတယ်</span>
           <span class="pl">ကျည်ဆန်ကြီးငယ် ကျရောက်ပေါက်ကွဲသံတွေ</span>
           <span class="pl">ပဲ့တင်ထပ်နေတယ်</span>
-          <span class="pl">ယမ်းနံ့ အခိုင်းအငွေ့တွေကြားမှာ အိမ်ပြန်ချင်စိတ်ဟာ</span>
+          <span class="pl">ယမ်းနံ့ အခိုးအငွေ့တွေကြားမှာ အိမ်ပြန်ချင်စိတ်ဟာ</span>
           <span class="pl">မီးလောင်ပေါက်ကွဲ မသွားပဲ လတ်ဆတ်နေတယ်</span>
           <span class="pl">အိမ်ရဲ့ အဝေးမှာ နှုတ်ဆက်သီချင်းတစ်ပုဒ်ဆိုလိုက်တယ်</span>
           <span class="pl">သီချင်းမဆုံးသေးခင်မှာပဲ</span>
@@ -3892,7 +3935,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ရဲဘော်ရဲဘက်များစွာရခဲ့ပြီး...</span>
           <span class="pl">နောက်ဆုံး တာဝန်ကျေပွန်ခဲ့ပြီး ပေါ့</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တာဝန်မပြီးဆုံးသေးသူ လူငယ်များ မက်သော အိမ်မက်ဟာ</span>
+          <span class="pl">တာဝန်မပြီးဆုံးသေးသူ လူငယ်များ မက်သော အိပ်မက်ဟာ</span>
           <span class="pl">အိမ်ပြန်ချင်စိတ် ပဲလို့ ငါအတိအလင်းဆိုရဲခဲ့ပုံမျိုးပေါ့</span>
           <span class="pl">နိုင်ငံတော်အသစ်တစ်ခုထူထောင်မယ့်လမ်းက မလွယ်ကူသောကြောင့်လို့</span>
           <span class="pl">အသိစိတ်မှာ စွဲမြဲယုံကြည်နိုင်ဖို့ကြိုးစားရင်းနဲ့ပဲ</span>
@@ -3900,7 +3943,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">လူ၊ညီ၊အကို၊အမ၊ညီမ၊အန်တီ၊ဦးလေး၊အဒေါ်များစွာအတူတကွ</span>
           <span class="pl">အိမ်ပြန်ချင်တဲ့ အကြောင်းရေးစပ်ထားတဲ့ ကဗျာတစ်ပုဒ်ကို သံပြိုင် ရွတ်ဆိုနေကြတယ်</span>
           <span class="pl">အိမ်ပြန်ချင်စိတ်ဟာ အသက်အရွယ်ကြီးငယ်မရွေး၊အိမ်အိုအိမ်ကောင်းမရွေး လတ်ဆတ်သစ်လွင်စွာ တည်ရှိနေဦးမယ်</span>
-          <span class="pl">အိမ်ပြန်ချင်တဲ့ အကြောင်းရေးစပ်ထားတဲ့ ကဗျာတစ်ပုဒ် ပုဒ်ဟာလည်း တည်ရှိနေပါလိမ့်ဦးမယ်။</span>
+          <span class="pl">အိမ်ပြန်ချင်တဲ့ အကြောင်းရေးစပ်ထားတဲ့ ကဗျာတစ်ပုဒ်ဟာလည်း တည်ရှိနေပါလိမ့်ဦးမယ်။</span>
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
@@ -3911,7 +3954,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">အရောင်စုံ ဒုက္ခများဟာ ကန္တာရမှာ ရွာတဲ့ မိုးလို</span>
           <span class="pl">ငါတို့ အပေါ် တစ်စက်ချင်း ရွာချနေတယ်</span>
-          <span class="pl">အခါးလား အချိုလား စဥ်းစားချင့်ချိန်ဖို့ အချိန်ဟာ</span>
+          <span class="pl">အခါးလား အချိုလား စဉ်းစားချင့်ချိန်ဖို့ အချိန်ဟာ</span>
           <span class="pl">ရှားပါးလှတယ်</span>
           <span class="pl">အကောင်း အဆိုး ဝေဖန်ပိုင်းခြားမှု မပြုနိုင်သေးခင်မှာ</span>
           <span class="pl">မိုးရွာတုန်း ရေခံ ကြရတယ်</span>
@@ -3948,7 +3991,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကျော်ထက်ရဲ့ ထူးခြားချက်က အရမ်းသန့်လွန်းတာ။ ရှေ့တန်းမှာဆိုလည်း ယူနီဖောင်းကို သပ်သပ်ရပ်ရပ်ဝတ်တယ်။ နောက်တန်းပြန်နားချိန်မှာလည်း သန့်တယ်။ မြေနီတွေ ဗွက်ထနေအောင်ပေတဲ့ မိုးရာသီကြီးမှာတောင် ကွင်းထိုးဖိနပ်အဖြူကို သန့်နေအောင် စီးသေးတာ။ ရှေ့တန်းလည်း အားကိုးရသလို နောက်မှာလည်း သူ့ထက်ငယ်တဲ့ ရဲဘော်တွေကို ထိန်းလေ့ရှိတဲ့သူ။ ကျွန်တော်တို့တပ်ဖွဲ့ရဲ့ အပြောင်းအလဲ၊ အချိုးအကွေ့တွေတိုင်းမှာ သူပါလာမြဲပဲ။ တော်လှန်ရေး အတက်အကျတွေမှာ နားကြသူတွေကို အတတ်နိုင်ဆုံး ဆွဲခေါ်တယ်။ "ကျွန်တော် မနားဘူး ကိုကြီး" လို့ အမြဲပြောလေ့ရှိတယ်။ သူ့ရဲ့ စူပါပါဝါက မုန့်ဖိုးရအောင်တောင်းနိုင်တာ။ မရမချင်းထိုင်နေရော မပြန်ဘူး။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အဲလိုနဲ့ နှစ်ကာလတွေဟာ လျှင်လျှင်မြန်မြန်ပဲ တိုက်စားသွားတယ်။ တိုက်ပွဲအလီလီရဲ့ ဖိအားတွေ၊ ပင်ပန်းမှုတွေနဲ့ ကျွန်တော်တို့ နေသားကျသလို ဖြစ်လာတယ်။ တော်လှန်ရေး သုံးနှစ်ကျော်မှာ သူအိမ်ထောင်ကျတော့ တိုက်ခိုက်ရေး တစ်နှစ်လောက်နားတယ်။ တပ်ကနေတော့ အနားမယူဘူး။ ဗျူဟာရုံးမှာ နေရင်း သူဆက်တာဝန်ယူမြဲပဲ။ ဆက်တော်လှန်မြဲပဲ။ ၂၀၂၅ ခုနှစ် နှစ်စပိုင်းမှာ သူတိုက်ခိုက်ရေးပြန်သွားမယ်လို့ သူပြောလာတယ်။ ချေမှုန်းရေး မဟုတ်ရင်တောင် ကာကင်းလောက် ပြန်တက်ဖို့ သူ့ကို ပြောတော့ သူလက်ခံပြီး ရှေ့တန်းပြန်သွားတယ်။ တပ်စုမှူးတာဝန်ကို ပြန်ယူတယ်။</span>
+          <span class="pl">အဲလိုနဲ့ နှစ်ကာလတွေဟာ လျင်လျင်မြန်မြန်ပဲ တိုက်စားသွားတယ်။ တိုက်ပွဲအလီလီရဲ့ ဖိအားတွေ၊ ပင်ပန်းမှုတွေနဲ့ ကျွန်တော်တို့ နေသားကျသလို ဖြစ်လာတယ်။ တော်လှန်ရေး သုံးနှစ်ကျော်မှာ သူအိမ်ထောင်ကျတော့ တိုက်ခိုက်ရေး တစ်နှစ်လောက်နားတယ်။ တပ်ကနေတော့ အနားမယူဘူး။ ဗျူဟာရုံးမှာ နေရင်း သူဆက်တာဝန်ယူမြဲပဲ။ ဆက်တော်လှန်မြဲပဲ။ ၂၀၂၅ ခုနှစ် နှစ်စပိုင်းမှာ သူတိုက်ခိုက်ရေးပြန်သွားမယ်လို့ သူပြောလာတယ်။ ချေမှုန်းရေး မဟုတ်ရင်တောင် ကာကင်းလောက် ပြန်တက်ဖို့ သူ့ကို ပြောတော့ သူလက်ခံပြီး ရှေ့တန်းပြန်သွားတယ်။ တပ်စုမှူးတာဝန်ကို ပြန်ယူတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကျော်ထက်မှာက ခေါင်းမာတဲ့အရာတစ်ခုရှိတယ်။ အဲဒါက ကျည်ကာဦးထုပ်ကို မဆောင်းတာ။ ကျည်ကာတို့၊ ဦးထုပ်တို့ဆိုတာလည်း ၂၀၂၄ ခုနှစ်လောက်ရောက်မှ တွင်ကျယ်လာတာပဲ။ အစတုန်းကဆိုရင် ကျည်ကာပြားမပါတဲ့ Vest တွေကို ပူလို့ ဘယ်သူမှ မဝတ်ကြဘူး။ ပုခုံးသိုင်းကြိုးနဲ့ ရေဘူး၊ ကျည်ပိုအိတ် စတာတွေပဲ ဝတ်ကြတာ။ အစောပိုင်းတိုက်ပွဲတွေမှာတော့ မရှိလို့ မသုံးရပေမယ့် နောက်ပိုင်းတိုက်ပွဲတွေမှာ ကျည်ကာနဲ့ ဦးထုပ်တွေကြောင့် အသက်ချမ်းသာရာရခဲ့သူတွေရှိကြတာမို့ အားလုံးက ဝိုင်းပြောကြတယ်။ "အခုနောက်ပိုင်းတိုက်ပွဲတွေက မတူတော့ဘူး ကျော်ထက်ရေ၊ ကျည်ကာလေးဝတ်ပါ၊ ဦးထုပ်လေးဆောင်းပါ" ပြောတိုင်း ကျည်ကာတော့ ဝတ်တယ်။ ဦးထုပ်ကိုတော့ သူမဆောင်းဘူး။ "ခေါင်းလေးလို့ဗျ" လို့ ရယ်ကျဲကျဲ အမြဲပြောလေ့ရှိတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -3966,9 +4009,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မုန်တိုင်းထဲ ပြေးဝင်ရဲတဲ့ ရဲရင့်သော လေပြေ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ခေတ်ဆိုးကြီးကို ပုခုံးနဲ့ ထမ်းဝင့်ခဲ့တဲ့ လူငယ်လေးတစ်ယောက်။</span>
+          <span class="pl">ခေတ်ဆိုးကြီးကို ပုခုံးနဲ့ ထမ်းဝံ့ခဲ့တဲ့ လူငယ်လေးတစ်ယောက်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အာဏာသူရူးတွေကို တိုက်ထုတ်ဖို့ ကြိုးစားရင်း လေပြေ (ခ) ကျော်ထက်လို တန်ဖိုးရှိတဲ့ လူငယ်များစွာဟာ မုန်တိုင်းထဲ ရဲရင့်စွာ ဝင်တိုးခဲ့ကြတယ်ဆိုတာ မြေကြီးလက်ခတ်မလွဲဘူး။ သူတို့က မျက်ရည်မချူဘူး။ အာမကျယ်ဘူး။ အာဏာ၊ နေရာ၊ ပါဝါ မမက်ဘူး။ ရဲရင့်တည်ကြည်စွာ မုန်တိုင်းဆီသို့ ချီတက်ခဲ့ကြပါတယ်။</span>
+          <span class="pl">အာဏာသူရူးတွေကို တိုက်ထုတ်ဖို့ ကြိုးစားရင်း လေပြေ (ခ) ကျော်ထက်လို တန်ဖိုးရှိတဲ့ လူငယ်များစွာဟာ မုန်တိုင်းထဲ ရဲရင့်စွာ ဝင်တိုးခဲ့ကြတယ်ဆိုတာ မြေကြီးလက်ခပ်မလွဲဘူး။ သူတို့က မျက်ရည်မခြူဘူး။ အာမကျယ်ဘူး။ အာဏာ၊ နေရာ၊ ပါဝါ မမက်ဘူး။ ရဲရင့်တည်ကြည်စွာ မုန်တိုင်းဆီသို့ ချီတက်ခဲ့ကြပါတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မုန်တိုင်းဆီသို့ ချီတက်နေကြသူများကို အစဉ်လေးစားလျက်။</span>
         </div>
@@ -3981,13 +4024,13 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တော်လှန်ရေးအစပိုင်းကာလပဲ၊ မှတ်မှတ်ရရပြောရရင် ၂၀၂၁ခုနှစ်၊ စက်တင်ဘာလ ကန်ခါနီးလောက်ဖြစ်မယ်ထင်တယ်။ ကျွန်တော်က ကရင်နီကို ဒုတိယအကြိမ် ရောက်ခါစအချိန်ပေါ့။ အဲ့ဒီမှာ ဥက္ကာရဲ့ဘော်ဒါတစ်ယောက်ကို ငါးထောင်စားနဲ့ စစ်တပ်က ဖမ်းပြီးနှိပ်စက်တယ်။ လက်လွန်သွားတော့ ဆေးရုံမှာ ပစ်ထားတယ်။ ဥက္ကာက ဆေးရုံစောင့်ပေးရင်း သူ့ဘော်ဒါက လက်ထဲမှာပဲ ဆုံးသွားတယ်။ ဒီလိုနဲ့ ကျွန်တော်တို့နား ရောက်လာတယ်။ လူကောင်ပိန်သေးသေး၊ အရပ်ရှည်ရှည်နဲ့ ဝမ်းနည်းငွေ့တွေ မပြယ်သေးတဲ့ ပိန်ချောင်ချောင်မျက်နှာနဲ့ လူငယ်ကလေးတစ်ယောက်ပေါ့။ သူ့စိတ်ကတော့ ပြတ်သားပုံရတယ်။ "ကျွန်တော် ခွေးတွေကို တိုက်ချင်တယ်" လို့ ပြတ်ပြတ်ပြောတယ်။</span>
+          <span class="pl">တော်လှန်ရေးအစပိုင်းကာလပဲ၊ မှတ်မှတ်ရရပြောရရင် ၂၀၂၁ခုနှစ်၊ စက်တင်ဘာလ ကုန်ခါနီးလောက်ဖြစ်မယ်ထင်တယ်။ ကျွန်တော်က ကရင်နီကို ဒုတိယအကြိမ် ရောက်ခါစအချိန်ပေါ့။ အဲ့ဒီမှာ ဥက္ကာရဲ့ဘော်ဒါတစ်ယောက်ကို ငါးထောင်စားနဲ့ စစ်တပ်က ဖမ်းပြီးနှိပ်စက်တယ်။ လက်လွန်သွားတော့ ဆေးရုံမှာ ပစ်ထားတယ်။ ဥက္ကာက ဆေးရုံစောင့်ပေးရင်း သူ့ဘော်ဒါက လက်ထဲမှာပဲ ဆုံးသွားတယ်။ ဒီလိုနဲ့ ကျွန်တော်တို့နား ရောက်လာတယ်။ လူကောင်ပိန်သေးသေး၊ အရပ်ရှည်ရှည်နဲ့ ဝမ်းနည်းငွေ့တွေ မပြယ်သေးတဲ့ ပိန်ချောင်ချောင်မျက်နှာနဲ့ လူငယ်ကလေးတစ်ယောက်ပေါ့။ သူ့စိတ်ကတော့ ပြတ်သားပုံရတယ်။ "ကျွန်တော် ခွေးတွေကို တိုက်ချင်တယ်" လို့ ပြတ်ပြတ်ပြောတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဥက္ကာ စရောက်တော့ ၂၃ နှစ်။ ရပ်ကွက်ထဲတော့ ဆိုးတယ်ဆိုတဲ့ တံဆိပ်ကပ်ခံရတဲ့ လူငယ်လေးတစ်ယောက်။ စိတ်ကောက်တာနဲ့ စိတ်ဓာတ်ကျတာနဲ့ကြားထဲမှာ သူ့ကိုယ်သူ ရှာဖွေနေရတဲ့ လူငယ်လေးတစ်ယောက်ပဲ။ အဲ့လိုလူငယ်လေးကနေ သူငယ်ချင်းဆုံးရှုံးရတဲ့ အမုန်းတရား၊ မတရားမှုကို မကြိုက်တဲ့ အသိတရားတွေကြောင့် ရပ်တည်ချက်ခိုင်မာစွာ၊ စိတ်ဓာတ်တက်ကြွစွာနဲ့ ဥက္ကာတစ်ယောက် ရဲဘော်ဖြစ်လာခဲ့တယ်။ ဥက္ကာက ယဉ်ကျေးတယ်။ ရဲဘော်ဘဝမှာ အကောင်းဆုံးနေထိုင်တယ်။ ဥက္ကာဆဲဆိုနေတာမျိုး သိပ်မတွေ့ရဘူး။ သူ့ကိုယ်သူထိန်းသိမ်းပြီး နေထိုင်တယ်ပေါ့။ အရပ်ရှည်ရှည်၊ ပိန်ပိန်ပါးပါး၊ အပြုံးချိုချိုနဲ့ တော်လှန်သွေးတွေ တက်ကြွနေတဲ့ လူငယ်လေးတစ်ယောက်အဖြစ် သူ့ကိုယ်သူ ပုံသွင်းယူတယ်။ နေ့စဉ် ဘယ်သူမှမခိုင်းလည်း pt လုပ်တယ်။ သူ့ကိုယ်သူ သန်မာအောင် ကျင့်ယူတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တော်လှန်ရေးအစပိုင်း လက်နက်ရှားပါးတဲ့ ကာလမှာ ရှေ့တန်းထွက်ခွင့်ဆိုတာ ရဲဘော်တွေအတွက် ဆုလာဘ်ကြီးလိုပဲ။ ဟိုနားဒီနား လက်နက်ကြီးသံ၊ တိုက်ပွဲသံကြားနေရရင်ကို စခန်းမှာ ဖင်တကြွကြွ။ အကုန်လုံးထွက်ချရအောင်ကလည်း လက်နက်က မရှိ။ ၂၀၂၁ နှစ်ကုန်ခါနီး လွိုင်ကော်၊ မိုင်းလုံးမှာ တိုက်ပွဲသေးတစ်ခုဖြစ်တယ်။ စစ်ကူပို့မလို့ လူရွေးကြတဲ့အခါ ဥက္ကာက လိုက်ချင်တယ်။ သူကအတွေ့အကြုံနည်းသေးတဲ့အတွက် စီနီယာတချို့ကို အရင်လွှတ်တော့ သူက စိတ်ကောက်ပြီး ငိုမဲ့မဲ့နဲ့ ပွစိပွစိ လုပ်ပါလေရော။ စစ်ထွက်ခါနီး ကတောက်ကဆဖြစ်မကောင်းကြလို့ အဲ့ရက်စစ်ဆင်ရေးကို cancel လိုက်ကြရတယ်။ ဥက္ကာက အဲ့လို တက်ကြွတယ်။ အဲ့ကတည်းကစပြီး "ကျွန်တော် အတွေ့အကြုံရအောင်ယူမယ်" လို့ သူကြိမ်းဝါးတယ်။ အဲ့ဒီစိတ်နဲ့ပဲ တိုက်ပွဲများစွာမှာ သူလိုက်တယ်။ ရှေ့မှာ တစ်လဆိုလည်းနေတယ်။ နှစ်လဆိုလည်းနေတယ်။ စကားအပိုမပြောဘူး။ ကိုယ်တပ်မှာ မရှိသေးတဲ့ လက်နက်ဆိုရင်လည်း ရှေ့မှာ ကြုံတဲ့လူနားက တောင်းပစ်တယ်။ တပ်အစောပိုင်းကာလ လက်နက်ငယ်ပဲ ဦးစားပေးဖြည့်နေရတော့ RPG တို့၊ ၄၀ မမတို့ဆိုတာ မဝယ်နိုင်သေးချိန်၊ RPG ပစ်ဖူးချင်လို့ တခြားတပ်က ရဲဘော်တစ်ယောက်ဆီက တောင်းယူပစ်ပြီး ကျေနပ်နေတတ်တဲ့ ဥက္ကာ။ နောက်ပိုင်းမှာ တကယ်အားကိုးရတဲ့ ဖိုက်တာ၊ တိုက်ခိုက်ရေးသမားဖြစ်လာတယ်။ ပွဲတိုင်းနီးပါးမှာ ဥက္ကာကို အားကိုးလာကြတယ်။ ဘယ်ကိုစစ်ကူသွားရမယ်၊ ဘယ်မှာ ချေမှုန်းရေးဝင်ရမယ်ဟေ့ဆိုတာနဲ့ ဥက္ကာက အသင့်ဖြစ်နေပြီ။</span>
+          <span class="pl">တော်လှန်ရေးအစပိုင်း လက်နက်ရှားပါးတဲ့ ကာလမှာ ရှေ့တန်းထွက်ခွင့်ဆိုတာ ရဲဘော်တွေအတွက် ဆုလာဘ်ကြီးလိုပဲ။ ဟိုနားဒီနား လက်နက်ကြီးသံ၊ တိုက်ပွဲသံကြားနေရရင်ကို စခန်းမှာ ဖင်တကြွကြွ။ အကုန်လုံးထွက်ချရအောင်ကလည်း လက်နက်က မရှိ။ ၂၀၂၁ နှစ်ကုန်ခါနီး လွိုင်ကော်၊ မိုင်းလုံးမှာ တိုက်ပွဲသေးတစ်ခုဖြစ်တယ်။ စစ်ကူပို့မလို့ လူရွေးကြတဲ့အခါ ဥက္ကာက လိုက်ချင်တယ်။ သူကအတွေ့အကြုံနည်းသေးတဲ့အတွက် စီနီယာတချို့ကို အရင်လွှတ်တော့ သူက စိတ်ကောက်ပြီး ငိုမဲ့မဲ့နဲ့ ပွစိပွစိ လုပ်ပါလေရော။ စစ်ထွက်ခါနီး ကတောက်ကဆဖြစ်မကောင်းကြလို့ အဲ့ရက်စစ်ဆင်ရေးကို cancel လိုက်ကြရတယ်။ ဥက္ကာက အဲ့လို တက်ကြွတယ်။ အဲ့ကတည်းကစပြီး "ကျွန်တော် အတွေ့အကြုံရအောင်ယူမယ်" လို့ သူကြိမ်းဝါးတယ်။ အဲ့ဒီစိတ်နဲ့ပဲ တိုက်ပွဲများစွာမှာ သူလိုက်တယ်။ ရှေ့မှာ တစ်လဆိုလည်းနေတယ်။ နှစ်လဆိုလည်းနေတယ်။ စကားအပိုမပြောဘူး။ ကိုယ့်တပ်မှာ မရှိသေးတဲ့ လက်နက်ဆိုရင်လည်း ရှေ့မှာ ကြုံတဲ့လူနားက တောင်းပစ်တယ်။ တပ်အစောပိုင်းကာလ လက်နက်ငယ်ပဲ ဦးစားပေးဖြည့်နေရတော့ RPG တို့၊ ၄၀ မမတို့ဆိုတာ မဝယ်နိုင်သေးချိန်၊ RPG ပစ်ဖူးချင်လို့ တခြားတပ်က ရဲဘော်တစ်ယောက်ဆီက တောင်းယူပစ်ပြီး ကျေနပ်နေတတ်တဲ့ ဥက္ကာ။ နောက်ပိုင်းမှာ တကယ်အားကိုးရတဲ့ ဖိုက်တာ၊ တိုက်ခိုက်ရေးသမားဖြစ်လာတယ်။ ပွဲတိုင်းနီးပါးမှာ ဥက္ကာကို အားကိုးလာကြတယ်။ ဘယ်ကိုစစ်ကူသွားရမယ်၊ ဘယ်မှာ ချေမှုန်းရေးဝင်ရမယ်ဟေ့ဆိုတာနဲ့ ဥက္ကာက အသင့်ဖြစ်နေပြီ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တော်လှန်ရေးမတိုင်ခင်ကာလတုန်းက မူးယစ်ဆေးသုံးဖူးခဲ့တဲ့ အတိတ်က ဥက္ကာဆီမှာ ရှိတယ်။ သူ ကျွန်တော်တို့နား စရောက်လာပြီး စိတ်ဓာတ်ခိုင်မာစွာနဲ့ လုံးဝကို ယတိပြတ်မသုံးတော့ဘူး။ သူ ပြတ်ပြတ်သားသားချန်ခဲ့နိုင်တဲ့ အတိတ်မို့ အဲ့ဒီအကြောင်းနဲ့ သူ့ကို စရင် မကြိုက်ဘူး။ အရက်ဆိုတာတောင် တခါတလေမှသာ သောက်တာမျိုး။ တခြားရဲဘော်တွေ အရက်ဖိုးတောင်းတဲ့အခါ သူကတော့ မုန့်တွေပဲ ဝယ်စားတတ်တယ်။ နောက်တစ်ခု ဥက္ကာရဲ့ အားနည်းချက်ကတော့ မူးရင် လွတ်တတ်တယ်။ သူ့ကို တော်ရုံတန်ရုံ အရက်မတိုက်ကြဘူး။ သူကိုယ်တိုင်ကလည်း သိပ်သောက်လေ့မရှိပါဘူး။ သူစိတ်ညစ်လို့ သောက်ပြီဟေ့ဆိုရင်လည်း ပေါက်ကွဲတဲ့အထိ သောက်တတ်တယ်။ ပြဿနာလည်း ဖြစ်တတ်တယ်။ ပြဿနာဖြစ်လို့ ခြောက်ပေါက်ထဲရောက်တာလည်း ခဏခဏ။ ဥက္ကာအကြိုက်ဆုံး အရုပ်က Stitch ဆိုတဲ့ အပြာရောင် နားရွက်ကြီးကြီးနဲ့ ကာတွန်းရုပ်ကလေး။ သူ့မွေးနေ့တုန်းက Stitch ရုပ်လေးကို ကျွန်တော်တို့ လက်ဆောင်အဖြစ်ပေးတော့ သူ သိပ်ပျော်နေခဲ့တယ်။ လက်မှာ Stitch ရုပ်ပုံ တက်တူးတွေလည်း ထိုးသေး။ သိပ်ကို စိတ်ဖြူစင်ပြီး ကလေးဆန်တဲ့ ဥက္ကာဆိုပေမယ့် တတာဝန်ချိန်တွေမှာတော့ တကယ့်ကို လူကြီးဆန်ပြီး ရင့်ကျက်တတ်ပြန်ရော။</span>
+          <span class="pl">တော်လှန်ရေးမတိုင်ခင်ကာလတုန်းက မူးယစ်ဆေးသုံးဖူးခဲ့တဲ့ အတိတ်က ဥက္ကာဆီမှာ ရှိတယ်။ သူ ကျွန်တော်တို့နား စရောက်လာပြီး စိတ်ဓာတ်ခိုင်မာစွာနဲ့ လုံးဝကို ယတိပြတ်မသုံးတော့ဘူး။ သူ ပြတ်ပြတ်သားသားချန်ခဲ့နိုင်တဲ့ အတိတ်မို့ အဲ့ဒီအကြောင်းနဲ့ သူ့ကို စရင် မကြိုက်ဘူး။ အရက်ဆိုတာတောင် တခါတလေမှသာ သောက်တာမျိုး။ တခြားရဲဘော်တွေ အရက်ဖိုးတောင်းတဲ့အခါ သူကတော့ မုန့်တွေပဲ ဝယ်စားတတ်တယ်။ နောက်တစ်ခု ဥက္ကာရဲ့ အားနည်းချက်ကတော့ မူးရင် လွတ်တတ်တယ်။ သူ့ကို တော်ရုံတန်ရုံ အရက်မတိုက်ကြဘူး။ သူကိုယ်တိုင်ကလည်း သိပ်သောက်လေ့မရှိပါဘူး။ သူစိတ်ညစ်လို့ သောက်ပြီဟေ့ဆိုရင်လည်း ပေါက်ကွဲတဲ့အထိ သောက်တတ်တယ်။ ပြဿနာလည်း ဖြစ်တတ်တယ်။ ပြဿနာဖြစ်လို့ ခြောက်ပေါက်ထဲရောက်တာလည်း ခဏခဏ။ ဥက္ကာအကြိုက်ဆုံး အရုပ်က Stitch ဆိုတဲ့ အပြာရောင် နားရွက်ကြီးကြီးနဲ့ ကာတွန်းရုပ်ကလေး။ သူ့မွေးနေ့တုန်းက Stitch ရုပ်လေးကို ကျွန်တော်တို့ လက်ဆောင်အဖြစ်ပေးတော့ သူ သိပ်ပျော်နေခဲ့တယ်။ လက်မှာ Stitch ရုပ်ပုံ တက်တူးတွေလည်း ထိုးသေး။ သိပ်ကို စိတ်ဖြူစင်ပြီး ကလေးဆန်တဲ့ ဥက္ကာဆိုပေမယ့် တာဝန်ချိန်တွေမှာတော့ တကယ့်ကို လူကြီးဆန်ပြီး ရင့်ကျက်တတ်ပြန်ရော။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">လွိုင်ကော်တိုက်ပွဲကာလအတွင်းမှာ ဥက္ကာအတက်ကြွဆုံး။ လွိုင်ကော်သားရဲဘော်တွေအနေနဲ့ ကိုယ့်မြို့တွင်းကို နှစ်နှစ်ကျော် သုံးနှစ်နီးပါးမှာ ပြန်ဝင်ရတဲ့အခါ တက်ကြွမဆုံး တပြုံးပြုံးပေါ့။ အဲ့အချိန် ကျည်ကာ vest တို့၊ ကျည်ကာဦးထုပ်တို့လည်း မရှိကြဘူး။ လွယ်အိတ်တစ်လုံးထဲ ကျည်ဘောက်အပိုတွေ ထည့်ပြီး တက်ချကြတာပဲ။ လနဲ့ချီပြီး ရှေ့မှာ တာဝန်ထမ်းဆောင်ကြတယ်။ ဆက်တိုက် ကင်းစောင့်တယ်။ တော်လှန်ရေးအစကနေ ယနေ့အထိ လွိုင်ကော်တိုက်ပွဲဟာ အကြမ်းတမ်းဆုံးတိုက်ပွဲ ဖြစ်နေဆဲပဲ။ ရန်သူရဲ့ လေကြောင်းတိုက်ခိုက်မှုက တစ်နေ့ကို အကြိမ်ရေ ရာနဲ့ချီပြီး တိုက်ခိုက်တယ်။ လက်နက်ကြီး ပစ်ခတ်မှုက အကြိမ်ရေ ထောင်ဂဏန်းနားကပ်တယ်။ အကုန်လုံးစိတ်ဓာတ်တက်ကြွနေကြပုံက ကြောက်စိတ်ဆိုတာ ဘယ်မှာ သွားရှာရမလဲလို့ မေးယူကြရတယ်။ ဥက္ကာရဲ့ ရဲစွမ်းသတ္တိနဲ့ သူ့ရဲ့ အတွေ့အကြုံတွေက တိုက်စစ်မှာ အားကိုးလောက်စရာ တိုက်ခိုက်ရေးသမားတစ်ဦးအဖြစ် ပုံဖော်ပေးနေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -4001,9 +4044,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒါပေမယ့် သူချစ်ခင်တဲ့ ရဲဘော်ရဲဘက် ဘုန်းနိုင်ထွက်ခွာပြီး ၁၀ ရက်မြောက်နေ့မှာ ဥက္ကာ လိုက်ပါသွားခဲ့တော့တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">တော်လှန်ရေးဟာ လူတွေကို ပြောင်းလဲပစ်တတ်တယ်။ "ယောက်ျားဆိုတာ မငိုရဘူး" ဆိုတဲ့ ရှေးရိုးစွဲ အသိနဲ့ ကျွန်တော်ဟာ ရဲဝင့်စွာ ငိုတတ်လာတယ်။ ရပ်ကွက်ထဲမှာ ဆိုးတယ်လို့ အခေါ်ခံရတဲ့ လူငယ်တစ်ယောက်ဟာ တပ်စုတွေ၊ ရဲဘော်ရဲဘက်တွေ အားကိုးရတဲ့ တိုက်ခိုက်ရေးသမားတစ်ယောက်အဖြစ် ပြောင်းလဲသွားတယ်။ အမုန်းတရားနဲ့ ရောက်လာတဲ့ ကောင်လေးတစ်ယောက်ကိုလည်း သူငယ်ချင်းတွေ လွမ်းဆွတ်ရတဲ့ လူကောင်းတစ်ယောက်အဖြစ် ဖန်တီးပေးခဲ့တယ်။</span>
+          <span class="pl">တော်လှန်ရေးဟာ လူတွေကို ပြောင်းလဲပစ်တတ်တယ်။ "ယောက်ျားဆိုတာ မငိုရဘူး" ဆိုတဲ့ ရှေးရိုးစွဲ အသိနဲ့ ကျွန်တော်ဟာ ရဲဝံ့စွာ ငိုတတ်လာတယ်။ ရပ်ကွက်ထဲမှာ ဆိုးတယ်လို့ အခေါ်ခံရတဲ့ လူငယ်တစ်ယောက်ဟာ တပ်စုတွေ၊ ရဲဘော်ရဲဘက်တွေ အားကိုးရတဲ့ တိုက်ခိုက်ရေးသမားတစ်ယောက်အဖြစ် ပြောင်းလဲသွားတယ်။ အမုန်းတရားနဲ့ ရောက်လာတဲ့ ကောင်လေးတစ်ယောက်ကိုလည်း သူငယ်ချင်းတွေ လွမ်းဆွတ်ရတဲ့ လူကောင်းတစ်ယောက်အဖြစ် ဖန်တီးပေးခဲ့တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဥက္ကာက တော်လှန်ရေးထဲကို ဒေါသနဲ့ ဝင်လာခဲ့ပေမယ့်၊ သူချန်ထားခဲ့တာကတော့ ဒေါသသက်သက်မဟုတ်ဘူး။ ရဲရင့်မှု၊ တာဝန်ယူမှုနဲ့ လူငယ်ဘဝတစ်ခုရဲ့ တောက်ပမှုတွေ ဖြစ်တယ်။ စစ်အာဏာရှင်စနစ်ပြုတ်ကျရေးနဲ့ ပြည်သူတစ်ရပ်လုံး လွတ်မြောက်ရေးအတွက် အဖြူသက်သက်ပေးဆပ်ခဲ့တဲ့ လူငယ်ဦးအဖြစ် ဥက္ကာဟာ သူ့ကိုယ်သူ ဖန်ဆင်းခဲ့တယ်။ မုန်တိုင်းထဲကို ရင်ကော့ဝင်ရဲခဲ့တဲ့ လူငယ်နောက်ထပ်တစ်ယောက်အဖြစ် ကျွန်တော့်ရဲ့ နှလုံးသားမှာ ယနေ့အထိ မကျက်နိုင်သေးတဲ့ အနာရွတ်အဖြစ် ထင်ကျန်နေဆဲပါပဲ။</span>
+          <span class="pl">ဥက္ကာက တော်လှန်ရေးထဲကို ဒေါသနဲ့ ဝင်လာခဲ့ပေမယ့်၊ သူချန်ထားခဲ့တာကတော့ ဒေါသသက်သက်မဟုတ်ဘူး။ ရဲရင့်မှု၊ တာဝန်ယူမှုနဲ့ လူငယ်ဘဝတစ်ခုရဲ့ တောက်ပမှုတွေ ဖြစ်တယ်။ စစ်အာဏာရှင်စနစ်ပြုတ်ကျရေးနဲ့ ပြည်သူတစ်ရပ်လုံး လွတ်မြောက်ရေးအတွက် အဖြူသက်သက်ပေးဆပ်ခဲ့တဲ့ လူငယ်တစ်ဦးအဖြစ် ဥက္ကာဟာ သူ့ကိုယ်သူ ဖန်ဆင်းခဲ့တယ်။ မုန်တိုင်းထဲကို ရင်ကော့ဝင်ရဲခဲ့တဲ့ လူငယ်နောက်ထပ်တစ်ယောက်အဖြစ် ကျွန်တော့်ရဲ့ နှလုံးသားမှာ ယနေ့အထိ မကျက်နိုင်သေးတဲ့ အနာရွတ်အဖြစ် ထင်ကျန်နေဆဲပါပဲ။</span>
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">ဇွန် ၂၂ ရက်၊ ၂၀၂၆ ခုနှစ်။</div></div>
       </article>
@@ -4020,7 +4063,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ရာသီဥတုက ကျည်ဆန်တွေကို စိုက်ပျိုးတယ်။ ဓားသွားထက်က နှင်းဆီ အနီရဲရဲတွေ အဖြစ် မင်း ကူးပြောင်းသွားချိန်မှာ မေတ္တာဟာ ငို​ကြွေးခြင်းအမှုကို စတင်ပြုလုပ်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ယမ်းငွေ့တွေက ကင်းဗတ်စပေါ် ဖြန်းပက်လိုက်တဲ့အခါ မင်းဟာ ဆူရီရယ်ပန်းချီကားတစ်ချပ်လို၊ တိုင်ပင်ညှိနိုင်းထားခြင်းမရှိပဲ ပွင့်အာလာတတ်တဲ့ blues သီချင်းတစ်ပုဒ်လို မင်းဖြစ်တည်တယ်။မင်းရဲ့ ခြေရာနဲ့ အရိပ်ဟာ ဒီမိုကရေစီရဲ့ နံရံဆေးရေးပန်းချီထဲက အနက်ရှိုင်းဆုံး ရွှေရောင်လိုင်းတစ်ခု ဖြစ်လာတယ်။</span>
+          <span class="pl">ယမ်းငွေ့တွေက ကင်းဗတ်စပေါ် ဖြန်းပက်လိုက်တဲ့အခါ မင်းဟာ ဆူရီရယ်ပန်းချီကားတစ်ချပ်လို၊ တိုင်ပင်ညှိနှိုင်းထားခြင်းမရှိပဲ ပွင့်အာလာတတ်တဲ့ blues သီချင်းတစ်ပုဒ်လို မင်းဖြစ်တည်တယ်။မင်းရဲ့ ခြေရာနဲ့ အရိပ်ဟာ ဒီမိုကရေစီရဲ့ နံရံဆေးရေးပန်းချီထဲက အနက်ရှိုင်းဆုံး ရွှေရောင်လိုင်းတစ်ခု ဖြစ်လာတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">တစ်နေ့မှာ မြေကြီးက မင်းနာမည်ကို တိုးတိုးလေး ခေါ်တယ်။ အိမ်အပြန်လမ်းဟာ headshot ထိမှန်သွားတဲ့အခါ အိမ်ဘယ်လိုပြန်ရတော့မှာလဲလို့ မင်းမေးတယ်။ ကိုယ်နေထိုင်သောမြေပေါ်မှာ ကိုယ်တိုင်ရဲ့ သွေးမြေကျတယ်ဆိုတာ ကိုယ့်လာရာကို ပြန်ခြင်းလို့ မြေကြီးက ဖြေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -4039,17 +4082,17 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အဲ့ဒီနေ့လယ်ခင်းက သိပ်ကို တိတ်ဆိတ်နေခဲ့တာ။ အလှပဆုံး  ဝတ်စုံတစ်စုံလို၊ လုံးဝပြီးပြည့်စုံစွာနဲ့ကို ဆိတ်ငြိမ်အေးချမ်းလွန်းနေခဲ့တာ။ သေချာပြောရရင် အဲ့ဒီနေ့က ၂၀၂၅ခုနှစ်ရဲ့ နောက်ဆုံးလဖြစ်တဲ့ ဒီဇင်ဘာ ၇ရက်နေ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကျွန်တော်တို့ စစ်ဆင်​ရေးရဲ့ ဆယ့်တစ်ရက်မြောက်တဲ့နေ့ပေါ့။ရန်သူနဲ့ မီတာ နှစ်ထောင်လောက်မှာ ကျွန်တော်တို့ ရဲ့ နောက်တန်းစစ်ဆင်ရေးဌာန ရှိတယ်။ ရန်သူ့လေယာဥ်ရန်နဲ့ ဒရုန်းရန်တွေကို ရှောင်ဖို့ လိုကိုလိုအပ်တာမို့ ကျွန်တော်တို့ က တောင်ခြေတောအုပ် တစ်နေရာမှာ စခန်းချကြတယ်။</span>
+          <span class="pl">ကျွန်တော်တို့ စစ်ဆင်​ရေးရဲ့ ဆယ့်တစ်ရက်မြောက်တဲ့နေ့ပေါ့။ရန်သူနဲ့ မီတာ နှစ်ထောင်လောက်မှာ ကျွန်တော်တို့ ရဲ့ နောက်တန်းစစ်ဆင်ရေးဌာန ရှိတယ်။ ရန်သူ့လေယာဉ်ရန်နဲ့ ဒရုန်းရန်တွေကို ရှောင်ဖို့ လိုကိုလိုအပ်တာမို့ ကျွန်တော်တို့ က တောင်ခြေတောအုပ် တစ်နေရာမှာ စခန်းချကြတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကျွန်တော်ပြောချင်တာ စစ်ဆင်ရေးအကြောင်းနဲ့ ကျွန်တော်တို့ ရင်ဆိုင်််််််နေရတဲ့ စစ်ပွဲအကြောင်းမဟုတ်ဘူး။ ကျွန်တော်ပြောချင်တာ အဲ့ဒီနေ့လယ်ခင်း။သိပ်ကို ပြီးပြည့်စုံလွန်းလှတဲ့ အခိုက်အတန့်လေးအကြောင်း။ တောင်အောက်ခြေနဲ့ ကပ်ရပ်ပေါက်နေတဲ့ ဝါးတော အစပ်ကလေးမှာ ကျွန်တော်တို့ စခန်းချကြတယ်။ လုပ်ထုံးလုပ်နည်းအတိုင်းပဲ စစ်ဆင်ရေးကိစ္စရပ်တွေ၊ထောက်ပို့ကိစ္စရပ်တွေကို လုပ်ကြတဲ့ နေရာပေါ့။</span>
+          <span class="pl">ကျွန်တော်ပြောချင်တာ စစ်ဆင်ရေးအကြောင်းနဲ့ ကျွန်တော်တို့ ရင်ဆိုင်နေရတဲ့ စစ်ပွဲအကြောင်းမဟုတ်ဘူး။ ကျွန်တော်ပြောချင်တာ အဲ့ဒီနေ့လယ်ခင်း။သိပ်ကို ပြီးပြည့်စုံလွန်းလှတဲ့ အခိုက်အတန့်လေးအကြောင်း။ တောင်အောက်ခြေနဲ့ ကပ်ရပ်ပေါက်နေတဲ့ ဝါးတော အစပ်ကလေးမှာ ကျွန်တော်တို့ စခန်းချကြတယ်။ လုပ်ထုံးလုပ်နည်းအတိုင်းပဲ စစ်ဆင်ရေးကိစ္စရပ်တွေ၊ထောက်ပို့ကိစ္စရပ်တွေကို လုပ်ကြတဲ့ နေရာပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ပုံမှန်ဆိုရင် ဘယ်လိုလဲ ဆိုတော့ စစ်ဆင်ရေးတိုင်ပင်ကြတဲ့ စကားဝိုင်းတွေ၊ရဲဘော်တွေ လေးငါးဆယ်ယောက်တစ်စု ဝိုင်းဖွဲ့ပြောဆိုနေကြတဲ့ စကားဝိုင်းတွေ၊အိုင်ကွန်ဆက်သွယ်ရေးစက်ကနေတဆင့် ကြားနေရတဲ့ စကားသံတွေ စတဲ့ အတိုင်း ခပ်တိုးတိုးကလေး ဆူညံနေလေ့ရှိတယ်။ တောအရက်လက်ကျန်ကို ဝိုင်းဖွဲ့ သောက်နေကြတဲ့ ကင်းနားရဲဘော်တွေရယ်၊ ညကင်းပြန်ဝင်ရမှာမို့ ဝါးပင်အောက်ခြေမှာ အိပ်စက်အနားယူနေကြတဲ့ ရဲဘော်တချို့လည်းရှိနေတာပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကျွန်တော်ကတော့ တောင်ကမ်းပါးအောက်ခြေရဲ့ ဝါးတော အစပ်ကလေးနားမှာ စတည်းချတယ်။ ဝါးပင်မှာ ပုခက်ကိုချည်ပြီး မီးပုံတစ်ခု ဖိုလိုက်တယ်။ လုပ်ရိုးလုပ်စဥ်တွေပါပဲ။ လုပ်နေရင်းနဲ့ပဲ အဲ့ဒီနေ့လည်မှာ ရုတ်တရက် အသံတွေ တိုးသွားသလို ခံစားလိုက်ရတယ်။ အတိအကျပြောရရင် ၁၁နာရီနဲ့ ၂၈ မိနစ်မှာ စပြီး ဆိတ်ငြိမ်အေးချမ်းမှုက ရောက်လာတာ။</span>
+          <span class="pl">ကျွန်တော်ကတော့ တောင်ကမ်းပါးအောက်ခြေရဲ့ ဝါးတော အစပ်ကလေးနားမှာ စတည်းချတယ်။ ဝါးပင်မှာ ပုခက်ကိုချည်ပြီး မီးပုံတစ်ခု ဖိုလိုက်တယ်။ လုပ်ရိုးလုပ်စဉ်တွေပါပဲ။ လုပ်နေရင်းနဲ့ပဲ အဲ့ဒီနေ့လယ်မှာ ရုတ်တရက် အသံတွေ တိုးသွားသလို ခံစားလိုက်ရတယ်။ အတိအကျပြောရရင် ၁၁နာရီနဲ့ ၂၈ မိနစ်မှာ စပြီး ဆိတ်ငြိမ်အေးချမ်းမှုက ရောက်လာတာ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကျွန်တော့်တပ်စုက ရဲဘော်တွေက ရှေ့တန်းနေရာဆီ ရီကွန်သွားယူကြတယ်။ကျွန်တော်တို့ နေရာမှာ ကျွန်တော်ရယ်တပ်စုဆေးမှုးရယ်ပဲ ကျန်ခဲ့တယ်။ ဆေးမှူးက ကျွန်တော့်ထက် အသက်နည်းနည်းငယ်တဲ့ ရန်ကုန်သားလေး။ အခုတော့ ကရင်နီဒေသမှာ တာဝန်လာထမ်းဆောင်နေတဲ့ရဲဘော်တစ်ဦးပေါ့။</span>
+          <span class="pl">ကျွန်တော့်တပ်စုက ရဲဘော်တွေက ရှေ့တန်းနေရာဆီ ရီကွန်သွားယူကြတယ်။ကျွန်တော်တို့ နေရာမှာ ကျွန်တော်ရယ်တပ်စုဆေးမှူးရယ်ပဲ ကျန်ခဲ့တယ်။ ဆေးမှူးက ကျွန်တော့်ထက် အသက်နည်းနည်းငယ်တဲ့ ရန်ကုန်သားလေး။ အခုတော့ ကရင်နီဒေသမှာ တာဝန်လာထမ်းဆောင်နေတဲ့ရဲဘော်တစ်ဦးပေါ့။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">အဲ့ဒီအချိန်မှာ သူဘာလုပ်နေတယ်ဆိုတာ ကျွန်တော်သိပ်မမှတ်မိတော့ဘူး။ တစ်ခုခုကို ထိုင်လုပ်နေခဲ့တယ်ထင်တယ်။ ဆေးအိတ်ကို စစ်နေတာလား၊ ၊ ဒါမှမဟုတ် သူ့အိမ်ကလူတွေ အကြောင်း တွေးတောနေတာလား မသေချာဘူး။</span>
+          <span class="pl">အဲ့ဒီအချိန်မှာ သူဘာလုပ်နေတယ်ဆိုတာ ကျွန်တော်သိပ်မမှတ်မိတော့ဘူး။ တစ်ခုခုကို ထိုင်လုပ်နေခဲ့တယ်ထင်တယ်။ ဆေးအိတ်ကို စစ်နေတာလား၊ ဒါမှမဟုတ် သူ့အိမ်ကလူတွေ အကြောင်း တွေးတောနေတာလား မသေချာဘူး။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">အံ့သြစရာကောင်းတာက အဲ့ဒီအချိန်မှာ နှစ်ယောက်စလုံး တစ်ယောက်ကိုတစ်ယောက် စကားသိပ်မပြောကြဘူး။အဲ့ဒီနေ့က ကျွန်တော်တို့နှစ်ယောက်လုံးမှာ ပြောစရာစကား မရှိခဲ့တာလည်း ဖြစ်နိုင်တယ်။ ဒါမှမဟုတ် အဲ့ဒီအချိန်မှာ စကားတွေဟာ မလိုအပ်တော့တာလည်း ဖြစ်နိုင်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -4069,7 +4112,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကျွန်တော် အသက်ရှူလိုက်တယ်။လေက အေးတယ်။ရင်ဘတ်ထဲဝင်လာတဲ့ လေဟာ ဘာကြောင့်မှန်းမသိ အဲ့ဒီနေ့မှာ အရမ်းသန့်ရှင်းနေသလို ခံစားရတယ်။အဲ့ဒီအချိန်မှာ ဆေးမှူးပြန်ရောက်လာပြီး "ရေသောက်မလား" လို့ မေးတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ကျွန်တော် မျက်လုံးဖွင့်ပြီး သူ့ကိုကြည့်လိုက်တယ်။ သူ့လက်ထဲမှာ ရေဘူးတစ်ဘူး။"ကောင်းတာပေါ့ဗျာ" လို့ ပြောလိုက်တယ်။ ရေဘူးကို ယူပြီး တစ်ငုံသောက်လိုက်တယ်။ ရေက အေးတယ်။ ဒါပေမယ့် အရမ်းအေးလွန်းတာမျိုးတော့ မဟုတ်ဘူး။ သန့်စင်ထားတဲ့ စက်ရုံထုတ်ေ ရသန့်လည်းမဟုတ်ဘူး။ ဝါဖန့်ဖန့် အရောင်နဲ့ ဖန်တန်တန်အရသာနဲ့ စမ်းရေ။ ဒါပေမယ့် ရေကြည်တစ်ပေါက် သောက်လိုက်ရသလိုပဲ။</span>
+          <span class="pl">ကျွန်တော် မျက်လုံးဖွင့်ပြီး သူ့ကိုကြည့်လိုက်တယ်။ သူ့လက်ထဲမှာ ရေဘူးတစ်ဘူး။"ကောင်းတာပေါ့ဗျာ" လို့ ပြောလိုက်တယ်။ ရေဘူးကို ယူပြီး တစ်ငုံသောက်လိုက်တယ်။ ရေက အေးတယ်။ ဒါပေမယ့် အရမ်းအေးလွန်းတာမျိုးတော့ မဟုတ်ဘူး။ သန့်စင်ထားတဲ့ စက်ရုံထုတ်ရေသန့်လည်းမဟုတ်ဘူး။ ဝါဖန့်ဖန့် အရောင်နဲ့ ဖန်တန်တန်အရသာနဲ့ စမ်းရေ။ ဒါပေမယ့် ရေကြည်တစ်ပေါက် သောက်လိုက်ရသလိုပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒီစကားကို အဲ့ဒီအချိန်မှာ ကျွန်တော် မတွေးခဲ့ပါဘူး။နှစ်တွေကြာပြီးမှ ပြန်တွေးမိတာ။ တကယ်တော့ လူတစ်ယောက်ဟာ ငြိမ်းချမ်းမှုကို ငြိမ်းချမ်းမှုအဖြစ် သိရှိဖို့အတွက် ငြိမ်းချမ်းမှုထဲမှာ နေရတာမဟုတ်ဘူးထင်တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -4185,7 +4228,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မင်းသိလား</span>
           <span class="pl">ငါ့မျက်ရည်ဟာ မင်းအတွက်ဆို တလဟော လိမ့်ကျ</span>
           <span class="pl">မင်းမရှိရာ အရပ်ဟာ ငါ့အတွက် တစပြင်ပဲ</span>
-          <span class="pl">အခုတော့ ငါဟာ စစ်ရှုံးခဲ့တဲ့မြေပြင် အတူရှိခဲ့ဖူးရာမြို့ကလေးဆီမှာပဲ ပိတ်မိနေတဲ့ အကျဥ်းသား</span>
+          <span class="pl">အခုတော့ ငါဟာ စစ်ရှုံးခဲ့တဲ့မြေပြင် အတူရှိခဲ့ဖူးရာမြို့ကလေးဆီမှာပဲ ပိတ်မိနေတဲ့ အကျဉ်းသား</span>
           <span class="pl">ဟား</span>
           <span class="pl">လွမ်းတယ်ဖြူ</span>
           <span class="pl">အတူတွဲလျှောက်ဖူးခဲ့သမျှလမ်းတွေဟာ ငါ့သေတွင်း</span>
@@ -4224,7 +4267,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ချစ်လိုသူသာ လစ်ဟာနေရတာ</span>
           <span class="pl">ဦးတည်ရာမရှိတဲ့လှေမို့ ဒီပင်လယ်မှာ မျောချင်တိုင်းမျောနေရတာ</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ချစ်လျှက်နဲ့ ဆိုတဲ့ မချိတင်ကဲအသိဟာ</span>
+          <span class="pl">ချစ်လျက်နဲ့ ဆိုတဲ့ မချိတင်ကဲအသိဟာ</span>
           <span class="pl">ဝေးကွာမှုကို နှစ်ဆ သုံးဆ အဆပေါင်းများစွာ ပိုစေတယ်</span>
           <span class="pl">နောက်ဆုံးမှာ</span>
           <span class="pl">မနေနိုင်သူဟာ သူ့ကတိကိုယ်သူဖျက်</span>
@@ -4254,7 +4297,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ငါလည်းအမှောင်နဲ့နေသားကျလာတယ်</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ပန်းတွေ မပွင့်တော့တဲ့ ကမ္ဘာမှာ</span>
-          <span class="pl">ဘယ်ဥယျာဥ်မှုးက ပျော်မှာတဲ့လဲ</span>
+          <span class="pl">ဘယ်ဥယျာဉ်မှူးက ပျော်မှာတဲ့လဲ</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">မျှော်လင့်ချက်ကိုပဲ</span>
           <span class="pl">ရေလောင်းပေါင်းသင်ရင်း</span>
@@ -4291,7 +4334,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဒါဆိုရင်</span>
           <span class="pl">ပေးလိုသူရဲ့ နာကျင်မှုကို ခဏတဖြုတ်ပဲဖြစ်ဖြစ် သိကြည့်ပါ</span>
           <span class="pl">ဒါဟာ</span>
-          <span class="pl">ရင်ဘတ်နဲ့ ယှဥ်တဲ့ အချိုဆုံးအမှားဆိုတာ နားလည်ပါ</span>
+          <span class="pl">ရင်ဘတ်နဲ့ ယှဉ်တဲ့ အချိုဆုံးအမှားဆိုတာ နားလည်ပါ</span>
           <span class="pl">ချစ်လိုသူရဲ့ စိတ်ပူပန်မှုဟာ</span>
           <span class="pl">တခါတလေတော့လည်း ဆူးတွေဖြစ်သွားတတ်တာပေါ့</span>
           <span class="gap" aria-hidden="true"></span>
@@ -4381,7 +4424,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">တေးသွားကလေးဖြစ်သွားပါတယ်</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">လွယ်အိတ်ကလေးကို ကျွန်တော့်ခေါင်းဦးအောက်မှာ ထားအိပ်ပါတယ်</span>
-          <span class="pl">အဲ့ဒီအခါ အိမ်မက်လှလှမက်ပါတယ်</span>
+          <span class="pl">အဲ့ဒီအခါ အိပ်မက်လှလှမက်ပါတယ်</span>
           <span class="pl">လက်ဖဝါးနုနုကို ထိတွေ့မိပါတယ် မသီတာ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl part-head">(၃)</span>
@@ -4392,13 +4435,13 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">မသီတာ ပန်ဆင်တဲ့အခါ</span>
           <span class="pl">နှင်းဆီအနီတွေဟာ ပျော်ရွှင်ပြတတ်ကြပါတယ်</span>
           <span class="pl">လမ်းကြားထဲက ခွေးဆိုးတွေဟာ</span>
-          <span class="pl">မသီတာကိုမြင်လျှင် အမြီးနှံ့ပြီး ယဥ်ကျေးပြကြပါတယ်</span>
+          <span class="pl">မသီတာကိုမြင်လျှင် အမြီးနှံ့ပြီး ယဉ်ကျေးပြကြပါတယ်</span>
           <span class="pl">မသီတာ ပြုံးတဲ့အခါ တစ်နေ့တာလုံး နေသာလေသာ လေ့ရှိပါတယ်</span>
           <span class="pl">မသီတာ ဆွဲခြင်းကလေးကို ဆွဲပြီး ဈေးထွက်ဝယ်တဲ့အခါ</span>
           <span class="pl">အညှီနံ့တွေနဲ့ ဈေးကလေးဟာ သူမဟုတ်တဲ့အတိုင်းမွှေးကြူလို့နေပါတော့တယ်</span>
           <span class="pl">လေလွင့်အမှိုက်တစလို ဆိုးညစ်မှုတွေနဲ့</span>
           <span class="pl">အာတိတ်ဒေသက ရေခဲတွေလို မာကြောအေးစက်နေတဲ့ ကျွန်တော့်အတွက်</span>
-          <span class="pl">မသီတာဟာ နေချည်နွေးနွေးကလေးဖြစ်ပါတယ်။</span>
+          <span class="pl">မသီတာဟာ နေခြည်နွေးနွေးကလေးဖြစ်ပါတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl part-head">(၄)</span>
           <span class="pl">မသီတာဟာ သက်ရှိမီးပြတိုက်ကလေးဖြစ်ပါတယ်</span>
@@ -4414,9 +4457,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="pl">ဆွဲဆောင်လို၍ဆိုတာမှာ မြင်လျှင်သဘောကျစေလိုတဲ့ ဆန္ဒပဲရှိပါတယ်</span>
           <span class="pl">တခါတလေလည်း မသီတာဟာ</span>
           <span class="pl">ခွေးလေခွေးလွင့်တွေကို ပေါင်မုန့်တချို့ ဖဲ့ကျွေးတတ်ပါသေးတယ်</span>
-          <span class="pl">ကျွန်တော့်မှာ လူဖြစ်ပါလျှက်နဲ့ ခွေးတွေကို အားကျရပါသေးတယ်</span>
+          <span class="pl">ကျွန်တော့်မှာ လူဖြစ်ပါလျက်နဲ့ ခွေးတွေကို အားကျရပါသေးတယ်</span>
           <span class="pl">မသီတာလက်ထဲက ကြိမ်ဆွဲခြင်းကလေးဟာ ကံကောင်းလှချည့်လို့တွေးမိပါတယ်</span>
-          <span class="pl">လက်ဖဝါးတော်နုနုကို အိမ်မက်ထဲ ဖွဖွလေးထိကိုင်မိတာတောင်</span>
+          <span class="pl">လက်ဖဝါးတော်နုနုကို အိပ်မက်ထဲ ဖွဖွလေးထိကိုင်မိတာတောင်</span>
           <span class="pl">လွန်လှပြီလို့ထင်ပါတယ်</span>
           <span class="pl">တကယ်လည်း မသီတာဟာ အလှပဆုံးရှုခင်းဖြစ်ပါတယ်</span>
           <span class="pl">ငေးကြည့်နေရဖို့သက်သက် ချစ်မြတ်နိုးနေခဲ့ပါတယ်။</span>
@@ -4478,19 +4521,19 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         <div class="poem-body">
           <span class="pl">-</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">Dear John ... မင်းဟာ ခံစားမှုနောက် ကောက်ကောက်ပါအောင်လိုက်တတ်သူဆိုရင်တော့ အရာရာက မှိုင်းပြပြရာသီဥတုပဲဖြစ်နေဦးမယ်။ မင်းရဲ့ ခေါင်မိုးက မလုံလို့ မင်းမနှစ်မြို့တဲ့ အတွေးတွေဟာ အိပ်မက်တွေအထိ တစက်စက်ယိုစိမ့်နေဦးမယ်။ မင်းက မျက်ရည်နဲ့ ရယ်သံတွေကို မီးခံသေတ္တာထဲ ထည့်သိမ်းထားပြီး လိုမှ ထုတ်သုံးမယ်ဆိုပြီး တွေးတယ်။ တကယ်တမ်းမှာ မျက်ရည်တွေ ပိုလျံနေပေမယ့် ရယ်သံတွေကတော့ မလောက်ငှနိုင်လွန်းလို့ မနက်ဖြန်တွေဆီက ချေးယူပြီး မင်းသုံးစွဲနေခဲ့ရတယ် မဟုတ်လား။</span>
+          <span class="pl">Dear John ... မင်းဟာ ခံစားမှုနောက် ကောက်ကောက်ပါအောင်လိုက်တတ်သူဆိုရင်တော့ အရာရာက မှိုင်းပြပြရာသီဥတုပဲဖြစ်နေဦးမယ်။ မင်းရဲ့ ခေါင်မိုးက မလုံလို့ မင်းမနှစ်မြို့တဲ့ အတွေးတွေဟာ အိပ်မက်တွေအထိ တစက်စက်ယိုစိမ့်နေဦးမယ်။ မင်းက မျက်ရည်နဲ့ ရယ်သံတွေကို မီးခံသေတ္တာထဲ ထည့်သိမ်းထားပြီး လိုမှ ထုတ်သုံးမယ်ဆိုပြီး တွေးတယ်။ တကယ်တမ်းမှာ မျက်ရည်တွေ ပိုလျှံနေပေမယ့် ရယ်သံတွေကတော့ မလောက်ငှနိုင်လွန်းလို့ မနက်ဖြန်တွေဆီက ချေးယူပြီး မင်းသုံးစွဲနေခဲ့ရတယ် မဟုတ်လား။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ကိုယ်က ဘယ်လောက်ပဲ အားသွန်ခွန်စိုက် ပွတ်တိုက်နေပေမယ့်လည်း အစင်းရာမပျောက်တော့တဲ့ စတီးဇလုံတစ်လုံးလို နေထိုင်မှုမျိုးဟာ နောက်ဆုံးမှာ မင်းဆီကို ဆိုက်ဆိုက်မြိုက်မြိုက်ရောက်လာမှာပေါ့။ မင်းရဲ့ မနက်ခင်းတွေမှာ မင်းဟာ ကိုယ်ကို ကြုံ့ထားပြီး အခန်းထောင့်မှာပဲ လတ်လတ်ဆတ်ဆတ်ကြီး ခွေနေမိမယ်။ Jazz ဂီတနဲ့ လသာညတွေကို ပါတီတွေ ထက် ပို ရင်ခုန်လာမယ်။ မင်းဟာ လူအယောက်တစ်ရာနဲ့ ရင်းနှီးရမယ့်အစား လူ တစ်ယောက်ကိုပဲ အရာရာပုံချစ်မိမယ်။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒါကြောင့်ပဲ မင်း ဂီတာတီးပြီးဆိုနေတဲ့ သီချင်းတွေက ငြီးငွေ့မှုရဲ့ အသံတွေဖြစ်နေတတ်ပြီး မင်းနဲ့ ပတ်သတ်သူတွေက မင်းကိုပျင်းလာမယ်။ မင်းကတော့ အနောက်တောင်လေကြောမှာ လွင့်မျောပျံသန်းနေတဲ့ ငှက်သားအုပ်တွေကို ငေးရင်း အားကျမယ်။ မိုးစက်တွေကို တစ်စက် နှစ်စက် မင်းရေတွက်ချင် ရေတွက်နေမယ်။ တိရိစ္ဆာန်တွေကိုရော တိမ်တွေကိုပါ မင်းစကားပြောချင် ပြောနေမယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မိုးမရွာခင်မှာ တိုက်ခတ်တတ်တဲ့ လေပြင်းတွေကြောင့် မင်းဝန်းကျင်က သစ်ရိုင်းပင်တွေ ယိုင်လုမတတ် လှုပ်ခတ်ရသလိုမျိုး မင်းစိတ်ရဲ့ မတည်ငြိမ်နိုင်ပုံကိုလည်း တဖြေးဖြေး မင်းမြင်လာဦးမှာ။ မင်းရဲ့ ခံစားတတ်မှုက ရင့်သည်ထက် ရင့်သန်လာတဲ့အခါ မင်းဟာ အလိုမကျမှုကို လက်ခံရရှိမယ်။ အလိုမကျနမှုဟာ မင်းကော်ဖီရဲ့ အရသာ ဖြစ်လာရင်တော့ မင်းဟာ ငြီးငွေ့မှုဆီ ရောက်ရှိပြီပေါ့။ ငြီးငွေ့မှုရဲ့ ထုထည်က ကြီးလွန်းနေပေမယ့် မင်းမှာ ဖောက်ခွဲပစ်နိုင်တဲ့ အင်အားမရှိပါဘူး။</span>
+          <span class="pl">မိုးမရွာခင်မှာ တိုက်ခတ်တတ်တဲ့ လေပြင်းတွေကြောင့် မင်းဝန်းကျင်က သစ်ရိုင်းပင်တွေ ယိုင်လုမတတ် လှုပ်ခတ်ရသလိုမျိုး မင်းစိတ်ရဲ့ မတည်ငြိမ်နိုင်ပုံကိုလည်း တဖြေးဖြေး မင်းမြင်လာဦးမှာ။ မင်းရဲ့ ခံစားတတ်မှုက ရင့်သည်ထက် ရင့်သန်လာတဲ့အခါ မင်းဟာ အလိုမကျမှုကို လက်ခံရရှိမယ်။ အလိုမကျမှုဟာ မင်းကော်ဖီရဲ့ အရသာ ဖြစ်လာရင်တော့ မင်းဟာ ငြီးငွေ့မှုဆီ ရောက်ရှိပြီပေါ့။ ငြီးငွေ့မှုရဲ့ ထုထည်က ကြီးလွန်းနေပေမယ့် မင်းမှာ ဖောက်ခွဲပစ်နိုင်တဲ့ အင်အားမရှိပါဘူး။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">မင်းဟာ ခံစားတတ်လွန်းတော့ ခံစားမှု အသစ်တွေအတွက် နေရာ မင်းမှာ မလောက်ဘူး။ မင်းဟာ အနာကိုလည်း အမှတ်မရှိ မေ့ပျောက်လွယ်တယ်။ မင်းကိုယ်မင်း စိုးစဥ်းမျှ ခွင့်လွှတ်မပေးပေမယ့် မင်း​နောက်ကျောကို ဓားနဲ့ မတော်တဆ ထိုးမိခဲ့တာပါ ဆိုသူတွေကိုတော့ မင်းဟာ နောက်တစ်ခါ အခွင့်အရေးပေးပြန်တယ်။ သမင်မွေးလိုက် ကျားစားလိုက် လောကကြီးမှာ မင်းကိုယ်မင်း သိုးအဖြစ် တည်ဆောက်ယူဖို့ ကြိုးစားနေပုံက ဟာသ။</span>
+          <span class="pl">မင်းဟာ ခံစားတတ်လွန်းတော့ ခံစားမှု အသစ်တွေအတွက် နေရာ မင်းမှာ မလောက်ဘူး။ မင်းဟာ အနာကိုလည်း အမှတ်မရှိ မေ့ပျောက်လွယ်တယ်။ မင်းကိုယ်မင်း စိုးစဉ်းမျှ ခွင့်လွှတ်မပေးပေမယ့် မင်း​နောက်ကျောကို ဓားနဲ့ မတော်တဆ ထိုးမိခဲ့တာပါ ဆိုသူတွေကိုတော့ မင်းဟာ နောက်တစ်ခါ အခွင့်အရေးပေးပြန်တယ်။ သမင်မွေးလိုက် ကျားစားလိုက် လောကကြီးမှာ မင်းကိုယ်မင်း သိုးအဖြစ် တည်ဆောက်ယူဖို့ ကြိုးစားနေပုံက ဟာသ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">လူတွေကြားထဲနေထိုင်ရင်း မင်း ကိုယ့်ကိုယ်ကိုယ် ကျပျောက်မယ်။ မင်းကိုယ်မင်း ပြန်ရှာဖွေတဲ့ အခါ မင်းမိတ်ပျက်မယ်၊ အမြင်ကွဲမယ်။ ဝန်းကျင်က အရောင်ပြန်ဟပ်ကြလွန်းလို့ ကိုယ့်ကိုယ်ကိုယ်ရဲ့ အမြင်အာရုံကို မင်းကိုယ်တိုင် မယုံရဲတော့တာမျိုးလည်း ကြုံဦးမှာပဲ။ စိတ်ရဲ့ နွမ်းလျမှုတွေအပေါ် ကောင်းမွန်မှုကို လောင်းချဖို့ ကြိုးစားတိုင်း သဲထဲရေသွန်ဖြစ်မှုကိုပဲ ရလာမယ်။ အဖြေမလိုတဲ့ မေးခွန်းတွေဟာ ကင်ဆာရောဂါတစ်ခုလို အန္တရာယ်ရှိကြောင်း မင်းသိလာမယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">နောက်ဆုံးမှာတော့ မြို့ပြတိုက်ခန်းတစ်ခုရဲ့ ဝရန်တာမှာ ခုံတစ်လုံးချပြီး ဘာကိုငေးလို့ ငေးမှန်းမသိ ထိုင်ငေးနေတတ်တဲ့ အဘိုးအိုတစ်ယောက်လို မင်းဘဝကို ကျေကျေနပ်နပ် သို့မဟုတ် ပစ်စလတ်ခတ် နေထိုင်တတ်သွားမှာပါ။ အရာရာကို စွန့်လွှတ်ဖို့ ထွေထွေထူးထူး ကြိုးစားနေစရာမလိုဘူးဆိုတာကိုလည်း မင်းခံစားမှုတွေကို လွှတ်ချနိုင်တဲ့ တစ်နေ့ မင်းနားလည်လာမှာ။ တကယ်လည်း အဝေးကြီးကို ငေးဖို့ နေနေသာသာ မနက်ဖြန်ကိုတောင် မမြင်ရနိုင်တာဟာ ဘယ်လို ဝမ်းနည်းမှုမျိုးလဲဆိုတာကို မင်းအဖြေရှာနိုင်မှာ မဟုတ်ဘူးပေါ့။ အသက်ဝဝရှုခွင့်နဲ့ အတွေးအေးအေး ထားခွင့်ထက် ဈေးကြီးတဲ့အရာ ကမ္ဘာမှာ မရှိကြောင်း တစ်​နေ့နေ့မှာ မင်းနားလည်သွားမှာပါပဲ John ...။</span>
+          <span class="pl">နောက်ဆုံးမှာတော့ မြို့ပြတိုက်ခန်းတစ်ခုရဲ့ ဝရန်တာမှာ ခုံတစ်လုံးချပြီး ဘာကိုငေးလို့ ငေးမှန်းမသိ ထိုင်ငေးနေတတ်တဲ့ အဘိုးအိုတစ်ယောက်လို မင်းဘဝကို ကျေကျေနပ်နပ် သို့မဟုတ် ပစ်စလက်ခတ် နေထိုင်တတ်သွားမှာပါ။ အရာရာကို စွန့်လွှတ်ဖို့ ထွေထွေထူးထူး ကြိုးစားနေစရာမလိုဘူးဆိုတာကိုလည်း မင်းခံစားမှုတွေကို လွှတ်ချနိုင်တဲ့ တစ်နေ့ မင်းနားလည်လာမှာ။ တကယ်လည်း အဝေးကြီးကို ငေးဖို့ နေနေသာသာ မနက်ဖြန်ကိုတောင် မမြင်ရနိုင်တာဟာ ဘယ်လို ဝမ်းနည်းမှုမျိုးလဲဆိုတာကို မင်းအဖြေရှာနိုင်မှာ မဟုတ်ဘူးပေါ့။ အသက်ဝဝရှုခွင့်နဲ့ အတွေးအေးအေး ထားခွင့်ထက် ဈေးကြီးတဲ့အရာ ကမ္ဘာမှာ မရှိကြောင်း တစ်​နေ့နေ့မှာ မင်းနားလည်သွားမှာပါပဲ John ...။</span>
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">May 13, 2026</div></div>
       </article>
@@ -4508,9 +4551,9 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">သမားရိုးကျဘဝဆိုတာကြီးက လူငယ်ဘဝမှာ မသောက်ချင်ဆုံး ဆေးခါးကြီးတစ်ခွက်ဖြစ်ခဲ့တာပေါ့။ ဖောက်ထွက်ချင်လွန်းလို့ ကျောက်ဆောင်နံရံတွေကို သွေးအလိမ်းလိမ်းနဲ့ တိုးတိုက်ထွက်ခဲ့တဲ့ ပြတ်သားမှုဟာ လူငယ်ဘဝမှာ ရှိတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ငယ်ရွယ်ခြင်းမှာ ငွေကြေးမရှိပေမယ့် မနက်ဖြန်ဆိုတာ အမြဲရှိနေသေးတယ်။ မိုးကောင်းကင် ဒူးနဲ့ တိုက်ချင်စိတ်ဟာ လတ်ဆတ်နေတယ်။ ထိန်းသိမ်းမရနိုင်လောက်တဲ့ စိတ်လှုပ်ရှားမှုတွေကြုံရင် ကိုယ်ဟာ တုန်ယင်နေမယ်။ ကိုယ်မမှီခဲ့တဲ့ ရထားတွေကို ကိုယ်ထပ်စောင့်နေဦးမယ်။ မရောက်ဖူးတဲ့ မြို့တွေ အကြောင်း စိတ်ကူးယဥ်မယ်။ မခေါ်ရသေးတဲ့ နာမည်တွေဟာ လမ်းဘေးက သစ်ပင်အရိပ်တွေလို ကိုယ့်ကို လက်ယမ်းပြနေခဲ့တယ်။</span>
+          <span class="pl">ငယ်ရွယ်ခြင်းမှာ ငွေကြေးမရှိပေမယ့် မနက်ဖြန်ဆိုတာ အမြဲရှိနေသေးတယ်။ မိုးကောင်းကင် ဒူးနဲ့ တိုက်ချင်စိတ်ဟာ လတ်ဆတ်နေတယ်။ ထိန်းသိမ်းမရနိုင်လောက်တဲ့ စိတ်လှုပ်ရှားမှုတွေကြုံရင် ကိုယ်ဟာ တုန်ယင်နေမယ်။ ကိုယ်မမှီခဲ့တဲ့ ရထားတွေကို ကိုယ်ထပ်စောင့်နေဦးမယ်။ မရောက်ဖူးတဲ့ မြို့တွေ အကြောင်း စိတ်ကူးယဉ်မယ်။ မခေါ်ရသေးတဲ့ နာမည်တွေဟာ လမ်းဘေးက သစ်ပင်အရိပ်တွေလို ကိုယ့်ကို လက်ယမ်းပြနေခဲ့တယ်။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">နာကျင်မှုဆိုတာ ကြယ်ပွင့်တွေလို ကိုယ့်ရင်ဘတ်မှာ လင်းလက်နေလိမ့်မယ်လို့ ယုံကြည်ခဲ့ဖူးတယ်။ မိုးကုတ်စက်ဝိုင်းဆိုတာ ကိုယ်တို့ခြေဖဝါးအောက် ရောက်လာမယ့် လမ်းဆုံးတစ်ခုလို့ပဲ ထင်မှတ်ခဲ့တာပေါ့။ အတွေ့အကြုံတွေက အတွေးကို မွေးဖွားပေးမယ်။ ကိုယ့်ကို မောင်းနှင်နေတဲ့ အတွေးအခေါ်၊ ယုံကြည်မှုတွေဟာ တချိန်မှာ မီးစာကုန် ဆီခမ်းသွားတဲ့အခါ အတွေးအခေါ်အသစ်တွေ ရှင်သန်လာဦးမယ်။ ကြွေကျသွားတဲ့ သစ်ရွက်ခြောက်တွေဆိုတာ မြေဆီလွှာအတွက် အဟာရအသစ်တွေ ဖြစ်လာဖို့ သံသရာတစ်ခု စတင်ခြင်းပါပဲ။</span>
+          <span class="pl">နာကျင်မှုဆိုတာ ကြယ်ပွင့်တွေလို ကိုယ့်ရင်ဘတ်မှာ လင်းလက်နေလိမ့်မယ်လို့ ယုံကြည်ခဲ့ဖူးတယ်။ မိုးကုတ်စက်ဝိုင်းဆိုတာ ကိုယ်တို့ခြေဖဝါးအောက် ရောက်လာမယ့် လမ်းဆုံးတစ်ခုလို့ပဲ ထင်မှတ်ခဲ့တာပေါ့။ အတွေ့အကြုံတွေက အတွေးကို မွေးဖွားပေးမယ်။ ကိုယ့်ကို မောင်းနှင်နေတဲ့ အတွေးအခေါ်၊ ယုံကြည်မှုတွေဟာ တချိန်မှာ မီးစာကုန် ဆီခမ်းသွားတဲ့အခါ အတွေးအခေါ်အသစ်တွေ ရှင်သန်လာဦးမယ်။ ကြွေကျသွားတဲ့ သစ်ရွက်ခြောက်တွေဆိုတာ မြေဆီလွှာအတွက် အာဟာရအသစ်တွေ ဖြစ်လာဖို့ သံသရာတစ်ခု စတင်ခြင်းပါပဲ။</span>
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">တကယ်တော့လည်း နှစ်ကာလတွေဆိုတာ သိပ်ပြီး သွေးအေးတဲ့ ပန်းပုဆရာတစ်ယောက်ပဲလေ။ မျက်နှာပေါ်က အရေးအကြောင်းတွေဟာ သူတို့ ခုတ်ထစ်ထုဆစ်သွားတဲ့ အမှတ်အသားတွေ၊ ဆံပင်ဖြူဖြူတွေဟာ နေ့ရက်တွေရဲ့ ပြာမှုန်တွေပေါ့။ ဇရာဟာ ခန္ဓာကိုယ်ကိုမျှ တိုက်စားခြင်းမဟုတ်၊ နာမ်ကိုပါ တဖြည်းဖြည်း မှိန်ဖျော့လာစေတယ်။</span>
           <span class="gap" aria-hidden="true"></span>
@@ -4520,7 +4563,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
           <span class="gap" aria-hidden="true"></span>
           <span class="pl">ဒါကြောင့်ပဲ ကိုယ့်ကိုယ်ကို ကမ္ဘာမြေရဲ့ အလယ်ဗဟိုလို လည်ပတ်နေမိချိန်တွေရဲ့ အလွန်မှာ​ ကိုယ်ဟာ တစ်ယောက်ယောက်ရဲ့ အမှတ်တရတစ်ခုခုထဲက အမည်ဖော်ပြောစရာမလိုတော့တဲ့ ဖြတ်လျှောက်တစ်ဦးမျှသာ ဖြစ်ကြောင်း ကိုယ်သိရှိသွားတယ် John။ တစ်နေ့သော ညနေတစ်ခုမှာ ကိုယ်အမှတ်မထင် ဖွင့်ဖတ်လိုက်မိတဲ့ စာအုပ်အဟောင်းတစ်အုပ်ထဲက သစ်ရွက်ခြောက်တစ်ရွက်ဟာ ရုတ်တရက်ပြုတ်ကျလာမယ်။ ဒီသစ်ရွက်ခြောက်ရဲ့ နုပျိုမှုကို ကိုယ်မမှတ်မိပေမယ့် ဒီသစ်ရွက်ခြောက်ကလေးဟာ စိမ်းစိုခဲ့ဖူးတယ်ဆိုတာကိုတော့ ကိုယ်အသေအချာသိနေဦးမှာပဲလေ။</span>
           <span class="gap" aria-hidden="true"></span>
-          <span class="pl">ဘီရိုအောက်ဆုံးအံဆွဲမှာ သော့တစ်ချောင်း တွေ့တယ်။ ဘာတံခါးကို ဖွင့်ဖို့လဲဆိုတာ မမှတ်မိတော့ဘူး။ ကြီးရင့်လာခြင်းဟာ သော့တွေ ပိုများလာပြီး တံခါးတွေ နည်းလာတဲ့ သဘောပဲပေါ့ John။ ဒီ့အတွက် မင်းဝမ်းနည်းနေစရာမလိုပါဘူး။ ရင့်ကျက်ခြင်းရဲ့ တစ်ခုသော ညနေမှာ ကိုယ့်အိပ်မက်ဟောင်းတွေကို ကိုယ်တိုင် သင်္ဂြိုဟ်လိုက်ပုံကို ကိုယ့်သွေးနဲ့ရေးဆွဲထားတဲ့ ပန်ချီကားတစ်ချပ်လို ပြန်လည် ခံစားလိုက်ရုံပါပဲ။</span>
+          <span class="pl">ဘီရိုအောက်ဆုံးအံဆွဲမှာ သော့တစ်ချောင်း တွေ့တယ်။ ဘာတံခါးကို ဖွင့်ဖို့လဲဆိုတာ မမှတ်မိတော့ဘူး။ ကြီးရင့်လာခြင်းဟာ သော့တွေ ပိုများလာပြီး တံခါးတွေ နည်းလာတဲ့ သဘောပဲပေါ့ John။ ဒီ့အတွက် မင်းဝမ်းနည်းနေစရာမလိုပါဘူး။ ရင့်ကျက်ခြင်းရဲ့ တစ်ခုသော ညနေမှာ ကိုယ့်အိပ်မက်ဟောင်းတွေကို ကိုယ်တိုင် သင်္ဂြိုဟ်လိုက်ပုံကို ကိုယ့်သွေးနဲ့ရေးဆွဲထားတဲ့ ပန်းချီကားတစ်ချပ်လို ပြန်လည် ခံစားလိုက်ရုံပါပဲ။</span>
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">Jul 9, 2026</div></div>
       </article>
@@ -4975,17 +5018,40 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
   document.addEventListener('keydown', function(ev){
     if(ev.key === 'Escape' && state.active) closeReader(true);
   });
-  /* --- Font size A- / A+ --- */
-  var size = 19;
-  var sizeLabel = document.getElementById('fontSizeLabel');
-  function applySize(){
-    root.style.setProperty('--poem-size', size + 'px');
-    if(sizeLabel) sizeLabel.textContent = size + 'px';
+  /* --- Font size A- / A+ : one step setting shared by the header tools
+     and the reader bar, persisted in localStorage. Steps scale the poem /
+     prose body text only (poem base 19px, prose base 17px). --- */
+  var FS_STEPS = [0.85, 0.95, 1, 1.1, 1.25, 1.4];
+  var FS_DEF = 2;
+  var fsStep = FS_DEF;
+  var storedStep = root.getAttribute('data-fs-step');
+  if(storedStep !== null && storedStep !== ''){
+    var sv = parseInt(storedStep, 10);
+    if(!isNaN(sv) && sv >= 0 && sv < FS_STEPS.length) fsStep = sv;
   }
-  var fm = document.getElementById('fontMinus');
-  var fp = document.getElementById('fontPlus');
-  if(fm) fm.addEventListener('click', function(){ if(size > 16){ size--; applySize(); } });
-  if(fp) fp.addEventListener('click', function(){ if(size < 24){ size++; applySize(); } });
+  var sizeLabel = document.getElementById('fontSizeLabel');
+  var fsMinusBtns = [document.getElementById('fontMinus'), document.getElementById('fsMinus')];
+  var fsPlusBtns = [document.getElementById('fontPlus'), document.getElementById('fsPlus')];
+  var fsResetBtns = [document.getElementById('fsReset')];
+  function applySize(){
+    root.style.setProperty('--fs', FS_STEPS[fsStep]);
+    root.setAttribute('data-fs-step', fsStep);
+    try{ localStorage.setItem('moriarty-font-step', String(fsStep)); }catch(e){}
+    if(sizeLabel) sizeLabel.textContent = Math.round(19 * FS_STEPS[fsStep]) + 'px';
+    fsMinusBtns.forEach(function(b){ if(b) b.disabled = fsStep <= 0; });
+    fsPlusBtns.forEach(function(b){ if(b) b.disabled = fsStep >= FS_STEPS.length - 1; });
+    fsResetBtns.forEach(function(b){ if(b) b.disabled = fsStep === FS_DEF; });
+  }
+  function fsGo(d){
+    var n = fsStep + d;
+    if(n < 0) n = 0;
+    if(n > FS_STEPS.length - 1) n = FS_STEPS.length - 1;
+    if(n !== fsStep){ fsStep = n; applySize(); }
+  }
+  fsMinusBtns.forEach(function(b){ if(b) b.addEventListener('click', function(){ fsGo(-1); }); });
+  fsPlusBtns.forEach(function(b){ if(b) b.addEventListener('click', function(){ fsGo(1); }); });
+  fsResetBtns.forEach(function(b){ if(b) b.addEventListener('click', function(){ fsStep = FS_DEF; applySize(); }); });
+  applySize();
   /* --- Copy poem --- */
   var copyBtn = document.getElementById('copyPoem');
   var copyMsg = document.getElementById('copyMsg');

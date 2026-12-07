@@ -8,7 +8,7 @@
 <title>Moriarty — ကဗျာများ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Noto+Sans+Myanmar:wght@400;500;700&family=Noto+Serif+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff; --surface:#ffffff; --surface2:#f5f5f4; --ink:#26221e; --muted:#6e6a64; --line:#e4e1dc;
@@ -586,6 +586,76 @@ html[data-theme="dark"] .book-photos img{ filter:sepia(.2) saturate(.85) brightn
 html[data-theme="dark"] .folder-card, html[data-theme="dark"] .panel, html[data-theme="dark"] .card{ box-shadow:inset 0 1px 0 rgba(242,183,5,.08) }
 html[data-theme="dark"] .folder-card:hover{ box-shadow:6px 6px 0 var(--mustard) }
 @media print{ body{ background:#fff } body::before{ display:none } }
+</style>
+<style>
+/* === Vintage deepened — Theme 3 light ground, deeper night library ===
+   Light ground moves from pale parchment to aged sepia tan (#E6D3AB, ink
+   #2E2418 ≈ 10.4:1 on the ground, ≈12:1 on cards); dark ground deepens to
+   brown-black #171008 with cream text (≈15:1) and antique-gold hairlines.
+   Headings switch to Noto Serif Myanmar for a printed-book feel; body stays
+   Padauk. Stronger grain, yellowed vignette edges, faint foxing kept at the
+   page margins, away from the reading column. Ornaments: double rules,
+   — ◆ — dividers, corner diamonds on the frontispiece, end mark per poem. */
+:root{
+  --bg:#e6d3ab; --surface:#f1e5c6; --surface2:#e9d8b2; --wash:#eee0ba; --chip:#eee0ba;
+  --ink:#2e2418; --muted:#655331; --line:#c3ab77;
+  --gold:#7d5a00; --mustard-deep:#7d5a00; --grey:#7d6a45;
+  --serif-mm:"Noto Serif Myanmar","Padauk",serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#171008; --surface:#231a10; --surface2:#2a2013; --wash:#2a2013; --chip:#2a2013;
+  --ink:#ede3d0; --muted:#b3a186; --line:#54401f;
+  --gold:#c9a55c; --mustard-deep:#f2b705; --grey:#a08c64;
+  color-scheme:dark;
+}
+/* Aged page: warm bright centre falling to yellowed, darker edges; foxing
+   spots sit only at the outer margins, never under the reading column */
+body{ background-image:
+    radial-gradient(300px 300px at 4% 6%, rgba(150,108,32,.10), transparent 70%),
+    radial-gradient(380px 380px at 97% 30%, rgba(150,108,32,.08), transparent 70%),
+    radial-gradient(340px 340px at 95% 92%, rgba(150,108,32,.09), transparent 70%),
+    radial-gradient(260px 260px at 3% 78%, rgba(150,108,32,.07), transparent 70%),
+    radial-gradient(ellipse 125% 92% at 50% 42%, #eee1bd 0%, #e6d3ab 52%, #d3ba83 88%, #c6a869 100%); }
+html[data-theme="dark"] body{ background-image:
+    radial-gradient(ellipse 125% 92% at 50% 42%, #251a10 0%, #171008 55%, #090502 100%); }
+/* Stronger paper grain */
+body::before{ opacity:.11 }
+html[data-theme="dark"] body::before{ opacity:.06 }
+/* Printed-book headings: Noto Serif Myanmar, no synthesis, no tracking */
+.brand-name,.side-name,.hero-name,.hero-sub,.sec-head h2,.folder-card h3,.panel-head h3,
+.book-card h3,.book-author,.poem-title,.toc-title,.toc-folder-row,.side-toc-folder,
+.author-name,.author-signature,.card h3,.empty h4,.comments h5,.poem-sign .sig,.part-head{
+  font-family:var(--serif-mm); font-synthesis:none; letter-spacing:0 }
+/* Ornament divider — ◆ — under section and chapter headings */
+.sec-head h2::after,.panel-head h3::after{
+  content:"— ◆ —"; display:block; margin-top:10px;
+  font-family:var(--serif-mm); font-size:11px; font-weight:400; color:var(--gold);
+  letter-spacing:.35em; text-indent:.35em }
+/* Double rules between sections, like an old book's part divisions */
+section{ border-bottom:3px double var(--line) }
+/* Contents page: warmer dotted leaders */
+.toc-leader{ border-bottom:2px dotted color-mix(in srgb, var(--gold) 55%, transparent) }
+/* Frontispiece: outer gold rule offset from the double-ruled frame,
+   mustard corner diamonds at the diagonal corners */
+.hero-poster{ outline:1px solid var(--gold); outline-offset:6px }
+.hero-poster::before,.hero-poster::after{ content:""; position:absolute; width:13px; height:13px;
+  background:var(--mustard); border:1.5px solid var(--ink); transform:rotate(45deg); z-index:2 }
+.hero-poster::before{ top:-8px; left:-8px }
+.hero-poster::after{ bottom:-8px; right:-8px }
+.hero-poster img{ filter:sepia(.22) saturate(.9) }
+html[data-theme="dark"] .hero-poster img{ filter:sepia(.34) brightness(.92) contrast(.97) }
+/* End mark at the close of every poem, under the signature */
+.poem-sign::after{ content:"— ◆ —"; display:block; margin-top:18px; text-align:center;
+  font-family:var(--serif-mm); font-size:11px; color:var(--gold); letter-spacing:.35em; text-indent:.35em }
+/* Book and album photos: stronger sepia, deeper into the aged world */
+.book-photos img{ filter:sepia(.34) saturate(.82) contrast(.98) }
+html[data-theme="dark"] .book-photos img{ filter:sepia(.38) saturate(.8) brightness(.92) contrast(.98) }
+.hero-book img{ filter:sepia(.3) saturate(.85) contrast(.98) }
+.album-item img{ filter:sepia(.22) saturate(.88) }
+/* Dark mode: antique-gold hairline under the top bar instead of a cream rule */
+html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
+@media print{ body{ background:#fff } body::before{ display:none } .hero-poster{ outline:none } .hero-poster::before,.hero-poster::after{ display:none } }
 </style>
 </head>
 <body>

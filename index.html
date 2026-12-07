@@ -684,6 +684,25 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
   .fs-btn{ padding:9px 10px; min-width:42px }
 }
 </style>
+<style>
+/* === Folder icons — vintage inline SVG line icons (sprite symbols #ic-*) === */
+:root{ --flower-blue:#46689a }
+html[data-theme="dark"]{ --flower-blue:#93b4dd }
+.ficon{ display:block }
+.sf-icon{ flex:0 0 auto; width:19px; height:19px; display:grid; place-items:center; color:var(--gold) }
+.sf-icon .ficon{ width:19px; height:19px }
+.sf-icon.blue{ color:var(--flower-blue) }
+.side-folder.active .sf-icon{ color:#1b1a17 }
+.side-folder.active .sf-icon.blue{ color:#33567f }
+.stf-icon{ display:inline-grid; place-items:center; width:15px; height:15px; vertical-align:-2px; margin-right:7px; color:var(--gold) }
+.stf-icon .ficon{ width:15px; height:15px }
+.stf-icon.blue{ color:var(--flower-blue) }
+.folder-glyph .ficon{ width:16px; height:16px }
+.folder-glyph .ficon.blue{ color:#33567f }
+.ph-icon{ display:inline-grid; place-items:center; width:34px; height:34px; background:var(--mustard); border:1.5px solid var(--ink); margin-right:12px; vertical-align:-8px }
+.ph-icon .ficon{ width:21px; height:21px; color:#1b1a17 }
+.ph-icon .ficon.blue{ color:#33567f }
+</style>
 <script>
 /* Apply the saved reader font size before first paint, so the page never
    flashes at the wrong size. Steps: 85% · 95% · 100% · 110% · 125% · 140%. */
@@ -698,6 +717,17 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 </head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>
+<!-- Folder icon sprite — vintage line icons, ink outline via currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ic-quill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></g></symbol>
+  <symbol id="ic-book-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></g></symbol>
+  <symbol id="ic-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></g></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g></symbol>
+  <symbol id="ic-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.1"/><ellipse cx="12" cy="6.9" rx="2.5" ry="3.1"/><ellipse cx="12" cy="6.9" rx="2.5" ry="3.1" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.9" rx="2.5" ry="3.1" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.9" rx="2.5" ry="3.1" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.9" rx="2.5" ry="3.1" transform="rotate(288 12 12)"/></g></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></g></symbol>
+  <symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M16.8 2v5l-1.7-1.3-1.7 1.3V2"/></g></symbol>
+  <symbol id="ic-book-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><circle cx="13" cy="9" r="1.4"/><line x1="15.1" y1="9" x2="16.3" y2="9"/><line x1="14.5" y1="10.5" x2="15.3" y2="11.3"/><line x1="13" y1="11.1" x2="13" y2="12.3"/><line x1="11.5" y1="10.5" x2="10.7" y2="11.3"/><line x1="10.9" y1="9" x2="9.7" y2="9"/><line x1="11.5" y1="7.5" x2="10.7" y2="6.7"/><line x1="13" y1="6.9" x2="13" y2="5.7"/><line x1="14.5" y1="7.5" x2="15.3" y2="6.7"/><line x1="9" y1="15.8" x2="17" y2="15.8"/></g></symbol>
+</svg>
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#top"><span class="brand-name">Moriarty<i>.</i></span><span class="brand-sub">ကဗျာ စုစည်းမှု</span></a>
@@ -726,21 +756,21 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
     <div class="side-sec">
       <p class="side-label">Folder များ</p>
       <div class="side-folders">
-        <button type="button" class="side-folder" data-goto="f3"><span class="sf-num">၀၁</span><span class="sf-name">ကဗျာများ</span><span class="sf-count">၄၉</span></button>
-        <button type="button" class="side-folder" data-goto="f4"><span class="sf-num">၀၂</span><span class="sf-name">စကားပြေများ</span><span class="sf-count">၁၅</span></button>
-        <button type="button" class="side-folder" data-goto="f5"><span class="sf-num">၀၃</span><span class="sf-name">Revolutionary poetry and prose</span><span class="sf-count">၁၄</span></button>
-        <button type="button" class="side-folder" data-goto="f6"><span class="sf-num">၀၄</span><span class="sf-name">မျှော်တလင့်လင့် ဖြူ</span><span class="sf-count">၆</span></button>
-        <button type="button" class="side-folder" data-goto="f7"><span class="sf-num">၀၅</span><span class="sf-name">ကြည်ပြာရောင် ပန်းပွင့်များ</span><span class="sf-count">၁</span></button>
-        <button type="button" class="side-folder" data-goto="f8"><span class="sf-num">၀၆</span><span class="sf-name">Conversation with John</span><span class="sf-count">၃</span></button>
-        <button type="button" class="side-folder" data-goto="f9"><span class="sf-num">၀၇</span><span class="sf-name">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</span><span class="sf-count">၀</span></button>
-        <button type="button" class="side-folder" data-goto="f10"><span class="sf-num">၀၈</span><span class="sf-name">နာကျင်နေကြာ</span><span class="sf-count">၀</span></button>
+        <button type="button" class="side-folder" data-goto="f3"><span class="sf-num">၀၁</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-quill"></use></svg></span><span class="sf-name">ကဗျာများ</span><span class="sf-count">၄၉</span></button>
+        <button type="button" class="side-folder" data-goto="f4"><span class="sf-num">၀၂</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-open"></use></svg></span><span class="sf-name">စကားပြေများ</span><span class="sf-count">၁၅</span></button>
+        <button type="button" class="side-folder" data-goto="f5"><span class="sf-num">၀၃</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-flag"></use></svg></span><span class="sf-name">Revolutionary poetry and prose</span><span class="sf-count">၁၄</span></button>
+        <button type="button" class="side-folder" data-goto="f6"><span class="sf-num">၀၄</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg></span><span class="sf-name">မျှော်တလင့်လင့် ဖြူ</span><span class="sf-count">၆</span></button>
+        <button type="button" class="side-folder" data-goto="f7"><span class="sf-num">၀၅</span><span class="sf-icon blue" aria-hidden="true"><svg class="ficon blue" aria-hidden="true" focusable="false"><use href="#ic-flower"></use></svg></span><span class="sf-name">ကြည်ပြာရောင် ပန်းပွင့်များ</span><span class="sf-count">၁</span></button>
+        <button type="button" class="side-folder" data-goto="f8"><span class="sf-num">၀၆</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg></span><span class="sf-name">Conversation with John</span><span class="sf-count">၃</span></button>
+        <button type="button" class="side-folder" data-goto="f9"><span class="sf-num">၀၇</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book"></use></svg></span><span class="sf-name">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</span><span class="sf-count">၀</span></button>
+        <button type="button" class="side-folder" data-goto="f10"><span class="sf-num">၀၈</span><span class="sf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-sun"></use></svg></span><span class="sf-name">နာကျင်နေကြာ</span><span class="sf-count">၀</span></button>
       </div>
     </div>
 
     <div class="side-sec">
       <p class="side-label">မာတိကာ</p>
       <div class="side-toc-group">
-        <p class="side-toc-folder">ကဗျာများ</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-quill"></use></svg></span>ကဗျာများ</p>
         <ul class="side-toc-list">
           <li>          <li><a href="#collection" class="side-toc-link" data-side-folder="f3" data-side-index="0">နစ်ကာလများ</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f3" data-side-index="1">ငြိမ်သက်ခြင်းရဲ့ဖိအားမှာ ပေါက်ကွဲထွက်သွားတဲ့ နာမ်</a></li>
@@ -794,7 +824,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         </ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">စကားပြေများ</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-open"></use></svg></span>စကားပြေများ</p>
         <ul class="side-toc-list">
           <li>          <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="0">မျှော်လင့်ချက်လား သတ္တိလား။</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f4" data-side-index="1">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင်</a></li>
@@ -814,7 +844,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         </ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">Revolutionary poetry and prose</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-flag"></use></svg></span>Revolutionary poetry and prose</p>
         <ul class="side-toc-list">
           <li>          <li><a href="#collection" class="side-toc-link" data-side-folder="f5" data-side-index="0">D-Days</a></li>
 <a href="#collection" class="side-toc-link" data-side-folder="f5" data-side-index="1">သံချေးတက်နေ့စွဲများမှာ ငါတို့ ဆက်ရှိနေဆဲ</a></li>
@@ -833,7 +863,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         </ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">မျှော်တလင့်လင့် ဖြူ</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg></span>မျှော်တလင့်လင့် ဖြူ</p>
         <ul class="side-toc-list">
           <li><a href="#collection" class="side-toc-link" data-side-folder="f6" data-side-index="0">မျှော်တလင့်လင့် ဖြူ (၁)</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f6" data-side-index="1">မျှော်တလင့်လင့် ဖြူ (2)</a></li>
@@ -844,13 +874,13 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         </ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">ကြည်ပြာရောင် ပန်းပွင့်များ</p>
+        <p class="side-toc-folder"><span class="stf-icon blue" aria-hidden="true"><svg class="ficon blue" aria-hidden="true" focusable="false"><use href="#ic-flower"></use></svg></span>ကြည်ပြာရောင် ပန်းပွင့်များ</p>
         <ul class="side-toc-list">
           <li><a href="#collection" class="side-toc-link" data-side-folder="f7" data-side-index="0">ကြည်ပြာရောင် ပန်းပွင့်များ</a></li>
         </ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">Conversation with John</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg></span>Conversation with John</p>
         <ul class="side-toc-list">
           <li><a href="#collection" class="side-toc-link" data-side-folder="f8" data-side-index="0">Conversation with John</a></li>
           <li><a href="#collection" class="side-toc-link" data-side-folder="f8" data-side-index="1">ဆက်လက်ကုန်လွန်နေဆဲ နှစ်ကာလတွေ၊ခြေရာတွေ။</a></li>
@@ -858,11 +888,11 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
         </ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book"></use></svg></span>မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</p>
         <ul class="side-toc-list"></ul>
       </div>
       <div class="side-toc-group">
-        <p class="side-toc-folder">နာကျင်နေကြာ</p>
+        <p class="side-toc-folder"><span class="stf-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-sun"></use></svg></span>နာကျင်နေကြာ</p>
         <ul class="side-toc-list"></ul>
       </div>
       <a class="side-more" href="#toc">မာတိကာ အပြည့် ကြည့်ရန် →</a>
@@ -927,35 +957,35 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="folder-grid" role="list">
       <button class="folder-card" data-goto="f3" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">●</span><div class="folder-top"><h3>ကဗျာများ</h3><span class="folder-count">ကဗျာ ၄၉ ပုဒ်</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-quill"></use></svg></span><div class="folder-top"><h3>ကဗျာများ</h3><span class="folder-count">ကဗျာ ၄၉ ပုဒ်</span></div>
       </button>
 
       <button class="folder-card" data-goto="f5" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">■</span><div class="folder-top"><h3>Revolutionary poetry and prose</h3><span class="folder-count">စာမူ ၁၄ ပုဒ်</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-flag"></use></svg></span><div class="folder-top"><h3>Revolutionary poetry and prose</h3><span class="folder-count">စာမူ ၁၄ ပုဒ်</span></div>
       </button>
 
       <button class="folder-card" data-goto="f4" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">▲</span><div class="folder-top"><h3>စကားပြေများ</h3><span class="folder-count">စကားပြေ ၁၅ ပုဒ်</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-open"></use></svg></span><div class="folder-top"><h3>စကားပြေများ</h3><span class="folder-count">စကားပြေ ၁၅ ပုဒ်</span></div>
       </button>
 
       <button class="folder-card" data-goto="f6" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">●</span><div class="folder-top"><h3>မျှော်တလင့်လင့် ဖြူ</h3><span class="folder-count">ကဗျာ ၆ ပုဒ်</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg></span><div class="folder-top"><h3>မျှော်တလင့်လင့် ဖြူ</h3><span class="folder-count">ကဗျာ ၆ ပုဒ်</span></div>
       </button>
 
       <button class="folder-card" data-goto="f7" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">◆</span><div class="folder-top"><h3>ကြည်ပြာရောင် ပန်းပွင့်များ</h3><span class="folder-count">ကဗျာ ၁ ပုဒ်</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon blue" aria-hidden="true" focusable="false"><use href="#ic-flower"></use></svg></span><div class="folder-top"><h3>ကြည်ပြာရောင် ပန်းပွင့်များ</h3><span class="folder-count">ကဗျာ ၁ ပုဒ်</span></div>
       </button>
 
       <button class="folder-card" data-goto="f8" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">■</span><div class="folder-top"><h3>Conversation with John</h3><span class="folder-count">စာမူ ၃ ပုဒ်</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg></span><div class="folder-top"><h3>Conversation with John</h3><span class="folder-count">စာမူ ၃ ပုဒ်</span></div>
       </button>
 
       <button class="folder-card" data-goto="f9" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">■</span><div class="folder-top"><h3>မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</h3><span class="folder-count">ဓာတ်ပုံ ၂ ပုံ</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book"></use></svg></span><div class="folder-top"><h3>မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</h3><span class="folder-count">ဓာတ်ပုံ ၂ ပုံ</span></div>
       </button>
 
       <button class="folder-card" data-goto="f10" role="listitem">
-        <span class="folder-glyph" aria-hidden="true">◆</span><div class="folder-top"><h3>နာကျင်နေကြာ</h3><span class="folder-count">ဓာတ်ပုံ ၃ ပုံ</span></div>
+        <span class="folder-glyph" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-sun"></use></svg></span><div class="folder-top"><h3>နာကျင်နေကြာ</h3><span class="folder-count">ဓာတ်ပုံ ၃ ပုံ</span></div>
       </button>
     </div>
   </section>
@@ -1195,7 +1225,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel" data-panel="f3">
       <div class="panel-head">
-        <h3 class="serif">ကဗျာများ</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-quill"></use></svg></span>ကဗျာများ</h3>
         <p>Folder ၀၁ — Moriarty</p>
       </div>
       <article class="poem-article" id="poem-nit-kala-myar">
@@ -3072,7 +3102,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f4">
       <div class="panel-head">
-        <h3 class="serif">စကားပြေများ</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-open"></use></svg></span>စကားပြေများ</h3>
         <p>Folder ၀၂ — Moriarty</p>
       </div>
       <article class="poem-article" id="prose-myaw-lint-chet-lar-thatti-lar">
@@ -3424,7 +3454,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f5">
       <div class="panel-head">
-        <h3 class="serif">Revolutionary poetry and prose</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-flag"></use></svg></span>Revolutionary poetry and prose</h3>
         <p>Folder ၀၃ — #Moriarty</p>
       </div>
       <article class="poem-article" id="poem-d-days">
@@ -4189,7 +4219,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f6">
       <div class="panel-head">
-        <h3 class="serif">မျှော်တလင့်လင့် ဖြူ</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-moon"></use></svg></span>မျှော်တလင့်လင့် ဖြူ</h3>
         <p>Folder ၀၄ — Moriarty · ကဗျာ အတွဲ အပိုင်း (၁)–(၆)</p>
       </div>
       <article class="poem-article" id="poem-hmyaw-ta-lint-lint-phyu-1">
@@ -4389,7 +4419,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f7">
       <div class="panel-head">
-        <h3 class="serif">ကြည်ပြာရောင် ပန်းပွင့်များ</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon blue" aria-hidden="true" focusable="false"><use href="#ic-flower"></use></svg></span>ကြည်ပြာရောင် ပန်းပွင့်များ</h3>
         <p>Folder ၀၅ — Moriarty</p>
       </div>
       <article class="poem-article" id="poem-kyi-pyar-yaung-pan-pwint-myar">
@@ -4511,7 +4541,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f8">
       <div class="panel-head">
-        <h3 class="serif">Conversation with John</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg></span>Conversation with John</h3>
         <p>Folder ၀၆ — Moriarty</p>
       </div>
       <article class="poem-article prose-piece" id="prose-conversation-with-john">
@@ -4617,7 +4647,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f9">
       <div class="panel-head">
-        <h3 class="serif">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book"></use></svg></span>မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</h3>
         <p>Folder ၀၇ — ထုတ်ဝေဖူးသော စာအုပ် · ဓာတ်ပုံ ၂ ပုံ</p>
       </div>
       <div style="padding:20px 24px 4px">
@@ -4634,7 +4664,7 @@ html[data-theme="dark"] .topbar{ border-bottom:1px solid var(--line) }
 
     <div class="panel hidden" data-panel="f10">
       <div class="panel-head">
-        <h3 class="serif">နာကျင်နေကြာ</h3>
+        <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-sun"></use></svg></span>နာကျင်နေကြာ</h3>
         <p>Folder ၀၈ — ထုတ်ဝေဖူးသော စာအုပ် · ဓာတ်ပုံ ၃ ပုံ</p>
       </div>
       <div style="padding:20px 24px 4px">

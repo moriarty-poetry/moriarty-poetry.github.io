@@ -534,6 +534,59 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
 .footer-yt:hover{ background:var(--mustard); color:#1b1a17 }
 @media(max-width:640px){ .hero-poster{ max-width:340px } }
 </style>
+<style>
+/* === Vintage — စာအုပ်ဟောင်း (Light Parchment) + ညကျောင်းတော် (Dark Vintage) ===
+   Palette & texture swap only. Light: parchment #F4ECD8, warm brown-black ink
+   #2E2418 (12.9:1 on the ground), mustard #f2b705 kept, paper grain + yellowed
+   edges, hero mounted as a book frontispiece plate. Dark: warm near-black
+   #211A14, aged-cream text #EDE3D0 (13.5:1), mustard glowing as candlelight,
+   antique-gold hairlines. Padauk and the 2px ink outlines stay. */
+:root{
+  --bg:#f4ecd8; --surface:#fbf6e9; --surface2:#efe3c6; --wash:#f0e4c4; --chip:#f0e4c4;
+  --ink:#2e2418; --muted:#6e5d43; --line:#d8c69c;
+  --accent:#2e2418; --accent-ink:#2e2418; --gold:#8a6400;
+  --mustard:#f2b705; --mustard-deep:#8a6400; --grey:#8a7a5c;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#211a14; --surface:#2c231b; --surface2:#33281d; --wash:#2c231b; --chip:#33281d;
+  --ink:#ede3d0; --muted:#b3a186; --line:#4a3b28;
+  --accent:#ede3d0; --accent-ink:#ede3d0; --gold:#c9a55c;
+  --mustard:#f2b705; --mustard-deep:#e0a800; --grey:#a89a7e;
+  color-scheme:dark;
+}
+/* Aged page: brighter warm centre, yellower darker edges, faint foxing at the margins */
+body{ background-color:var(--bg); background-size:auto;
+  background-image:
+    radial-gradient(340px 340px at 6% 10%, rgba(166,124,44,.055), transparent 70%),
+    radial-gradient(420px 420px at 96% 88%, rgba(166,124,44,.05), transparent 70%),
+    radial-gradient(130% 95% at 50% 0%, #f9f2df 0%, #f4ecd8 55%, #e9d9b1 100%);
+  background-attachment:fixed; }
+html[data-theme="dark"] body{
+  background-image:radial-gradient(130% 95% at 50% 0%, #2b2118 0%, #211a14 55%, #150f09 100%); }
+/* Paper grain over the whole page (SVG fractal noise, no image request) */
+body::before{ content:""; position:fixed; inset:0; z-index:500; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.8 0.8 0.8 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply; opacity:.07; }
+html[data-theme="dark"] body::before{ mix-blend-mode:screen; filter:invert(1); opacity:.05 }
+/* Hero as a book frontispiece: print mounted on a parchment plate, double-ruled frame, caption below a hairline */
+.hero-poster{ background:var(--surface); border:2px solid var(--ink); padding:18px 18px 8px;
+  box-shadow:inset 0 0 0 1px var(--surface), inset 0 0 0 4px var(--line) }
+.hero-poster .poster-block{ display:none }
+.hero-poster img{ border:1px solid var(--ink); background:var(--surface) }
+.hero-poster figcaption{ border-top:1px solid var(--line); margin-top:12px; padding:10px 0 8px }
+html[data-theme="dark"] .hero-poster img{ filter:sepia(.28) brightness(.93) contrast(.97) }
+/* Photos sit in the same aged world: gentle sepia, album prints on parchment mounts */
+.book-photos img{ filter:sepia(.16) saturate(.88) contrast(.97) }
+html[data-theme="dark"] .book-photos img{ filter:sepia(.2) saturate(.85) brightness(.94) }
+.album-item{ background:var(--surface) }
+.lb-img{ border-color:#f4ecd8 }
+.geo-mini .cir{ background:var(--ink) }
+/* Dark mode: a whisper of candlelight along the top edge of cards and panels */
+html[data-theme="dark"] .folder-card, html[data-theme="dark"] .panel, html[data-theme="dark"] .card{ box-shadow:inset 0 1px 0 rgba(242,183,5,.08) }
+html[data-theme="dark"] .folder-card:hover{ box-shadow:6px 6px 0 var(--mustard) }
+@media print{ body{ background:#fff } body::before{ display:none } }
+</style>
 </head>
 <body>
 <div id="readProgress" aria-hidden="true"></div>

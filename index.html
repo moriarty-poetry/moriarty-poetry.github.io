@@ -536,7 +536,6 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
   <div class="wrap topbar-in">
     <a class="brand" href="#top"><span class="brand-name">Moriarty<i>.</i></span><span class="brand-sub">ကဗျာ စုစည်းမှု</span></a>
     <nav class="nav" aria-label="Folder များ">
-      <a href="#album">ဓာတ်ပုံ အယ်လ်ဘမ်</a>
       <a href="#folders">Folder များ</a>
       <a href="#toc">မာတိကာ</a>
       <a href="#collection">စုစည်းမှု</a>
@@ -551,7 +550,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
   <aside class="sidebar" aria-label="Sidebar — Folder နှင့် မာတိကာ">
     <a class="side-name" href="#top">Moriarty<i>.</i></a>
     <p class="side-sub">ကဗျာ စုစည်းမှု</p>
-    <p class="side-meta">Folder <b>၆</b> ခု · စာမူ <b>၈၈</b> ပုဒ် · စာအုပ် <b>၂</b> အုပ်</p>
+    <p class="side-meta">Folder <b>၈</b> ခု · စာမူ <b>၈၈</b> ပုဒ်</p>
 
     <div class="side-sec">
       <p class="side-label">Folder များ</p>
@@ -562,6 +561,8 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
         <button type="button" class="side-folder" data-goto="f6"><span class="sf-num">၀၄</span><span class="sf-name">မျှော်တလင့်လင့် ဖြူ</span><span class="sf-count">၆</span></button>
         <button type="button" class="side-folder" data-goto="f7"><span class="sf-num">၀၅</span><span class="sf-name">ကြည်ပြာရောင် ပန်းပွင့်များ</span><span class="sf-count">၁</span></button>
         <button type="button" class="side-folder" data-goto="f8"><span class="sf-num">၀၆</span><span class="sf-name">Conversation with John</span><span class="sf-count">၃</span></button>
+        <button type="button" class="side-folder" data-goto="f9"><span class="sf-num">၀၇</span><span class="sf-name">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</span><span class="sf-count">၀</span></button>
+        <button type="button" class="side-folder" data-goto="f10"><span class="sf-num">၀၈</span><span class="sf-name">နာကျင်နေကြာ</span><span class="sf-count">၀</span></button>
       </div>
     </div>
 
@@ -685,13 +686,20 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
           <li><a href="#collection" class="side-toc-link" data-side-folder="f8" data-side-index="2">a mosaic of memories</a></li>
         </ul>
       </div>
+      <div class="side-toc-group">
+        <p class="side-toc-folder">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</p>
+        <ul class="side-toc-list"></ul>
+      </div>
+      <div class="side-toc-group">
+        <p class="side-toc-folder">နာကျင်နေကြာ</p>
+        <ul class="side-toc-list"></ul>
+      </div>
       <a class="side-more" href="#toc">မာတိကာ အပြည့် ကြည့်ရန် →</a>
     </div>
 
     <div class="side-sec">
       <p class="side-label">လင့်များ</p>
       <nav class="side-links" aria-label="Sidebar လင့်များ">
-        <a href="#album">ဓာတ်ပုံ အယ်လ်ဘမ်</a>
         <a href="#toc">မာတိကာ</a>
         <a href="#collection">စုစည်းမှု</a>
         <a href="#about">စာရေးသူ</a>
@@ -718,16 +726,6 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
       <span class="pl">ကိုယ်မင်းကို စောင့်မျှော်ခဲ့ရတာ အပူချိန်ဘယ်လောက်</span>
       <cite>— <b>«ပြန်ဆုံခြင်း»</b> မှ · May 9, 2024</cite>
     </blockquote>
-    <div class="hero-books">
-      <a class="hero-book" href="#album">
-        <img src="assets/book-unsaid-1.jpg" alt="မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ စာအုပ် မျက်နှာဖုံး">
-        <span>မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</span>
-      </a>
-      <a class="hero-book" href="#album">
-        <img src="assets/book-nakayin-1.jpg" alt="နာကျင်နေကြာ စာအုပ် မျက်နှာဖုံး">
-        <span>နာကျင်နေကြာ</span>
-      </a>
-    </div>
     <div class="hero-actions">
       <a class="btn" href="#collection">ဖတ်ရန် ↓</a>
       <a class="btn secondary" href="#toc">မာတိကာ</a>
@@ -743,7 +741,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
         <li><a href="#collection" class="start-link" data-side-folder="f4" data-side-index="8">ပြန်ဆုံချင်တဲ့အကြောင်းပြချက်များ</a></li>
       </ol>
     </div>
-    <p class="hero-meta">Folder <b>၆</b> ခု · စာမူ <b>၈၈</b> ပုဒ် · ထုတ်ဝေဖူးသော စာအုပ် <b>၂</b> အုပ်</p>
+    <p class="hero-meta">Folder <b>၈</b> ခု · စာမူ <b>၈၈</b> ပုဒ်</p>
   </div>
 
   <!-- FOLDERS -->
@@ -752,7 +750,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
       <div>
         <h2>Folder များ</h2>
       </div>
-      <span class="count-note">စုစုပေါင်း Folder ၆ ခု</span>
+      <span class="count-note">စုစုပေါင်း Folder ၈ ခု</span>
     </div>
 
     <div class="folder-grid" role="list">
@@ -779,6 +777,14 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
       <button class="folder-card" data-goto="f8" role="listitem">
         <span class="folder-glyph" aria-hidden="true">■</span><div class="folder-top"><h3>Conversation with John</h3><span class="folder-count">စာမူ ၃ ပုဒ်</span></div>
       </button>
+
+      <button class="folder-card" data-goto="f9" role="listitem">
+        <span class="folder-glyph" aria-hidden="true">■</span><div class="folder-top"><h3>မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</h3><span class="folder-count">ဓာတ်ပုံ ၂ ပုံ</span></div>
+      </button>
+
+      <button class="folder-card" data-goto="f10" role="listitem">
+        <span class="folder-glyph" aria-hidden="true">◆</span><div class="folder-top"><h3>နာကျင်နေကြာ</h3><span class="folder-count">ဓာတ်ပုံ ၃ ပုံ</span></div>
+      </button>
     </div>
   </section>
 
@@ -788,7 +794,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
       <div>
         <h2>မာတိကာ</h2>
       </div>
-      <span class="count-note">Folder ၆ ခု · စာမူ ၈၈ ပုဒ်</span>
+      <span class="count-note">Folder ၈ ခု · စာမူ ၈၈ ပုဒ်</span>
     </div>
 
     <div class="search-row" style="margin-bottom:16px">
@@ -953,6 +959,26 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
           <li><a class="toc-item-link" href="#collection" data-goto="f8">a mosaic of memories</a><span class="toc-leader" aria-hidden="true"></span><span>Moriarty</span></li>
         </ul>
       </div>
+      <div class="toc-folder" data-toc-folder="f9">
+        <button class="toc-folder-row" data-goto="f9" aria-label="မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ folder ဖွင့်ရန်">
+          <span class="toc-num">၀၇</span>
+          <span class="toc-title">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</span>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-count">ဓာတ်ပုံ ၂ ပုံ</span>
+          <span class="toc-arrow">ဖွင့်ရန် →</span>
+        </button>
+        <ul class="toc-items"></ul>
+      </div>
+      <div class="toc-folder" data-toc-folder="f10">
+        <button class="toc-folder-row" data-goto="f10" aria-label="နာကျင်နေကြာ folder ဖွင့်ရန်">
+          <span class="toc-num">၀၈</span>
+          <span class="toc-title">နာကျင်နေကြာ</span>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-count">ဓာတ်ပုံ ၃ ပုံ</span>
+          <span class="toc-arrow">ဖွင့်ရန် →</span>
+        </button>
+        <ul class="toc-items"></ul>
+      </div>
     </div>
 
     <p id="tocNoResult" class="hidden" style="margin-top:14px;color:var(--muted);font-size:12px">ရှာတဲ့ စာသားနဲ့ ကိုက်တဲ့ folder သို့မဟုတ် စာမူ မတွေ့ပါ။</p>
@@ -991,6 +1017,8 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
       <button class="tab" data-tab="f6">မျှော်တလင့်လင့် ဖြူ <small>၆</small></button>
       <button class="tab" data-tab="f7">ကြည်ပြာရောင် ပန်းပွင့်များ <small>၁</small></button>
       <button class="tab" data-tab="f8">Conversation with John <small>၃</small></button>
+      <button class="tab" data-tab="f9">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ <small>၀</small></button>
+      <button class="tab" data-tab="f10">နာကျင်နေကြာ <small>၀</small></button>
     </div>
 
     <div class="panel" data-panel="f3">
@@ -4415,6 +4443,41 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
       </article>
     </div>
 
+    <div class="panel hidden" data-panel="f9">
+      <div class="panel-head">
+        <h3 class="serif">မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ</h3>
+        <p>Folder ၀၇ — ထုတ်ဝေဖူးသော စာအုပ် · ဓာတ်ပုံ ၂ ပုံ</p>
+      </div>
+      <div style="padding:20px 24px 4px">
+        <div class="album-grid">
+          <figure class="album-item"><button type="button" class="album-open" data-full="assets/book-unsaid-1.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/book-unsaid-1.jpg" alt="စာအုပ်နှင့် အဝါရောင် ပန်းများ" loading="lazy"></button></figure>
+          <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-unsaid-clock.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-unsaid-clock.jpg" alt="စာအုပ်၊ နာရီ၊ အနီရောင် ပန်းများနှင့် ထင်းရှူးသီး" loading="lazy"></button></figure>
+        </div>
+      </div>
+      <div class="empty">
+        <h4>စာမူ မရှိသေးပါ</h4>
+        <p>ဒီ စာအုပ်ထဲက စာမူတွေ မကြာမီ ဒီ Folder ထဲမှာ ဖတ်နိုင်ပါမယ်။</p>
+      </div>
+    </div>
+
+    <div class="panel hidden" data-panel="f10">
+      <div class="panel-head">
+        <h3 class="serif">နာကျင်နေကြာ</h3>
+        <p>Folder ၀၈ — ထုတ်ဝေဖူးသော စာအုပ် · ဓာတ်ပုံ ၃ ပုံ</p>
+      </div>
+      <div style="padding:20px 24px 4px">
+        <div class="album-grid">
+          <figure class="album-item"><button type="button" class="album-open" data-full="assets/book-nakayin-1.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/book-nakayin-1.jpg" alt="နာကျင်နေကြာ စာအုပ် ဖွင့်ထားပုံ" loading="lazy"></button></figure>
+          <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-nakayin-glasses.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-nakayin-glasses.jpg" alt="နာကျင်နေကြာ စာအုပ်၊ နေကြာပန်း ကတ်နှင့် မျက်မှန်" loading="lazy"></button></figure>
+          <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-sunflower-cover.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-sunflower-cover.jpg" alt="နာကျင်နေကြာ နေကြာပန်း မျက်နှာဖုံး" loading="lazy"></button></figure>
+        </div>
+      </div>
+      <div class="empty">
+        <h4>စာမူ မရှိသေးပါ</h4>
+        <p>ဒီ စာအုပ်ထဲက စာမူတွေ မကြာမီ ဒီ Folder ထဲမှာ ဖတ်နိုင်ပါမယ်။</p>
+      </div>
+    </div>
+
     <nav class="page-turn" id="pageTurn" aria-label="ကဗျာ အသွားအလာ">
       <button type="button" class="pt-btn" id="ptPrev">← <span class="pt-label" id="ptPrevLabel">အရင်ကဗျာ</span></button>
       <a class="pt-toc" href="#toc" id="ptToc">မာတိကာ</a>
@@ -4422,22 +4485,6 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
     </nav>
 
     <p id="noResult" class="hidden" style="margin-top:14px;color:var(--muted);font-size:12px">ရှာတဲ့ နာမည်နဲ့ ကိုက်တဲ့ folder မတွေ့ပါ။</p>
-  </section>
-
-  <!-- PHOTO ALBUM -->
-  <section id="album">
-    <div class="sec-head">
-      <div><h2>ဓာတ်ပုံ အယ်လ်ဘမ်</h2></div>
-      <span class="count-note">စာအုပ်ဓာတ်ပုံ ၆ ပုံ</span>
-    </div>
-    <div class="album-grid">
-      <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-whisper.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-whisper.jpg" alt="Whisper of The Dead Sea လက်ရေးပုံဆွဲ" loading="lazy"></button></figure>
-      <figure class="album-item"><button type="button" class="album-open" data-full="assets/book-unsaid-1.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/book-unsaid-1.jpg" alt="စာအုပ်နှင့် အဝါရောင် ပန်းများ" loading="lazy"></button></figure>
-      <figure class="album-item"><button type="button" class="album-open" data-full="assets/book-nakayin-1.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/book-nakayin-1.jpg" alt="နာကျင်နေကြာ စာအုပ် ဖွင့်ထားပုံ" loading="lazy"></button></figure>
-      <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-nakayin-glasses.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-nakayin-glasses.jpg" alt="နာကျင်နေကြာ စာအုပ်၊ နေကြာပန်း ကတ်နှင့် မျက်မှန်" loading="lazy"></button></figure>
-      <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-unsaid-clock.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-unsaid-clock.jpg" alt="စာအုပ်၊ နာရီ၊ အနီရောင် ပန်းများနှင့် ထင်းရှူးသီး" loading="lazy"></button></figure>
-      <figure class="album-item"><button type="button" class="album-open" data-full="assets/album-sunflower-cover.jpg" aria-label="ပုံ အကြီးကြည့်ရန်"><img src="assets/album-sunflower-cover.jpg" alt="နာကျင်နေကြာ နေကြာပန်း မျက်နှာဖုံး" loading="lazy"></button></figure>
-    </div>
   </section>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ဓာတ်ပုံ အကြီးပြ">
@@ -4474,7 +4521,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
   <footer class="site-footer">
     <div class="footer-in">
       <span><strong style="color:var(--ink)">Moriarty</strong> — ကဗျာ စုစည်းမှု</span>
-      <span>Folder ၆ ခု — ကဗျာများ · စကားပြေများ · Revolutionary poetry and prose · မျှော်တလင့်လင့် ဖြူ · ကြည်ပြာရောင် ပန်းပွင့်များ · Conversation with John</span>
+      <span>Folder ၈ ခု — ကဗျာများ · စကားပြေများ · Revolutionary poetry and prose · မျှော်တလင့်လင့် ဖြူ · ကြည်ပြာရောင် ပန်းပွင့်များ · Conversation with John · မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ · နာကျင်နေကြာ</span>
     </div>
   </footer>
   </div>
@@ -4501,7 +4548,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
   // Folder search — filters folder cards + tabs visibility hint
   var search = document.getElementById('folderSearch');
   var cards = document.querySelectorAll('.folder-card');
-  var folderNames = {f3:'ကဗျာများ', f4:'စကားပြေများ', f5:'Revolutionary poetry and prose', f6:'မျှော်တလင့်လင့် ဖြူ', f7:'ကြည်ပြာရောင် ပန်းပွင့်များ', f8:'Conversation with John'};
+  var folderNames = {f3:'ကဗျာများ', f4:'စကားပြေများ', f5:'Revolutionary poetry and prose', f6:'မျှော်တလင့်လင့် ဖြူ', f7:'ကြည်ပြာရောင် ပန်းပွင့်များ', f8:'Conversation with John', f9:'မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ', f10:'နာကျင်နေကြာ'};
   var noResult = document.getElementById('noResult');
   if(search){
     search.addEventListener('input', function(){
@@ -4887,7 +4934,7 @@ html[data-theme="dark"] .album-item{ background:var(--surface) }
   var MM=['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
   function mm(n){ return String(n).split('').map(function(c){ return MM[+c] || c; }).join(''); }
   /* --- Source line under each piece --- */
-  var FOLDERS={f3:'ကဗျာများ',f4:'စကားပြေများ',f5:'Revolutionary poetry and prose',f6:'မျှော်တလင့်လင့် ဖြူ',f7:'ကြည်ပြာရောင် ပန်းပွင့်များ',f8:'Conversation with John'};
+  var FOLDERS={f3:'ကဗျာများ',f4:'စကားပြေများ',f5:'Revolutionary poetry and prose',f6:'မျှော်တလင့်လင့် ဖြူ',f7:'ကြည်ပြာရောင် ပန်းပွင့်များ',f8:'Conversation with John',f9:'မပြောဖြစ်တဲ့ အကြောင်းအရာတွေ',f10:'နာကျင်နေကြာ'};
   document.querySelectorAll('.poem-article').forEach(function(art){
     if(art.querySelector('.poem-source')) return;
     var panel=art.closest('[data-panel]');

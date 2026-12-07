@@ -6,6 +6,22 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>Moriarty — ကဗျာများ</title>
+<meta name="description" content="Moriarty ၏ ကဗျာနှင့် စကားပြေ စုစည်းမှု — ကဗျာ၊ စကားပြေ၊ တော်လှန်ရေးကာလ အမှတ်တရများနှင့် John ထံ ပေးစာများ၊ စာမူ ၈၈ ပုဒ်။ Burmese poetry and prose by Moriarty — 88 poems, prose pieces, revolutionary-era memories and letters.">
+<link rel="canonical" href="https://moriarty-poetry.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moriarty — ကဗျာ စုစည်းမှု">
+<meta property="og:title" content="Moriarty — ကဗျာနှင့် စကားပြေ စုစည်းမှု">
+<meta property="og:description" content="Moriarty ၏ ကဗျာနှင့် စကားပြေ စုစည်းမှု — စာမူ ၈၈ ပုဒ်။ Burmese poetry and prose by Moriarty.">
+<meta property="og:url" content="https://moriarty-poetry.github.io/">
+<meta property="og:image" content="https://moriarty-poetry.github.io/assets/hero-poet-window.jpg">
+<meta property="og:locale" content="my_MM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moriarty — ကဗျာနှင့် စကားပြေ စုစည်းမှု">
+<meta name="twitter:description" content="Moriarty ၏ ကဗျာနှင့် စကားပြေ စုစည်းမှု — စာမူ ၈၈ ပုဒ်။ Burmese poetry and prose by Moriarty.">
+<meta name="twitter:image" content="https://moriarty-poetry.github.io/assets/hero-poet-window.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Moriarty — ကဗျာ စုစည်းမှု","alternateName":"Moriarty Poetry and Prose","url":"https://moriarty-poetry.github.io/","inLanguage":"my","author":{"@id":"https://moriarty-poetry.github.io/#moriarty"}},{"@type":"Person","@id":"https://moriarty-poetry.github.io/#moriarty","name":"Moriarty","url":"https://moriarty-poetry.github.io/","jobTitle":"Poet","sameAs":["https://www.youtube.com/@MoriartyPoetry"]}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Noto+Sans+Myanmar:wght@400;500;700&family=Noto+Serif+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
@@ -703,6 +719,39 @@ html[data-theme="dark"]{ --flower-blue:#93b4dd }
 .ph-icon .ficon{ width:21px; height:21px; color:#1b1a17 }
 .ph-icon .ficon.blue{ color:#33567f }
 </style>
+<style>
+/* === Daily poem · audio player · quote card (2026-12-07 additions) === */
+.daily-box{ background:var(--surface2); border:2px solid var(--ink); padding:24px 26px; position:relative }
+.daily-label{ display:inline-block; background:var(--mustard); color:#1b1a17; border:1.5px solid var(--ink);
+  font-weight:700; font-size:12px; padding:3px 12px; margin-bottom:14px }
+.daily-title{ font-family:"Noto Serif Myanmar","Padauk",serif; font-weight:700; font-size:clamp(18px,3vw,24px);
+  line-height:1.6; margin:0 0 10px }
+.daily-excerpt{ font-family:"Noto Serif Myanmar","Padauk",serif; font-size:calc(15.5px * var(--fs,1)); line-height:2.05; margin:0 0 18px; white-space:pre-line }
+.audio-box{ border:1.5px solid var(--ink); background:var(--surface2); padding:14px 16px 10px; margin:18px 0 6px }
+.audio-label{ font-weight:700; font-size:12.5px; margin:0 0 8px; color:var(--ink) }
+.audio-box audio{ width:100%; height:40px; display:block }
+/* Quote-card line picking */
+body.qc-picking .poem-article.current .pl{ cursor:pointer }
+body.qc-picking .poem-article.current .pl:hover{ background:var(--wash) }
+.pl.qc-sel{ background:var(--wash); box-shadow:inset 3px 0 0 var(--mustard-deep) }
+.qc-bar{ position:fixed; left:50%; transform:translateX(-50%); bottom:18px; z-index:60; display:none;
+  align-items:center; gap:10px; background:var(--surface); border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--mustard); padding:10px 14px; max-width:calc(100vw - 24px); flex-wrap:wrap; justify-content:center }
+.qc-bar.open{ display:flex }
+.qc-bar .qc-count{ font-size:12.5px; font-weight:700; white-space:nowrap }
+.qc-btn{ border:2px solid var(--ink); background:var(--ink); color:var(--bg); font-weight:700; font-size:12.5px;
+  padding:9px 16px; min-height:44px; cursor:pointer }
+.qc-btn.ghost{ background:var(--surface); color:var(--ink) }
+.qc-btn:hover{ background:var(--mustard); color:#1b1a17 }
+.qc-modal{ position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center;
+  background:rgba(20,17,10,.72); padding:18px }
+.qc-modal.open{ display:flex }
+.qc-modal-in{ background:var(--surface); border:2px solid var(--ink); padding:18px; max-width:420px; width:100%;
+  max-height:92vh; overflow:auto; text-align:center }
+.qc-modal-in img{ width:100%; height:auto; display:block; border:1px solid var(--line) }
+.qc-modal-actions{ display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap }
+@media print{ .daily-box,.audio-box,.qc-bar{ display:none !important } }
+</style>
 <script>
 /* Apply the saved reader font size before first paint, so the page never
    flashes at the wrong size. Steps: 85% · 95% · 100% · 110% · 125% · 140%. */
@@ -917,7 +966,7 @@ html[data-theme="dark"]{ --flower-blue:#93b4dd }
     <div class="hero-rule" aria-hidden="true"></div>
     <figure class="hero-poster">
       <span class="poster-block" aria-hidden="true"></span>
-      <img src="assets/hero-poet-window.jpg" alt="Whisper of The Dead Sea — ပြတင်းပေါက်နား စားပွဲတွင် စာရေးနေသော ကဗျာဆရာ line art၊ စာရွက်များ လွင့်ပျံနေပြီး mustard အဝါရောင် နောက်ခံ">
+      <img src="assets/hero-poet-window.jpg" fetchpriority="high" decoding="async" alt="Whisper of The Dead Sea — ပြတင်းပေါက်နား စားပွဲတွင် စာရေးနေသော ကဗျာဆရာ line art၊ စာရွက်များ လွင့်ပျံနေပြီး mustard အဝါရောင် နောက်ခံ">
       <figcaption>Whisper of The Dead Sea <span>— Moriarty —</span></figcaption>
     </figure>
     <blockquote class="hero-poem">
@@ -945,6 +994,16 @@ html[data-theme="dark"]{ --flower-blue:#93b4dd }
     </div>
     <p class="hero-meta">Folder <b>၈</b> ခု · စာမူ <b>၈၈</b> ပုဒ်</p>
   </div>
+
+  <!-- DAILY POEM -->
+  <section id="daily" aria-label="ဒီနေ့အတွက် ကဗျာ">
+    <div class="daily-box">
+      <span class="daily-label">ဒီနေ့အတွက် ကဗျာ</span>
+      <h2 class="daily-title" id="dailyTitle"></h2>
+      <p class="daily-excerpt" id="dailyExcerpt"></p>
+      <button type="button" class="btn" id="dailyRead">အပြည့်အစုံ ဖတ်ရန် ↓</button>
+    </div>
+  </section>
 
   <!-- FOLDERS -->
   <section id="folders">
@@ -1202,11 +1261,29 @@ html[data-theme="dark"]{ --flower-blue:#93b4dd }
         <span class="font-size-label" id="fontSizeLabel">19px</span>
         <button class="rbtn" id="fontPlus" type="button" aria-label="စာလုံး ကြီးရန်">A+</button>
         <button class="rbtn" id="copyPoem" type="button">ကူးယူရန်</button>
+        <button class="rbtn" id="quoteCardBtn" type="button">ကတ် ပြုလုပ်ရန်</button>
         <button class="rbtn" id="readerPrev" type="button">← ရှေ့စာ</button>
         <button class="rbtn" id="readerNext" type="button">နောက်စာ →</button>
       </div>
     </div>
     <p class="copy-msg hidden" id="copyMsg">ကူးပြီးပါပြီ။</p>
+
+    <!-- Quote card: line picker bar + preview modal -->
+    <div class="qc-bar" id="qcBar" role="group" aria-label="ကတ် ပြုလုပ်ရန်">
+      <span class="qc-count" id="qcCount">စာကြောင်း ရွေးပါ</span>
+      <button type="button" class="qc-btn" id="qcMake">ကတ် ထုတ်ရန်</button>
+      <button type="button" class="qc-btn ghost" id="qcCancel">မလုပ်တော့ပါ</button>
+    </div>
+    <div class="qc-modal" id="qcModal" role="dialog" aria-modal="true" aria-label="ကတ် အစမ်းကြည့်ရန်">
+      <div class="qc-modal-in">
+        <img id="qcImg" alt="ရွေးထားသော စာကြောင်းများဖြင့် ပြုလုပ်ထားသော ကတ်">
+        <div class="qc-modal-actions">
+          <a class="qc-btn" id="qcDownload" href="#" download="moriarty-quote-card.png" style="text-decoration:none;display:inline-flex;align-items:center">ဒေါင်းလုဒ် ရယူရန်</a>
+          <button type="button" class="qc-btn ghost" id="qcShare">မျှဝေရန်</button>
+          <button type="button" class="qc-btn ghost" id="qcClose">ပိတ်ရန်</button>
+        </div>
+      </div>
+    </div>
 
     <div class="search-row" style="margin-bottom:16px">
       <input class="search" id="folderSearch" type="search" placeholder="Folder နာမည် ရှာပါ — ဥပမာ ကဗျာများ, စကားပြေများ…" aria-label="Folder ရှာရန်">
@@ -5230,6 +5307,266 @@ html[data-theme="dark"]{ --flower-blue:#93b4dd }
       if(ev.key==='Escape') closeLb();
       if(ev.key==='ArrowLeft') show(idx-1);
       if(ev.key==='ArrowRight') show(idx+1);
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  function toMy(n){ return String(n).replace(/[0-9]/g, function(d){ return '၀၁၂၃၄၅၆၇၈၉'.charAt(+d); }); }
+
+  /* --- Audio: poet's own recordings, matched to pieces by article id --- */
+  var AUDIO = {
+    'poem-eain-ma-pyan-naing-te-a-ya-tha': 'assets/audio/eain-ma-pyan-naing-te-a-ya-tha.mp3',
+    'prose-eain-pyan-ma-lar-te-phanat': 'assets/audio/ein-pyan-ma-lar-te-phanat-ta-yan.mp3',
+    'poem-cigarette-lipstick': 'assets/audio/lipstick-cigarette.mp3',
+    'prose-conversation-with-john': 'assets/audio/conversation-with-john.mp3'
+  };
+  Object.keys(AUDIO).forEach(function(id){
+    var art = document.getElementById(id);
+    if(!art) return;
+    var box = document.createElement('div');
+    box.className = 'audio-box';
+    var lab = document.createElement('p');
+    lab.className = 'audio-label';
+    lab.textContent = '🎧 အသံဖြင့် နားထောင်ရန် — Moriarty ကိုယ်တိုင် ရွတ်ဆိုထားသည်';
+    var au = document.createElement('audio');
+    au.controls = true;
+    au.preload = 'none';
+    au.src = AUDIO[id];
+    box.appendChild(lab);
+    box.appendChild(au);
+    var meta = art.querySelector('.poem-meta');
+    if(meta && meta.nextSibling){ art.insertBefore(box, meta.nextSibling); }
+    else if(meta){ art.appendChild(box); }
+    else{ art.insertBefore(box, art.firstChild); }
+  });
+
+  /* --- Daily poem: date-seeded rotation, same piece for every visitor that day --- */
+  var articles = Array.prototype.slice.call(document.querySelectorAll('.poem-article'));
+  var dailyTitle = document.getElementById('dailyTitle');
+  var dailyExcerpt = document.getElementById('dailyExcerpt');
+  var dailyRead = document.getElementById('dailyRead');
+  var dailyArt = null;
+  if(articles.length && dailyTitle && dailyExcerpt){
+    var dayNum = Math.floor(Date.now() / 86400000);
+    dailyArt = articles[dayNum % articles.length];
+    var t = dailyArt.querySelector('.poem-title');
+    dailyTitle.textContent = t ? t.textContent.trim() : '';
+    var lines = Array.prototype.map.call(dailyArt.querySelectorAll('.poem-body .pl'), function(s){ return s.textContent.trim(); }).filter(Boolean);
+    var excerpt;
+    if(dailyArt.classList.contains('prose-piece')){
+      excerpt = (lines[0] || '');
+      if(excerpt.length > 220) excerpt = excerpt.slice(0, 220).trim() + '…';
+    } else {
+      excerpt = lines.slice(0, 4).join('\n');
+      if(lines.length > 4) excerpt += '\n…';
+    }
+    dailyExcerpt.textContent = excerpt;
+    if(dailyRead) dailyRead.addEventListener('click', function(){
+      var panel = dailyArt.closest('[data-panel]');
+      if(!panel) return;
+      var pid = panel.getAttribute('data-panel');
+      var list = Array.prototype.slice.call(panel.querySelectorAll('.poem-article'));
+      var idx = list.indexOf(dailyArt);
+      var group = document.querySelector('#tocList [data-toc-folder="' + pid + '"]');
+      var links = group ? group.querySelectorAll('.toc-item-link') : [];
+      if(links[idx]){ links[idx].click(); }
+      else{ try{ history.pushState(null, '', '#' + dailyArt.id); }catch(e){} location.hash = dailyArt.id; }
+    });
+  }
+
+  /* --- Quote card: pick lines (or use a text selection) -> 1080x1350 vintage card --- */
+  var qcBtn = document.getElementById('quoteCardBtn');
+  var qcBar = document.getElementById('qcBar');
+  var qcCount = document.getElementById('qcCount');
+  var qcMake = document.getElementById('qcMake');
+  var qcCancel = document.getElementById('qcCancel');
+  var qcModal = document.getElementById('qcModal');
+  var qcImg = document.getElementById('qcImg');
+  var qcDownload = document.getElementById('qcDownload');
+  var qcShare = document.getElementById('qcShare');
+  var qcClose = document.getElementById('qcClose');
+  var picking = false;
+  var cardBlob = null;
+
+  function currentArticle(){ return document.querySelector('.poem-article.current'); }
+  function selectedLines(){
+    var art = currentArticle();
+    if(!art) return [];
+    return Array.prototype.map.call(art.querySelectorAll('.pl.qc-sel'), function(s){ return s.textContent.trim(); }).filter(Boolean);
+  }
+  function syncCount(){
+    var n = selectedLines().length;
+    qcCount.textContent = n ? ('စာကြောင်း ' + toMy(n) + ' ကြောင်း ရွေးထားသည်') : 'ကတ်ထဲ ထည့်ချင်တဲ့ စာကြောင်းတွေကို နှိပ်ရွေးပါ';
+  }
+  function setPicking(on){
+    picking = on;
+    document.body.classList.toggle('qc-picking', on);
+    if(qcBar) qcBar.classList.toggle('open', on);
+    if(on) syncCount();
+    if(!on){
+      document.querySelectorAll('.pl.qc-sel').forEach(function(s){ s.classList.remove('qc-sel'); });
+    }
+  }
+  document.addEventListener('click', function(ev){
+    if(!picking) return;
+    var pl = ev.target.closest ? ev.target.closest('.pl') : null;
+    if(!pl) return;
+    var art = currentArticle();
+    if(!art || !art.contains(pl)) return;
+    pl.classList.toggle('qc-sel');
+    syncCount();
+  });
+  if(qcBtn) qcBtn.addEventListener('click', function(){
+    var art = currentArticle();
+    if(!art) return;
+    var sel = window.getSelection ? window.getSelection() : null;
+    if(sel && !sel.isCollapsed && art.contains(sel.anchorNode)){
+      var txt = sel.toString().split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+      if(txt.length){ buildCard(art, txt); return; }
+    }
+    setPicking(true);
+    if(qcBar) qcBar.scrollIntoView({ block:'nearest' });
+  });
+  if(qcCancel) qcCancel.addEventListener('click', function(){ setPicking(false); });
+  if(qcMake) qcMake.addEventListener('click', function(){
+    var art = currentArticle();
+    var lines = selectedLines();
+    if(!art || !lines.length){ syncCount(); return; }
+    setPicking(false);
+    /* restore selection marks are cleared; keep the chosen lines for the card */
+    buildCard(art, lines);
+  });
+  if(qcClose) qcClose.addEventListener('click', function(){ qcModal.classList.remove('open'); });
+  if(qcModal) qcModal.addEventListener('click', function(ev){ if(ev.target === qcModal) qcModal.classList.remove('open'); });
+  if(qcShare) qcShare.addEventListener('click', function(){
+    if(!cardBlob) return;
+    var file = new File([cardBlob], 'moriarty-quote-card.png', { type:'image/png' });
+    if(navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file], title:'Moriarty — ကဗျာ ကတ်' }).catch(function(){});
+    } else if(navigator.share){
+      navigator.share({ title:'Moriarty — ကဗျာ ကတ်', url:'https://moriarty-poetry.github.io/' }).catch(function(){});
+    }
+  });
+
+  function wrapLines(ctx, text, maxW){
+    var words = text.split(/\s+/).filter(Boolean);
+    if(!words.length) return [''];
+    var out = [], cur = words[0];
+    for(var i = 1; i < words.length; i++){
+      var test = cur + ' ' + words[i];
+      if(ctx.measureText(test).width <= maxW){ cur = test; }
+      else{ out.push(cur); cur = words[i]; }
+    }
+    out.push(cur);
+    return out;
+  }
+  function buildCard(art, lines){
+    var titleEl = art.querySelector('.poem-title');
+    var title = titleEl ? titleEl.textContent.trim() : 'Moriarty';
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    var loads = [];
+    if(document.fonts && document.fonts.load){
+      loads.push(document.fonts.load('700 56px "Noto Serif Myanmar"'));
+      loads.push(document.fonts.load('44px "Noto Serif Myanmar"'));
+      loads.push(document.fonts.load('700 40px Padauk'));
+    }
+    Promise.all(loads).then(function(){ return ready; }).then(function(){
+      var W = 1080, H = 1350;
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      /* parchment ground + grain */
+      ctx.fillStyle = '#f6efdb';
+      ctx.fillRect(0, 0, W, H);
+      var g = ctx.createRadialGradient(W/2, H/2, 200, W/2, H/2, 900);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(120,90,20,0.13)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(27,26,23,0.05)';
+      for(var i = 0; i < 2600; i++){
+        ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
+      }
+      /* frame: ink rule + gold hairline + mustard corner diamonds */
+      ctx.strokeStyle = '#1b1a17'; ctx.lineWidth = 6;
+      ctx.strokeRect(38, 38, W - 76, H - 76);
+      ctx.strokeStyle = '#c78f00'; ctx.lineWidth = 2;
+      ctx.strokeRect(56, 56, W - 112, H - 112);
+      function diamond(cx, cy){
+        ctx.save();
+        ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#f2b705';
+        ctx.fillRect(-13, -13, 26, 26);
+        ctx.strokeStyle = '#1b1a17'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(-13, -13, 26, 26);
+        ctx.restore();
+      }
+      diamond(38, 38); diamond(W - 38, 38); diamond(38, H - 38); diamond(W - 38, H - 38);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      /* title */
+      var maxW = W - 220;
+      var titleSize = 58;
+      ctx.fillStyle = '#1b1a17';
+      var titleLines;
+      do {
+        ctx.font = '700 ' + titleSize + 'px "Noto Serif Myanmar", Padauk, serif';
+        titleLines = wrapLines(ctx, title, maxW);
+        titleSize -= 4;
+      } while(titleLines.length > 2 && titleSize > 34);
+      var y = 148;
+      titleLines.forEach(function(l){
+        ctx.fillText(l, W / 2, y);
+        y += 82;
+      });
+      /* ornament */
+      ctx.fillStyle = '#c78f00';
+      ctx.font = '30px Padauk, serif';
+      ctx.fillText('◆  ◆  ◆', W / 2, y + 16);
+      y += 78;
+      /* body: shrink until it fits above the signature block */
+      var availBottom = H - 250;
+      var bodySize = 46, wrapped = [], lh = 0;
+      do {
+        ctx.font = bodySize + 'px "Noto Serif Myanmar", Padauk, serif';
+        wrapped = [];
+        lines.forEach(function(l){
+          wrapLines(ctx, l, maxW).forEach(function(w){ wrapped.push(w); });
+          wrapped.push('');
+        });
+        if(wrapped.length && wrapped[wrapped.length - 1] === '') wrapped.pop();
+        lh = Math.round(bodySize * 1.95);
+        bodySize -= 3;
+      } while(y + wrapped.length * lh > availBottom && bodySize > 26);
+      ctx.fillStyle = '#26221c';
+      ctx.font = (bodySize + 3) + 'px "Noto Serif Myanmar", Padauk, serif';
+      var totalH = wrapped.length * lh;
+      var by = y + Math.max(0, (availBottom - y - totalH) / 2);
+      wrapped.forEach(function(l){
+        if(l) ctx.fillText(l, W / 2, by + lh / 2);
+        by += lh;
+      });
+      /* signature + site */
+      ctx.fillStyle = '#1b1a17';
+      ctx.font = '700 42px Padauk, serif';
+      ctx.fillText('— Moriarty —', W / 2, H - 168);
+      ctx.fillStyle = '#8a6d1a';
+      ctx.font = '26px Padauk, serif';
+      ctx.fillText('«' + title + '» မှ', W / 2, H - 116);
+      ctx.fillStyle = '#6f6a5e';
+      ctx.font = '24px "Courier New", monospace';
+      ctx.fillText('moriarty-poetry.github.io', W / 2, H - 76);
+      cv.toBlob(function(blob){
+        if(!blob) return;
+        cardBlob = blob;
+        var url = URL.createObjectURL(blob);
+        qcImg.src = url;
+        qcDownload.href = url;
+        if(qcShare) qcShare.style.display = (navigator.share ? '' : 'none');
+        qcModal.classList.add('open');
+      }, 'image/png');
     });
   }
 })();

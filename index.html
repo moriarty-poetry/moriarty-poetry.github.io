@@ -972,6 +972,52 @@ footer.site-footer strong{ color:#fff !important }
   .hero,footer.site-footer{ width:auto; margin-left:0 }
 }
 </style>
+<style>
+/* === Mood backgrounds — per-piece atmosphere (approved samples, 2026-12-08) ===
+   Each of the 82 pieces carries data-mood (rain / rev / love / night / sea /
+   grey), classified by title & content keywords. In the reading view a mood
+   hero band — gradient, kicker label and title, exactly as in the samples —
+   sits above the poem and changes with the piece; in the collection list
+   every card takes a 4px mood-accent top rule and a mood chip in its meta. */
+.poem-article{ --macc:#a08a4f }
+.poem-article[data-mood="rain"]{ --macc:#7d94a8 }
+.poem-article[data-mood="rev"]{ --macc:#a33b32 }
+.poem-article[data-mood="love"]{ --macc:#c98a3d }
+.poem-article[data-mood="night"]{ --macc:#8a6d1a }
+.poem-article[data-mood="sea"]{ --macc:#4f7d7a }
+.poem-article{ border-top:4px solid var(--macc) }
+.mood-chip{ display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--ink) }
+.mood-chip i{ width:8px; height:8px; border-radius:50%; background:var(--macc); display:inline-block; flex:0 0 auto }
+/* Reading-view mood hero */
+.mood-hero{ display:none }
+body.reading .mood-hero{ display:block; position:relative; overflow:hidden; border-radius:20px;
+  border:1px solid var(--gold); padding:40px 36px 44px; margin:0 0 22px; color:#f4f2ec;
+  background:linear-gradient(160deg,#2b2b2e,#3f3f43 60%,#55555a) }
+body.reading .mood-hero.mood-rain{ color:#f2f5f7;
+  background:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.13) 26px 27px),linear-gradient(160deg,#54687a,#8fa3b3 60%,#bcc8cf) }
+body.reading .mood-hero.mood-rev{ color:#f3e9e4;
+  background:radial-gradient(600px 300px at 80% 0%,rgba(163,59,50,.55),transparent),linear-gradient(160deg,#17100f,#331816 60%,#4a211c) }
+body.reading .mood-hero.mood-love{ color:#fff8ec;
+  background:radial-gradient(600px 320px at 15% 0%,rgba(242,183,5,.35),transparent),linear-gradient(160deg,#8a5a34,#c99a5b 60%,#e6cfa8) }
+body.reading .mood-hero.mood-night{ color:#f4f2ec;
+  background:radial-gradient(500px 260px at 85% 10%,rgba(242,183,5,.22),transparent),linear-gradient(160deg,#1e1e21,#333338 60%,#4a4a4e) }
+body.reading .mood-hero.mood-sea{ color:#f0f6f4;
+  background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,255,255,.10) 34px 35px),linear-gradient(160deg,#3f6461,#6f9791 60%,#b9cdc8) }
+.mood-kicker{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.18em;
+  text-transform:uppercase; opacity:.85 }
+.mood-hero-title{ font-family:"Noto Serif Myanmar","Padauk",serif; font-weight:700;
+  font-size:clamp(24px,4.5vw,38px); line-height:1.5; margin:12px 0 8px; color:inherit }
+.mood-hero-meta{ font-size:13px; opacity:.85; line-height:1.8 }
+/* The hero carries kicker/title/meta in reading view, so the article's own
+   first kicker, first title and meta step back (translations keep theirs). */
+body.reading .poem-article.current > .poem-kicker:first-child,
+body.reading .poem-article.current > .poem-title:first-of-type,
+body.reading .poem-article.current > .poem-meta{ display:none }
+@media(max-width:640px){
+  body.reading .mood-hero{ padding:28px 20px 32px; border-radius:16px }
+}
+@media print{ .mood-hero{ display:none !important } }
+</style>
 <script>
 /* Apply the saved reader font size before first paint, so the page never
    flashes at the wrong size. Steps: 85% · 95% · 100% · 110% · 125% · 140%. */
@@ -1459,6 +1505,13 @@ footer.site-footer strong{ color:#fff !important }
     </div>
     <p class="copy-msg hidden" id="copyMsg">ကူးပြီးပါပြီ။</p>
 
+    <!-- Mood hero: gradient band whose colour follows the open piece's mood -->
+    <div class="mood-hero mood-grey" id="moodHero" aria-hidden="true">
+      <span class="mood-kicker" id="moodKicker">မီးခိုးရောင် — Grey</span>
+      <h3 class="mood-hero-title" id="moodHeroTitle"></h3>
+      <div class="mood-hero-meta" id="moodHeroMeta"></div>
+    </div>
+
     <!-- Quote card: line picker bar + preview modal -->
     <div class="qc-bar" id="qcBar" role="group" aria-label="ကတ် ပြုလုပ်ရန်">
       <span class="qc-count" id="qcCount">စာကြောင်း ရွေးပါ</span>
@@ -1495,7 +1548,7 @@ footer.site-footer strong{ color:#fff !important }
         <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-quill"></use></svg></span>ကဗျာများ</h3>
         <p>Folder ၀၁ — Moriarty</p>
       </div>
-      <article class="poem-article" id="poem-nit-kala-myar">
+      <article class="poem-article" id="poem-nit-kala-myar" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">နစ်ကာလများ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Apr 13, 2026</b></span></div>
@@ -1536,7 +1589,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">130426</div></div>
       </article>
-      <article class="poem-article" id="poem-ngyein-thet-chin-phi-art">
+      <article class="poem-article" id="poem-ngyein-thet-chin-phi-art" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ငြိမ်သက်ခြင်းရဲ့ဖိအားမှာ ပေါက်ကွဲထွက်သွားတဲ့ နာမ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Apr 9, 2026</b></span></div>
@@ -1585,7 +1638,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">-April 9,2026</div></div>
       </article>
-      <article class="poem-article" id="poem-thet-nyein-tay">
+      <article class="poem-article" id="poem-thet-nyein-tay" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">သက်ငြိမ်တေး</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Mar 22, 2026</b></span></div>
@@ -1621,7 +1674,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">March 22.2026</div></div>
       </article>
-      <article class="poem-article" id="poem-zara-decay">
+      <article class="poem-article" id="poem-zara-decay" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ဇရ...</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Feb 4, 2026</b></span></div>
@@ -1681,7 +1734,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">- February 4, 2026</div></div>
       </article>
-      <article class="poem-article" id="poem-nga-thein-htote-htar-te-pin-ko-tha-yote-pyat-hmu">
+      <article class="poem-article" id="poem-nga-thein-htote-htar-te-pin-ko-tha-yote-pyat-hmu" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ငါသိမ်းထုပ်ထားတဲ့ ပင်ကိုယ်သရုပ်ပျက်မှု</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>ရက်စွဲ — <b>Dec 13, 2024</b></span></div>
@@ -1720,7 +1773,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">-Dec 13, 2024</div></div>
       </article>
-      <article class="poem-article" id="poem-tan-hlyat-myar">
+      <article class="poem-article" id="poem-tan-hlyat-myar" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">တံလျှပ်များ။</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -1775,7 +1828,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-pyan-sone-chin">
+      <article class="poem-article" id="poem-pyan-sone-chin" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ပြန်ဆုံခြင်း</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>May 9, 2024</b></span></div>
@@ -1831,7 +1884,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span><div class="date">- May 9, 2024</div></div>
       </article>
-      <article class="poem-article" id="poem-saung-nya-pyan-than">
+      <article class="poem-article" id="poem-saung-nya-pyan-than" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ဆောင်းညဟာ ဆက်လက်ပျံသန်းသွား</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jan 28, 2021</b></span><span>အချိန် — <b>21:01:28</b></span></div>
@@ -1864,7 +1917,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span><div class="date">- Jan 28, 2021 · 21:01:28</div></div>
       </article>
-      <article class="poem-article" id="poem-pin-lay-a-thay-ye-lay-chun-than">
+      <article class="poem-article" id="poem-pin-lay-a-thay-ye-lay-chun-than" data-mood="sea">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ပင်လယ်အသေရဲ့ လေချွန်သံ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -1902,7 +1955,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-ma-ngo-te-myet-wun-tway">
+      <article class="poem-article" id="poem-ma-ngo-te-myet-wun-tway" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မငိုတဲ့ မျက်ဝန်းတွေ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -1948,7 +2001,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-thu-sein">
+      <article class="poem-article" id="poem-thu-sein" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">သူစိမ်း</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>မှတ်ချက် — <b>#Stardust</b></span></div>
@@ -1979,7 +2032,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">#Stardust</div></div>
       </article>
-      <article class="poem-article" id="poem-kya-nay">
+      <article class="poem-article" id="poem-kya-nay" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ကျနေ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2012,7 +2065,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-evening-jazz">
+      <article class="poem-article" id="poem-evening-jazz" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">Evening Jazz</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2043,7 +2096,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-moe-nay-myar">
+      <article class="poem-article" id="poem-moe-nay-myar" data-mood="rain">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မိုးနေ့များ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2108,7 +2161,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-su-su-nit-nit-phyay-phyay-chin-suicide">
+      <article class="poem-article" id="poem-su-su-nit-nit-phyay-phyay-chin-suicide" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">စူးစူးနစ်နစ် ဖြေးဖြေးချင်း ဆူဆိုက်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jan 27, 2021</b></span></div>
@@ -2178,7 +2231,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">- Jan 27, 2021</div></div>
       </article>
-      <article class="poem-article" id="poem-htati-taya-ma-shi-kyaung-tha-thay-pya-chet">
+      <article class="poem-article" id="poem-htati-taya-ma-shi-kyaung-tha-thay-pya-chet" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">သတိတရမရှိကြောင်း သက်သေပြချက်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jan 25, 2021</b></span></div>
@@ -2214,7 +2267,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">Jan 25, 2021</div></div>
       </article>
-      <article class="poem-article" id="poem-ta-yauk-yauk-ko-lwan">
+      <article class="poem-article" id="poem-ta-yauk-yauk-ko-lwan" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">တယောက်ယောက်ကို လွမ်းနေရပြီဆိုရင်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jan 6, 2021</b></span></div>
@@ -2257,7 +2310,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span><div class="date">- Jan 6, 2021</div></div>
       </article>
-      <article class="poem-article" id="poem-jeans-baung-bee">
+      <article class="poem-article" id="poem-jeans-baung-bee" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ဂျင်းဘောင်းဘီ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2282,7 +2335,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-pyan-htwet-thwar-te-nghet-tway">
+      <article class="poem-article" id="poem-pyan-htwet-thwar-te-nghet-tway" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ပျံထွက်သွားတဲ့ ငှက်တွေ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2314,7 +2367,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-a-pay-a-yu">
+      <article class="poem-article" id="poem-a-pay-a-yu" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အပေးအယူ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2354,7 +2407,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-dead-or-alive">
+      <article class="poem-article" id="poem-dead-or-alive" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title latin">Dead or alive...</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2395,7 +2448,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-whiskey-blues">
+      <article class="poem-article" id="poem-whiskey-blues" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title latin">Whiskey Blues</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2439,7 +2492,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-thawka-pin-lay">
+      <article class="poem-article" id="poem-thawka-pin-lay" data-mood="sea">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">သောကပင်လယ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2473,7 +2526,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-adi-wathana">
+      <article class="poem-article" id="poem-adi-wathana" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အဓိဝါသန</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2507,7 +2560,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-bone">
+      <article class="poem-article" id="poem-bone" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ဘုံ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2552,7 +2605,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-a-wizza">
+      <article class="poem-article" id="poem-a-wizza" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အဝိဇ္ဇာ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2591,7 +2644,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-purgatory-2">
+      <article class="poem-article" id="poem-purgatory-2" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title latin">Purgatory 2.0</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2619,7 +2672,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-love-longing-death-metal">
+      <article class="poem-article" id="poem-love-longing-death-metal" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title latin">Love, Longing &amp; Death Metal</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2690,7 +2743,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">— Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-thoe-me-tway-ye-kabar">
+      <article class="poem-article" id="poem-thoe-me-tway-ye-kabar" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">သိုးမည်းတွေရဲ့ကမ္ဘာ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Nov 3, 2020</b></span></div>
@@ -2735,7 +2788,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">Nov 3, 2020</div></div>
       </article>
-      <article class="poem-article" id="poem-hmaing-ngay">
+      <article class="poem-article" id="poem-hmaing-ngay" data-mood="rain">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မှိုင်ငေး</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jul 1, 2024</b></span></div>
@@ -2770,7 +2823,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">Jul 1, 2024</div></div>
       </article>
-      <article class="poem-article" id="poem-ma-nay-ka-phyit-yat-myar">
+      <article class="poem-article" id="poem-ma-nay-ka-phyit-yat-myar" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မနေ့က ဖြစ်ရပ်များ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2800,7 +2853,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-nga-maik-thar-ye-ta-yar">
+      <article class="poem-article" id="poem-nga-maik-thar-ye-ta-yar" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ငမိုက်သားရဲ့ တရား</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2885,7 +2938,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-a-chit-kabya-ta-pote">
+      <article class="poem-article" id="poem-a-chit-kabya-ta-pote" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အချစ်ကဗျာတစ်ပုဒ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2921,7 +2974,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-a-lay-chain">
+      <article class="poem-article" id="poem-a-lay-chain" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အလေးချိန်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -2959,7 +3012,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-lar-yar">
+      <article class="poem-article" id="poem-lar-yar" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">လားရာ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Nov 19, 2024</b></span></div>
@@ -3028,7 +3081,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">Nov 19, 2024</div></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-cigarette-lipstick">
+      <article class="poem-article prose-piece" id="poem-cigarette-lipstick" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">စီးကရက်ဖင်စီခံအဖြူပေါ်က နှုတ်ခမ်းနီရာတွေဟာ သူမရဲ့ ပန်းချီ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jul 15, 2026</b></span></div>
@@ -3049,7 +3102,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">Jul 15, 2026</div></div>
       </article>
-      <article class="poem-article" id="poem-a-nay-te-tha-ya-myar">
+      <article class="poem-article" id="poem-a-nay-te-tha-ya-myar" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အ နေတဲ့ သရများ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3078,7 +3131,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-myet-yay-yet-kan-sin">
+      <article class="poem-article prose-piece" id="poem-myet-yay-yet-kan-sin" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မျက်ရည်တွေကို ယက်ကန်းစင်မှာ ချုပ်လုပ်နေတဲ့ မိန်းမ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3095,7 +3148,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-san-chi-yeik-thein">
+      <article class="poem-article prose-piece" id="poem-san-chi-yeik-thein" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ဆံခြည်တွေကို နေ့စဉ် ပြန်လည်ရိတ်သိမ်းနေရတဲ့ မိန်းမ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3118,7 +3171,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-a-than-tate-tike-sar">
+      <article class="poem-article" id="poem-a-than-tate-tike-sar" data-mood="sea">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အသံတိတ်တိုက်စားနေမှုဟာ ငြင်းလို့မရတဲ့ အကြောင်းအချက်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3159,7 +3212,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-yay-ngat-nay-te-ngar">
+      <article class="poem-article prose-piece" id="poem-yay-ngat-nay-te-ngar" data-mood="sea">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ရေငတ်နေတဲ့ ငါး</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3176,7 +3229,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-a-khan-ta-khan">
+      <article class="poem-article prose-piece" id="poem-a-khan-ta-khan" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အခန်းတစ်ခန်း</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3193,7 +3246,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-nya-nay-ye-a-yake">
+      <article class="poem-article prose-piece" id="poem-nya-nay-ye-a-yake" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ညနေရဲ့ အရိပ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3212,7 +3265,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-nay-ta-nay">
+      <article class="poem-article prose-piece" id="poem-nay-ta-nay" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">နေ့တစ်နေ့</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3231,7 +3284,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-moe-lay-wa-tha">
+      <article class="poem-article prose-piece" id="poem-moe-lay-wa-tha" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မိုးလေဝသ သတင်းအသစ်တစ်ပုဒ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3244,7 +3297,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-eain-ma-pyan-naing-te-a-ya-tha">
+      <article class="poem-article" id="poem-eain-ma-pyan-naing-te-a-ya-tha" data-mood="sea">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">အိမ်မပြန်နိုင်တဲ့ အရသာ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3280,7 +3333,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-ba-la-eain-met">
+      <article class="poem-article" id="poem-ba-la-eain-met" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">ဗလာအိပ်မက်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3325,7 +3378,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-ma-net-phyan-ye-a-kyaung">
+      <article class="poem-article prose-piece" id="poem-ma-net-phyan-ye-a-kyaung" data-mood="grey">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">မနက်ဖြန်ရဲ့ အကြောင်း</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3344,7 +3397,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="poem-laung-kywan-chin-pon-pyin">
+      <article class="poem-article prose-piece" id="poem-laung-kywan-chin-pon-pyin" data-mood="night">
         <div class="poem-kicker">ကဗျာ — ကဗျာများ Folder</div>
         <h4 class="poem-title">လောင်ကျွမ်းခြင်း ပုံပြင်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>ကဗျာများ</b></span></div>
@@ -3372,7 +3425,7 @@ footer.site-footer strong{ color:#fff !important }
         <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-book-open"></use></svg></span>စကားပြေများ</h3>
         <p>Folder ၀၂ — Moriarty</p>
       </div>
-      <article class="poem-article" id="prose-myaw-lint-chet-lar-thatti-lar">
+      <article class="poem-article" id="prose-myaw-lint-chet-lar-thatti-lar" data-mood="love">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">မျှော်လင့်ချက်လား သတ္တိလား။</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Feb 27, 2026</b></span></div>
@@ -3403,7 +3456,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">ဖေဖော်ဝါရီ ၂၇၊ ၂၀၂၆</div></div>
       </article>
-      <article class="poem-article" id="prose-untitled-vikings">
+      <article class="poem-article" id="prose-untitled-vikings" data-mood="rev">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">ဗိုက်ကင်းတွေဟာ တကယ်ရှိခဲ့တယ်လို့ ကိုယ်တို့လက်ခံကြရင်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Dec 24, 2024</b></span></div>
@@ -3422,7 +3475,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">December 24,2024</div></div>
       </article>
-      <article class="poem-article" id="prose-a-thi-thati">
+      <article class="poem-article" id="prose-a-thi-thati" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">အသိသတိနှင့်နေထိုင်ခြင်း</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Nov 12, 2024</b></span></div>
@@ -3441,7 +3494,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">နိုဝင်ဘာ၊၁၂၊၂၀၂၄</div></div>
       </article>
-      <article class="poem-article" id="prose-lu-thar-ye-gon-that-ti">
+      <article class="poem-article" id="prose-lu-thar-ye-gon-that-ti" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">လူသားရဲ့ ဂုဏ်သတ္တိ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Sep 10, 2023</b></span></div>
@@ -3462,7 +3515,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">Sep 10, 2023</div></div>
       </article>
-      <article class="poem-article" id="prose-saung-nan-na-khin-mya">
+      <article class="poem-article" id="prose-saung-nan-na-khin-mya" data-mood="night">
         <div class="poem-kicker">အက်ဆေး — စကားပြေများ Folder</div>
         <h4 class="poem-title">ဆောင်းနံနက်ခင်းတွေထဲမှာ အိပ်မက်တစ်ခုရှိခဲ့ဖူးတယ် မြ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>မှတ်ချက် — <b>Stardust ရဲ့ ဆောင်းရာသီပြပွဲမှ အက်ဆေး</b></span></div>
@@ -3507,7 +3560,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span><div class="date">(Stardust ရဲ့ ဆောင်းရာသီပြပွဲမှ အက်ဆေး)</div></div>
       </article>
-      <article class="poem-article" id="prose-ma-tee-phyat-ya-thay-thaw-bawa-myar">
+      <article class="poem-article" id="prose-ma-tee-phyat-ya-thay-thaw-bawa-myar" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">မတည်းဖြတ်ရသေးသော ဘဝများ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jul 6, 2021</b></span></div>
@@ -3528,7 +3581,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">Jul 6, 2021</div></div>
       </article>
-      <article class="poem-article" id="prose-a-htee-kyan-hmu">
+      <article class="poem-article" id="prose-a-htee-kyan-hmu" data-mood="love">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">အထီးကျန်မှု</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jan 27, 2021</b></span></div>
@@ -3555,7 +3608,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span><div class="date">- Jan 27, 2021</div></div>
       </article>
-      <article class="poem-article" id="prose-a-lo-ma-kya-chin-mee-hlyan-myar">
+      <article class="poem-article" id="prose-a-lo-ma-kya-chin-mee-hlyan-myar" data-mood="love">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">အလိုမကျခြင်းမီးလျှံများ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Aug 21, 2020</b></span></div>
@@ -3570,7 +3623,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">-August 21.2020</div></div>
       </article>
-      <article class="poem-article" id="prose-pyan-sone-chin-te-a-kyaung-pya-chet-myar">
+      <article class="poem-article" id="prose-pyan-sone-chin-te-a-kyaung-pya-chet-myar" data-mood="love">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">ပြန်ဆုံချင်တဲ့အကြောင်းပြချက်များ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>ရက်စွဲ — <b>Jun 13, 2020</b></span></div>
@@ -3603,7 +3656,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">Jun 13, 2020</div></div>
       </article>
-      <article class="poem-article" id="prose-thone-nar-nyi">
+      <article class="poem-article" id="prose-thone-nar-nyi" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">သုံးနားညီ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>စကားပြေများ</b></span></div>
@@ -3616,7 +3669,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="prose-untitled-ngyein-aye-hmu">
+      <article class="poem-article" id="prose-untitled-ngyein-aye-hmu" data-mood="night">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">တိတ်ဆိတ်နေတဲ့ည မြက်ခင်းပြင်ကျယ်ကြီးတစ်ခုခုမှာ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>စကားပြေများ</b></span></div>
@@ -3635,7 +3688,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="prose-untitled-pompeii">
+      <article class="poem-article" id="prose-untitled-pompeii" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">အပျော်ကို ကိုယ်တို့ မျှော်ခဲ့ကြရတယ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>စကားပြေများ</b></span></div>
@@ -3646,7 +3699,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">*(No Country For Old Men)</div></div>
       </article>
-      <article class="poem-article" id="prose-htin-kyan-sae">
+      <article class="poem-article" id="prose-htin-kyan-sae" data-mood="rev">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">ထင်ကျန်ဆဲ သွေးခြေရာများ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>စကားပြေများ</b></span></div>
@@ -3671,7 +3724,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-bar-hma-ma-lo-chin-lo">
+      <article class="poem-article prose-piece" id="prose-bar-hma-ma-lo-chin-lo" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">ဘာမှမလိုချင်လို့ ဘာမှ မရတော့တဲ့နေ့တွေ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>စကားပြေများ</b></span></div>
@@ -3682,7 +3735,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-nu-pyo-hmu-tway">
+      <article class="poem-article prose-piece" id="prose-nu-pyo-hmu-tway" data-mood="night">
         <div class="poem-kicker">စကားပြေ — စကားပြေများ Folder</div>
         <h4 class="poem-title">နုပျိုမှုတွေ ငါ့ကို စွန့်သွားတဲ့အခါ...</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jun 13, 2024</b></span></div>
@@ -3724,7 +3777,7 @@ footer.site-footer strong{ color:#fff !important }
         <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-flag"></use></svg></span>Revolutionary poetry and prose</h3>
         <p>Folder ၀၃ — #Moriarty</p>
       </div>
-      <article class="poem-article" id="poem-d-days">
+      <article class="poem-article" id="poem-d-days" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title latin">D-Days</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Mar 12, 2026</b></span></div>
@@ -3783,7 +3836,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">March 12.2026</div></div>
       </article>
-<article class="poem-article prose-piece" id="poem-than-chay-tet-nay-swe-myar">
+<article class="poem-article prose-piece" id="poem-than-chay-tet-nay-swe-myar" data-mood="rev">
         <div class="poem-kicker">စကားပြေ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">သံချေးတက်နေ့စွဲများမှာ ငါတို့ ဆက်ရှိနေဆဲ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Feb 1, 2026</b></span></div>
@@ -3817,7 +3870,7 @@ footer.site-footer strong{ color:#fff !important }
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">- Feb 1, 2026</div></div>
       </article>
       
-      <article class="poem-article" id="poem-nit-myoke-kala-myar">
+      <article class="poem-article" id="poem-nit-myoke-kala-myar" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">နစ်မြုပ်ကာလများ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jul 11, 2025</b></span></div>
@@ -3887,7 +3940,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">-11.07.2025</div></div>
       </article>
-      <article class="poem-article" id="poem-shin-zat">
+      <article class="poem-article" id="poem-shin-zat" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">ရှင်ဇာတ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Apr 7, 2025</b></span></div>
@@ -3947,7 +4000,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span><div class="date">Apirl 7.2025</div></div>
       </article>
-<article class="poem-article" id="poem-taw-hlan-yay">
+<article class="poem-article" id="poem-taw-hlan-yay" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">မင်း ပြန်လာရင် မင်းအကြောင်း ပြောမိမှာမဟုတ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>Revolutionary poetry and prose</b></span></div>
@@ -4026,7 +4079,7 @@ footer.site-footer strong{ color:#fff !important }
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
       
-      <article class="poem-article" id="poem-tay-lay-hmat-su">
+      <article class="poem-article" id="poem-tay-lay-hmat-su" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">တေလေမှတ်စု</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>Revolutionary poetry and prose</b></span></div>
@@ -4077,7 +4130,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">- Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-per-adua-ad-astra">
+      <article class="poem-article" id="poem-per-adua-ad-astra" data-mood="rev">
         <div class="poem-kicker">စာမူ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">Per adua ad astra</h4>
         <p style="font-family:'Padauk',serif;font-size:13px;color:var(--muted);margin:0 0 4px">(အခက်အခဲတွေဖြတ်ပြီး ကြယ်တွေဆီ အရောက်သွားကြမယ်)</p>
@@ -4149,7 +4202,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">Mar 17, 2024</div></div>
       </article>
-      <article class="poem-article" id="poem-eain-pyan-chin">
+      <article class="poem-article" id="poem-eain-pyan-chin" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">အိမ်ပြန်ချင်တဲ့အကြောင်းရေးစပ်ထားတဲ့ ကဗျာတစ်ပုဒ်</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>Revolutionary poetry and prose</b></span></div>
@@ -4244,7 +4297,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article" id="poem-mee-ko-shar-phway">
+      <article class="poem-article" id="poem-mee-ko-shar-phway" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">မီးကို ရှာဖွေတွေ့ရှိပြီးနောက် ...</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>Revolutionary poetry and prose</b></span></div>
@@ -4277,7 +4330,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">-Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-mone-tine-kyar-ka-lay-pyay">
+      <article class="poem-article prose-piece" id="prose-mone-tine-kyar-ka-lay-pyay" data-mood="rev">
         <div class="poem-kicker">စကားပြေ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">မုန်တိုင်းကြားက လေပြေ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jun 22, 2026</b></span></div>
@@ -4314,7 +4367,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">ဇွန် ၂၂ ရက်၊ ၂၀၂၆ ခုနှစ်။</div></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-mone-tine-kyar-ka-okkar">
+      <article class="poem-article prose-piece" id="prose-mone-tine-kyar-ka-okkar" data-mood="rev">
         <div class="poem-kicker">စကားပြေ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">မုန်တိုင်းကြားက ဥက္ကာ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jun 22, 2026</b></span></div>
@@ -4347,7 +4400,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">ဇွန် ၂၂ ရက်၊ ၂၀၂၆ ခုနှစ်။</div></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-eain-pyan-ma-lar-te-phanat">
+      <article class="poem-article prose-piece" id="prose-eain-pyan-ma-lar-te-phanat" data-mood="rev">
         <div class="poem-kicker">စကားပြေ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">အိမ်ပြန်မလာတဲ့ ဖိနပ်တစ်ရံ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>Folder — <b>Revolutionary poetry and prose</b></span></div>
@@ -4370,7 +4423,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-yay-kyi-ta-pauk">
+      <article class="poem-article prose-piece" id="prose-yay-kyi-ta-pauk" data-mood="sea">
         <div class="poem-kicker">စကားပြေ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">ရေကြည်တစ်ပေါက် သောက်လိုက်ရသလို။</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>ရက်စွဲ — <b>Aug 13, 2026</b></span></div>
@@ -4427,7 +4480,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">Aug 13, 2026</div></div>
       </article>
-      <article class="poem-article" id="poem-demolish">
+      <article class="poem-article" id="poem-demolish" data-mood="rev">
         <div class="poem-kicker">ကဗျာ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title latin">Demolish</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>Revolutionary poetry and prose</b></span></div>
@@ -4489,7 +4542,7 @@ footer.site-footer strong{ color:#fff !important }
         <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon blue" aria-hidden="true" focusable="false"><use href="#ic-flower"></use></svg></span>ကြည်ပြာရောင် ပန်းပွင့်များ</h3>
         <p>Folder ၀၄ — Moriarty</p>
       </div>
-      <article class="poem-article" id="poem-kyi-pyar-yaung-pan-pwint-myar">
+      <article class="poem-article" id="poem-kyi-pyar-yaung-pan-pwint-myar" data-mood="love">
         <div class="poem-kicker">ကဗျာ — ကြည်ပြာရောင် ပန်းပွင့်များ Folder</div>
         <h4 class="poem-title">ကြည်ပြာရောင် ပန်းပွင့်များ</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>ကြည်ပြာရောင် ပန်းပွင့်များ</b></span><span>အပိုင်း — <b>၇ ပိုင်း</b></span></div>
@@ -4611,7 +4664,7 @@ footer.site-footer strong{ color:#fff !important }
         <h3 class="serif"><span class="ph-icon" aria-hidden="true"><svg class="ficon" aria-hidden="true" focusable="false"><use href="#ic-mail"></use></svg></span>Conversation with John</h3>
         <p>Folder ၀၅ — Moriarty</p>
       </div>
-      <article class="poem-article prose-piece" id="prose-conversation-with-john">
+      <article class="poem-article prose-piece" id="prose-conversation-with-john" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — Conversation with John Folder</div>
         <h4 class="poem-title latin">Conversation with John</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>#Moriarty</b></span><span>ရက်စွဲ — <b>May 13, 2026</b></span></div>
@@ -4634,7 +4687,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">#Moriarty</span><div class="date">May 13, 2026</div></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-set-let-kone-lon-nay-sae">
+      <article class="poem-article prose-piece" id="prose-set-let-kone-lon-nay-sae" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — Conversation with John Folder</div>
         <h4 class="poem-title">ဆက်လက်ကုန်လွန်နေဆဲ နှစ်ကာလတွေ၊ခြေရာတွေ။</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Jul 9, 2026</b></span></div>
@@ -4664,7 +4717,7 @@ footer.site-footer strong{ color:#fff !important }
         </div>
         <div class="poem-sign"><span class="sig">Moriarty</span><div class="date">Jul 9, 2026</div></div>
       </article>
-      <article class="poem-article prose-piece" id="prose-a-mosaic-of-memories">
+      <article class="poem-article prose-piece" id="prose-a-mosaic-of-memories" data-mood="grey">
         <div class="poem-kicker">စကားပြေ — Conversation with John Folder</div>
         <h4 class="poem-title latin">a mosaic of memories</h4>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>Folder — <b>Conversation with John</b></span></div>
@@ -5580,6 +5633,62 @@ footer.site-footer strong{ color:#fff !important }
     var toc = document.getElementById('toc');
     if(toc) toc.scrollIntoView({ behavior:'smooth' });
   });
+})();
+</script>
+<script>
+/* --- Mood backgrounds: chip in every card + hero that follows the open piece --- */
+(function(){
+  var LABELS = {
+    rain: 'မိုး — Rain',
+    rev: 'တော်လှန်ရေး — Revolutionary',
+    love: 'အချစ် — Love',
+    night: 'ည / မီးခိုး — Night & Smoke',
+    sea: 'ရေ / မြစ် — Sea & River',
+    grey: 'မီးခိုးရောင် — Grey'
+  };
+  /* Mood chip inside each piece's meta row (collection list view) */
+  document.querySelectorAll('.poem-article[data-mood]').forEach(function(art){
+    var mood = art.getAttribute('data-mood') || 'grey';
+    var meta = art.querySelector('.poem-meta');
+    if(!meta || meta.querySelector('.mood-chip')) return;
+    var chip = document.createElement('span');
+    chip.className = 'mood-chip';
+    var dot = document.createElement('i');
+    dot.setAttribute('aria-hidden', 'true');
+    chip.appendChild(dot);
+    chip.appendChild(document.createTextNode(LABELS[mood] || LABELS.grey));
+    meta.appendChild(chip);
+  });
+  /* Mood hero: mirrors the currently open piece (title, meta, mood colour) */
+  var hero = document.getElementById('moodHero');
+  var kicker = document.getElementById('moodKicker');
+  var hTitle = document.getElementById('moodHeroTitle');
+  var hMeta = document.getElementById('moodHeroMeta');
+  function syncMood(){
+    if(!hero) return;
+    var art = document.querySelector('.poem-article.current');
+    if(!art) return;
+    var mood = art.getAttribute('data-mood') || 'grey';
+    hero.className = 'mood-hero mood-' + mood;
+    if(kicker) kicker.textContent = LABELS[mood] || LABELS.grey;
+    var t = art.querySelector('.poem-title');
+    if(hTitle) hTitle.textContent = t ? t.textContent.trim() : '';
+    var meta = art.querySelector('.poem-meta');
+    if(hMeta){
+      var txt = '';
+      if(meta){
+        var clone = meta.cloneNode(true);
+        var chipEl = clone.querySelector('.mood-chip');
+        if(chipEl) chipEl.remove();
+        txt = clone.textContent.replace(/\s+/g, ' ').trim();
+      }
+      hMeta.textContent = txt;
+    }
+    document.body.setAttribute('data-current-mood', mood);
+  }
+  document.addEventListener('click', function(){ setTimeout(syncMood, 90); });
+  window.addEventListener('hashchange', function(){ setTimeout(syncMood, 90); });
+  setTimeout(syncMood, 350);
 })();
 </script>
 <script data-goatcounter="https://moriarty.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

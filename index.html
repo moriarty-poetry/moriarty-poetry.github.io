@@ -752,6 +752,226 @@ body.qc-picking .poem-article.current .pl:hover{ background:var(--wash) }
 .qc-modal-actions{ display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap }
 @media print{ .daily-box,.audio-box,.qc-bar{ display:none !important } }
 </style>
+<style>
+/* === Grey Vintage — Poetry Archive layout (approved sample, 2026-12-08) ===
+   Final override layer: charcoal + warm grey + antique-gold hairlines,
+   mustard #f2b705 used sparingly. Flat ground (no parchment, no grain),
+   single column (no sidebar), charcoal hero band with pill search,
+   folder pills, charcoal daily card, clean rounded cards, charcoal footer.
+   Dark mode stays in the same grey family. All content & behaviour below
+   this layer is unchanged. */
+:root{
+  --bg:#e8e6e0; --surface:#f4f2ec; --surface2:#e3e0d6; --wash:#ebe9e2; --chip:#e3e0d6;
+  --ink:#26262a; --muted:#6e6e72; --line:#c9c6be;
+  --accent:#2b2b2e; --accent-ink:#2b2b2e; --gold:#a08a4f;
+  --mustard:#f2b705; --mustard-deep:#8a6d1a; --grey:#6e6e72;
+  --charcoal:#2b2b2e; --charcoal2:#3f3f43; --tag-bg:#e0ddd3;
+  --radius:16px; color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#1c1c1f; --surface:#26262a; --surface2:#2e2e33; --wash:#2a2a2f; --chip:#2e2e33;
+  --ink:#eceae4; --muted:#a6a6ab; --line:#45454b;
+  --accent:#eceae4; --accent-ink:#eceae4; --gold:#c2ab72;
+  --mustard:#f2b705; --mustard-deep:#e0a800; --grey:#8e8e94;
+  --tag-bg:#3a3a40;
+  color-scheme:dark;
+}
+html,body{ overflow-x:clip }
+body{ background-color:var(--bg); background-image:none; font-size:14px }
+body::before{ display:none }
+.wrap{ max-width:1040px }
+.layout{ display:block }
+.sidebar{ display:none }
+::selection{ background:var(--gold); color:#fff }
+#readProgress{ background:var(--gold); height:3px }
+:focus-visible{ outline:2px solid var(--gold); outline-offset:2px }
+
+/* — Topbar: charcoal band, MORIARTY. logo, plain nav — */
+.topbar{ background:var(--charcoal); border-bottom:2px solid var(--gold); color:#fff; backdrop-filter:none }
+.topbar .brand-name{ font-family:"Noto Sans Myanmar",sans-serif; font-weight:700; text-transform:uppercase;
+  letter-spacing:.14em; font-size:17px; color:#fff }
+.topbar .brand-name i{ color:var(--mustard) }
+.topbar .brand-sub{ color:#b9b6ac; letter-spacing:.04em }
+.topbar .nav a{ color:#d8d5cb; border-radius:999px; font-size:12.5px }
+.topbar .nav a:hover{ background:rgba(255,255,255,.12); color:#fff; border-color:transparent }
+.topbar .fs-btn{ background:transparent; border:1px solid rgba(255,255,255,.45); color:#fff;
+  border-radius:999px; font-family:"Noto Sans Myanmar",sans-serif }
+.topbar .fs-btn.fs-reset{ color:#c9c6bd }
+.topbar .fs-btn:hover:not(:disabled){ background:transparent; color:var(--mustard); border-color:var(--mustard) }
+.topbar .fs-btn:focus-visible{ outline:2px solid var(--mustard); outline-offset:2px }
+.theme-btn{ background:transparent; border:1px solid rgba(255,255,255,.45); color:#fff; border-radius:999px }
+.theme-btn:hover{ background:transparent; color:var(--mustard); border-color:var(--mustard) }
+
+/* — Hero: charcoal gradient band, serif title, pill search — */
+.hero{ background:linear-gradient(160deg,#1e1e21 55%,var(--charcoal2)); color:#fff;
+  border-bottom:2px solid var(--gold);
+  width:100vw; margin-left:calc(50% - 50vw);
+  padding:56px max(20px, calc(50vw - 500px)) 48px; text-align:center }
+.hero-eyebrow{ font-family:"Noto Sans Myanmar",sans-serif; letter-spacing:.14em; color:#b9b6ac; font-size:11px }
+.hero h1.hero-name{ color:#fff; margin-left:auto; margin-right:auto }
+.hero-name i{ color:var(--mustard) }
+.hero-sub{ color:#e8e6e0 }
+.hero-rule{ background:var(--gold); width:48px; height:2px; margin:22px auto 26px }
+.hero-search{ max-width:640px; margin:0 auto 34px; display:flex; background:#f7f5ef;
+  border:1px solid #b8b3a4; border-radius:999px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.25) }
+.hero-search input{ flex:1; min-width:0; border:0; outline:0; background:transparent; color:#26262a;
+  padding:12px 20px; font:inherit; font-size:15px; border-radius:999px }
+.hero-search button{ border:0; background:var(--charcoal); color:#fff; border-radius:999px;
+  padding:12px 28px; font:inherit; font-weight:700; cursor:pointer; min-height:44px }
+.hero-search button:hover{ background:var(--charcoal2) }
+.hero-poster{ margin:6px auto 34px; background:var(--surface); border:1px solid var(--gold);
+  border-radius:16px; padding:16px 16px 10px; box-shadow:none; outline:none }
+.hero-poster::before,.hero-poster::after{ display:none }
+.hero-poster .poster-block{ display:none }
+.hero-poster img{ border:1px solid var(--line); border-radius:8px; filter:none; background:var(--surface) }
+.hero-poster figcaption{ color:var(--muted); font-family:"Noto Sans Myanmar",sans-serif; letter-spacing:0;
+  border-top:1px solid var(--line); margin-top:12px; padding:10px 0 8px }
+.hero-poem{ color:#eceae4; margin:0 auto; text-align:left }
+.hero-poem cite{ color:#b9b6ac }
+.hero-poem cite b{ color:var(--mustard) }
+.hero-actions{ justify-content:center }
+.btn{ background:var(--mustard); color:#1e1e21; border:0; border-radius:999px }
+.btn:hover{ background:#ffc91a; color:#1e1e21 }
+.btn.secondary{ background:transparent; border:1.5px solid rgba(255,255,255,.55); color:#fff }
+.btn.secondary:hover{ background:transparent; border-color:var(--gold); color:var(--mustard) }
+.yt-btn{ background:var(--mustard); color:#1e1e21; border:0 }
+.yt-btn:hover{ background:#1e1e21; color:var(--mustard) }
+.hero .start-here{ margin:30px auto 0; text-align:left }
+.hero .start-title{ background:transparent; color:var(--mustard); padding:0; display:block }
+.hero .start-list a{ color:#fff; border-bottom:2px dotted var(--gold) }
+.hero .start-list a:hover{ background:transparent; color:var(--mustard) }
+.hero-meta{ color:#b9b6ac; text-align:center }
+.hero-meta b{ color:#fff }
+
+/* — Section heads: clean serif, no ornaments — */
+section{ border-bottom:1px solid var(--line) }
+.sec-head h2{ padding-left:0 }
+.sec-head h2::before,.sec-head h2::after{ content:none; display:none }
+.panel-head h3::after{ content:none; display:none }
+.count-note{ font-family:"Noto Sans Myanmar",sans-serif; letter-spacing:0; color:var(--muted) }
+
+/* — Daily poem: charcoal card, mustard tag & button — */
+.daily-box{ background:linear-gradient(160deg,var(--charcoal),var(--charcoal2));
+  border:1px solid var(--gold); border-radius:20px; color:#fff; padding:32px }
+.daily-label{ background:rgba(255,255,255,.14); color:var(--mustard); border:0; border-radius:999px; padding:5px 14px }
+.daily-title{ color:#fff }
+.daily-excerpt{ color:#d5d2c8 }
+
+/* — Folder cards: clean rounded cards — */
+.folder-card{ background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:none }
+.folder-card:hover{ border-color:var(--gold); box-shadow:0 8px 24px rgba(38,38,42,.14) }
+.folder-glyph{ background:var(--tag-bg); border:0; border-radius:10px; color:var(--charcoal);
+  width:30px; height:30px; display:grid; place-items:center }
+html[data-theme="dark"] .folder-glyph{ color:var(--ink) }
+.folder-count{ background:var(--surface2); border:1px solid var(--line); border-radius:999px; color:var(--muted) }
+
+/* — Table of contents — */
+.toc-list{ background:var(--surface); border:1px solid var(--line); border-radius:16px }
+.toc-folder-row:hover{ background:var(--surface2) }
+.toc-leader{ border-bottom:2px dotted var(--line) }
+.toc-count{ background:var(--surface2); border:1px solid var(--line); border-radius:999px; color:var(--muted) }
+.toc-arrow{ background:var(--tag-bg); color:var(--charcoal); border-radius:999px; padding:3px 10px }
+html[data-theme="dark"] .toc-arrow{ color:var(--ink) }
+.toc-items li{ font-size:13px }
+.toc-item-link:hover{ color:var(--gold) }
+
+/* — Search inputs — */
+.search{ background:var(--surface); border:1px solid var(--line); border-radius:999px }
+.search:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold) }
+
+/* — Folder pills (tabs): gold hairline, charcoal when active — */
+.tab{ border:1.5px solid var(--gold); background:var(--surface); color:var(--charcoal);
+  border-radius:999px; padding:10px 20px; font-size:13.5px; font-weight:600; min-height:44px }
+.tab small{ color:var(--muted); font-weight:400; margin-left:6px; opacity:1 }
+.tab:hover{ border-color:var(--charcoal) }
+.tab.active{ background:var(--charcoal); color:#fff; border-color:var(--charcoal) }
+.tab.active small{ color:#d8d5cb }
+html[data-theme="dark"] .tab{ color:var(--ink) }
+html[data-theme="dark"] .tab:hover{ border-color:var(--ink) }
+html[data-theme="dark"] .tab.active{ background:#eceae4; color:#26262a; border-color:#eceae4 }
+html[data-theme="dark"] .tab.active small{ color:#55555a }
+
+/* — Pieces: panel becomes a stack of clean cards — */
+.panel{ background:transparent; border:0; border-radius:0; overflow:visible; box-shadow:none }
+.panel-head{ padding:8px 4px 18px }
+.poem-article{ background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  padding:28px 28px 34px; margin:0 0 16px }
+.poem-article:hover{ border-color:var(--gold) }
+body.reading .poem-article.current{ background:transparent; border:0; border-radius:0 }
+.poem-kicker{ display:inline-block; background:var(--tag-bg); color:var(--charcoal); border-radius:999px;
+  padding:4px 12px; font-size:12px; font-weight:700; margin-top:0; letter-spacing:0; text-transform:none }
+.poem-kicker::before{ content:none; display:none }
+html[data-theme="dark"] .poem-kicker{ color:var(--ink) }
+.poem-meta span{ background:var(--surface2); border:1px solid var(--line); border-radius:999px; font-size:11.5px }
+.poem-body{ line-height:2.05 }
+.poem-body .pl{ padding-left:1.2em; text-indent:-1.2em }
+[data-panel="f4"] .poem-body .pl,.prose-piece .poem-body .pl{ padding-left:0; text-indent:0 }
+.poem-sign::after{ content:none; display:none }
+.poem-source{ border-top:1px solid var(--line) }
+.ph-icon{ background:var(--tag-bg); border:0; border-radius:10px; color:var(--charcoal) }
+.ph-icon .ficon{ color:var(--charcoal) }
+html[data-theme="dark"] .ph-icon .ficon{ color:var(--ink) }
+.read-open{ border:1.5px solid var(--gold); background:var(--surface); color:var(--ink); border-radius:999px }
+.read-open:hover{ border-color:var(--charcoal); background:var(--surface) }
+html[data-theme="dark"] .read-open:hover{ border-color:var(--ink) }
+
+/* — Reader bar & page-turn: sample prev/next buttons — */
+.reader-bar{ background:var(--surface); border:1px solid var(--line); border-radius:14px }
+.rbtn,.pt-btn{ border:1.5px solid var(--gold); background:var(--surface); color:var(--ink); border-radius:12px }
+.rbtn:hover,.pt-btn:hover{ border-color:var(--charcoal); background:var(--surface); color:var(--ink) }
+html[data-theme="dark"] .rbtn:hover,html[data-theme="dark"] .pt-btn:hover{ border-color:var(--ink) }
+.rbtn:disabled:hover,.pt-btn[disabled]:hover{ border-color:var(--line); color:var(--ink); background:var(--surface) }
+.pt-toc{ color:var(--gold) }
+.copy-msg{ color:var(--gold) }
+
+/* — Audio player & comments & quote card — */
+.audio-box{ border:1px solid var(--line); border-radius:14px; background:var(--surface2) }
+.c-item{ background:var(--surface); border:1px solid var(--line); border-radius:14px }
+.c-input,.c-textarea{ background:var(--surface); border:1px solid var(--line); border-radius:12px }
+.c-input:focus,.c-textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold) }
+.c-submit{ background:var(--charcoal); border:1px solid var(--charcoal); color:#fff; border-radius:999px }
+.c-submit:hover{ background:var(--charcoal2); border-color:var(--charcoal2) }
+html[data-theme="dark"] .c-submit{ background:#eceae4; border-color:#eceae4; color:#26262a }
+.pl.qc-sel{ box-shadow:inset 3px 0 0 var(--gold) }
+.qc-bar{ background:var(--surface); border:1px solid var(--gold); border-radius:16px;
+  box-shadow:0 12px 32px rgba(38,38,42,.22) }
+.qc-btn{ background:var(--charcoal); border:1px solid var(--charcoal); color:#fff; border-radius:999px }
+.qc-btn.ghost{ background:var(--surface); color:var(--ink); border-color:var(--line) }
+.qc-btn:hover{ background:var(--charcoal2); color:#fff }
+.qc-btn.ghost:hover{ background:var(--surface2); color:var(--ink) }
+.qc-modal-in{ background:var(--surface); border:1px solid var(--gold); border-radius:16px }
+.qc-modal{ background:rgba(28,28,31,.72) }
+
+/* — Photos: natural colour in the grey world — */
+.book-photos img,.album-item img,.hero-book img{ filter:none }
+html[data-theme="dark"] .book-photos img,html[data-theme="dark"] .album-item img,
+html[data-theme="dark"] .hero-poster img{ filter:none }
+.album-item{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px }
+.lb-img{ border-color:#f4f2ec }
+.card{ background:var(--surface); border:1px solid var(--line); border-radius:16px }
+.step-n{ background:var(--charcoal); color:#fff; border:0; border-radius:50% }
+
+/* — Footer: charcoal band — */
+footer.site-footer{ background:var(--charcoal); color:#bcb9ae; border-top:2px solid var(--gold);
+  width:100vw; margin-left:calc(50% - 50vw); margin-top:56px;
+  padding:36px max(20px, calc(50vw - 500px)) calc(44px + env(safe-area-inset-bottom, 0px)) }
+footer.site-footer strong{ color:#fff !important }
+.footer-yt{ color:#fff; border-bottom:2px solid var(--mustard) }
+.footer-yt:hover{ background:transparent; color:var(--mustard) }
+
+@media(max-width:760px){
+  .tabs{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding-bottom:12px }
+  .tab{ white-space:nowrap; flex:0 0 auto }
+  .hero{ padding-top:44px; padding-bottom:40px }
+  .poem-article{ padding:22px 18px 28px }
+  .daily-box{ padding:26px 22px }
+  .hero-search button{ padding:12px 20px }
+}
+@media print{
+  body{ background:#fff }
+  .hero,footer.site-footer{ width:auto; margin-left:0 }
+}
+</style>
 <script>
 /* Apply the saved reader font size before first paint, so the page never
    flashes at the wrong size. Steps: 85% · 95% · 100% · 110% · 125% · 140%. */
@@ -964,6 +1184,10 @@ body.qc-picking .poem-article.current .pl:hover{ background:var(--wash) }
     <h1 class="hero-name">Moriarty<i>.</i></h1>
     <p class="hero-sub">ကဗျာနှင့် စကားပြေ စုစည်းမှု</p>
     <div class="hero-rule" aria-hidden="true"></div>
+    <form class="hero-search" id="heroSearchForm" role="search">
+      <input id="heroSearch" type="search" placeholder="ကဗျာ ရှာရန်…" aria-label="ကဗျာ ရှာရန် — စာမူ အားလုံးထဲမှာ">
+      <button type="submit">ရှာရန်</button>
+    </form>
     <figure class="hero-poster">
       <span class="poster-block" aria-hidden="true"></span>
       <img src="assets/hero-poet-window.jpg" fetchpriority="high" decoding="async" alt="Whisper of The Dead Sea — ပြတင်းပေါက်နား စားပွဲတွင် စာရေးနေသော ကဗျာဆရာ line art၊ စာရွက်များ လွင့်ပျံနေပြီး mustard အဝါရောင် နောက်ခံ">
@@ -5569,6 +5793,27 @@ body.qc-picking .poem-article.current .pl:hover{ background:var(--wash) }
       }, 'image/png');
     });
   }
+})();
+</script>
+<script>
+/* Hero pill search: mirrors into the table-of-contents search, which
+   filters every piece title across all folders; submitting scrolls there. */
+(function(){
+  var form = document.getElementById('heroSearchForm');
+  var input = document.getElementById('heroSearch');
+  var tocSearch = document.getElementById('tocSearch');
+  if(!form || !input || !tocSearch) return;
+  function sync(){
+    tocSearch.value = input.value;
+    tocSearch.dispatchEvent(new Event('input', { bubbles:true }));
+  }
+  input.addEventListener('input', sync);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    sync();
+    var toc = document.getElementById('toc');
+    if(toc) toc.scrollIntoView({ behavior:'smooth' });
+  });
 })();
 </script>
 <script data-goatcounter="https://moriarty.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

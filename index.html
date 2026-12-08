@@ -1018,6 +1018,50 @@ body.reading .poem-article.current > .poem-meta{ display:none }
 }
 @media print{ .mood-hero{ display:none !important } }
 </style>
+<style>
+/* === Moriarty book fonts (2026-12-08) — final font layer ===
+   Headings & titles: Noto Serif Myanmar (Google Fonts).
+   Body, poem text & UI: Pyidaungsu (Myanmar Computer Federation,
+   SIL OFL 1.1) — self-hosted WOFF2 under assets/fonts/ (Pyidaungsu
+   2.5.3), a locally installed copy first, the mmwebfonts CDN as a
+   last source; Padauk, then Noto Sans Myanmar, stay as fallbacks. */
+@font-face{
+  font-family:"Pyidaungsu";
+  src:local("Pyidaungsu"),
+      url("assets/fonts/Pyidaungsu-Regular.woff2") format("woff2"),
+      url("https://mmwebfonts.comquas.com/fonts/Pyidaungsu-2.1_Regular.woff") format("woff");
+  font-weight:400; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Pyidaungsu";
+  src:local("Pyidaungsu Bold"), local("Pyidaungsu"),
+      url("assets/fonts/Pyidaungsu-Bold.woff2") format("woff2"),
+      url("https://mmwebfonts.comquas.com/fonts/Pyidaungsu-2.1_Bold.woff") format("woff");
+  font-weight:700; font-style:normal; font-display:swap;
+}
+:root{
+  --font-ui:"Pyidaungsu","Padauk","Noto Sans Myanmar",system-ui,sans-serif;
+  --font-poem:"Pyidaungsu","Padauk","Noto Sans Myanmar",serif;
+  --font-latin:"Pyidaungsu","Padauk","Noto Sans Myanmar",serif;
+  --font-heading:"Noto Serif Myanmar","Padauk",serif;
+  --serif-mm:"Noto Serif Myanmar","Padauk",serif;
+}
+body{ font-family:var(--font-ui) }
+/* Headings, titles & display text — Noto Serif Myanmar */
+h1,h2,h3,h4,h5,h6,.brand-name,.side-name,.hero-name,.hero-sub,.sec-head h2,
+.folder-card h3,.panel-head h3,.book-card h3,.book-author,.poem-title,.toc-title,
+.toc-folder-row,.side-toc-folder,.author-name,.author-signature,.card h3,.empty h4,
+.comments h5,.poem-sign .sig,.part-head,.daily-title,.mood-hero-title,.quote,
+.folder-num,.toc-num,.sf-num,.hand{
+  font-family:"Noto Serif Myanmar","Padauk",serif }
+.topbar .brand-name{ font-family:"Noto Serif Myanmar","Padauk",serif }
+/* Body copy, poem text & UI — Pyidaungsu */
+.poem-body,.hero-poem,.daily-excerpt{ font-family:"Pyidaungsu","Padauk","Noto Sans Myanmar",serif }
+.poem-body{ line-height:2.0 }
+.poem-body[lang="en"]{ font-family:"Pyidaungsu","Padauk","Noto Sans Myanmar",serif }
+.topbar .fs-btn,.hero-eyebrow,.hero-poster figcaption,.count-note,.quote footer{
+  font-family:"Pyidaungsu","Padauk","Noto Sans Myanmar",sans-serif }
+</style>
 <script>
 /* Apply the saved reader font size before first paint, so the page never
    flashes at the wrong size. Steps: 85% · 95% · 100% · 110% · 125% · 140%. */
@@ -4133,7 +4177,7 @@ body.reading .poem-article.current > .poem-meta{ display:none }
       <article class="poem-article" id="poem-per-adua-ad-astra" data-mood="rev">
         <div class="poem-kicker">စာမူ — Revolutionary poetry and prose Folder</div>
         <h4 class="poem-title">Per adua ad astra</h4>
-        <p style="font-family:'Padauk',serif;font-size:13px;color:var(--muted);margin:0 0 4px">(အခက်အခဲတွေဖြတ်ပြီး ကြယ်တွေဆီ အရောက်သွားကြမယ်)</p>
+        <p style="font-family:'Pyidaungsu','Padauk',serif;font-size:13px;color:var(--muted);margin:0 0 4px">(အခက်အခဲတွေဖြတ်ပြီး ကြယ်တွေဆီ အရောက်သွားကြမယ်)</p>
         <div class="poem-meta"><span>စာရေးသူ — <b>Moriarty</b></span><span>ရက်စွဲ — <b>Mar 17, 2024</b></span></div>
         <div class="poem-body">
           <span class="pl">-</span>
@@ -5512,8 +5556,9 @@ body.reading .poem-article.current > .poem-meta{ display:none }
     var loads = [];
     if(document.fonts && document.fonts.load){
       loads.push(document.fonts.load('700 56px "Noto Serif Myanmar"'));
-      loads.push(document.fonts.load('44px "Noto Serif Myanmar"'));
-      loads.push(document.fonts.load('700 40px Padauk'));
+      loads.push(document.fonts.load('46px "Pyidaungsu"'));
+      loads.push(document.fonts.load('700 42px "Pyidaungsu"'));
+      loads.push(document.fonts.load('30px "Pyidaungsu"'));
     }
     Promise.all(loads).then(function(){ return ready; }).then(function(){
       var W = 1080, H = 1350;
@@ -5566,14 +5611,14 @@ body.reading .poem-article.current > .poem-meta{ display:none }
       });
       /* ornament */
       ctx.fillStyle = '#c78f00';
-      ctx.font = '30px Padauk, serif';
+      ctx.font = '30px "Pyidaungsu", Padauk, serif';
       ctx.fillText('◆  ◆  ◆', W / 2, y + 16);
       y += 78;
       /* body: shrink until it fits above the signature block */
       var availBottom = H - 250;
       var bodySize = 46, wrapped = [], lh = 0;
       do {
-        ctx.font = bodySize + 'px "Noto Serif Myanmar", Padauk, serif';
+        ctx.font = bodySize + 'px "Pyidaungsu", Padauk, serif';
         wrapped = [];
         lines.forEach(function(l){
           wrapLines(ctx, l, maxW).forEach(function(w){ wrapped.push(w); });
@@ -5584,7 +5629,7 @@ body.reading .poem-article.current > .poem-meta{ display:none }
         bodySize -= 3;
       } while(y + wrapped.length * lh > availBottom && bodySize > 26);
       ctx.fillStyle = '#26221c';
-      ctx.font = (bodySize + 3) + 'px "Noto Serif Myanmar", Padauk, serif';
+      ctx.font = (bodySize + 3) + 'px "Pyidaungsu", Padauk, serif';
       var totalH = wrapped.length * lh;
       var by = y + Math.max(0, (availBottom - y - totalH) / 2);
       wrapped.forEach(function(l){
@@ -5593,10 +5638,10 @@ body.reading .poem-article.current > .poem-meta{ display:none }
       });
       /* signature + site */
       ctx.fillStyle = '#1b1a17';
-      ctx.font = '700 42px Padauk, serif';
+      ctx.font = '700 42px "Pyidaungsu", Padauk, serif';
       ctx.fillText('— Moriarty —', W / 2, H - 168);
       ctx.fillStyle = '#8a6d1a';
-      ctx.font = '26px Padauk, serif';
+      ctx.font = '26px "Pyidaungsu", Padauk, serif';
       ctx.fillText('«' + title + '» မှ', W / 2, H - 116);
       ctx.fillStyle = '#6f6a5e';
       ctx.font = '24px "Courier New", monospace';
